@@ -18,7 +18,7 @@
  export function* unit(){yield* arguments;};
  export async function* float(){yield* arguments;};
  export function index(){return Array.from(arguments);};
- export function rank(index){if(!iterable(index))console.warn("Rank invoked on non-index. Uninduced context?");return unit.apply(null,index);}
+ export function rank(index){if(!array(index))throw exit("Rank invoked on non-index. Uninduced context?");return unit.apply(null,index);}
  export function yank(index){return array(index)?index.length-1?rank(index):index[0]:index;};
  
  export var trickle=describe(infer("reduce",(queue,next,index,heap)=>[queue
@@ -434,7 +434,7 @@
  let condition=pass(describe(combine
 (...terms.map((term,index,terms)=>produce
 (drop(index),combine(not(term),unit),lift,(fail,...context)=>fail&&
- abort(term.name+": "+context.map(buffer(JSON.stringify,drop(1,2))).join(""))
+ abort(exit(term.name+": "+context.map(buffer(JSON.stringify,drop(1,2))).join("")))
 ))
 ),when,...terms));
  return defined(this)?condition(this):condition;
@@ -870,7 +870,7 @@
 ,compose("stackTraceLimit",limit=>({stackTraceLimit:limit}))
 ,compose
 ({stackTraceLimit:Infinity},Object.assign
-,Function.call,"stack",/\n */,"split",infer("slice",1)
+,"call","stack",/\n */,"split",infer("slice",1)
 ,infer("map",stack),"reverse"
 )
 ),lift
@@ -1047,199 +1047,232 @@
  {attributes:"with",assertions:"assert"}[feature]||true)
 );
 
- export var tests=
- {induce:{context:[sum],terms:[1,2,3,"call"],condition:when(is(5))}
+ export var proof=
+ {rank:
+[{context:[rank([rank([1])])],domain:[index],range:when(generator)}
+,{isomorphism:{context:[1,"a",3],domain:[index],law:[index,[1,"a",3]],range:"deepEqual"}}
+],induce:{context:[sum],law:[1,2,3,"call"],range:when(is(5))}
  ,deduce:
- {identity:{context:[sum],terms:[1,2,3,"call"],condition:when(is(5))}
- ,reduce:{context:[index,cast(index=>index.some(generator),expand)],terms:[0,1,rank([2,3]),4,"call"],condition:when(match([1,2,3,4]))}
- },produce:
-[{context:[3],terms:[0,1,2,Function.call],condition:when(is(1,2,3))}
-,{context:[3],terms:[0,rank([1,2]),Function.call],condition:when(is(plural,3))}
-,{context:[3],terms:[0,rank([1,2]),Function.call,is(plural,3),true],condition:"equal"}
-,{context:[3],terms:[0,rank([rank([1,2])]),Function.call,is(plural,3),true],condition:"equal"}
-,{context:Array(100).fill(unit),terms:[0,rank([rank([1,2])]),Function.call,is(plural,3),false],condition:"equal"}
+ {identity:{context:[sum],law:[1,2,3,"call"],range:when(is(5))}
+ ,reduce:{context:[index,cast(index=>index.some(generator),expand)],law:[0,1,rank([2,3]),4,"call"],range:when(match([1,2,3,4]))}
+ ,associativity:{context:[deduce(sum,a=>a*2),a=>a+1],law:[0,1,2,"call",deduce(sum,deduce(a=>a*2,a=>a+1))(1,2)],range:"equal"}
+ ,kleisli:{context:[async a=>a+1,async a=>a*2],law:[0,1,"call",4],range:"equal"}
+ }
+ ,abduce:
+ {step:{context:[a=>a*10],law:[step=>{let term=rank([1,2]);return [step(term),step(term)];},[10,20]],range:["deepEqual"]}
+ ,history:{context:[(a,past)=>a+(past.at(-1)||0)],law:[step=>{let term=rank([1,2,3]);return [step(term),step(term),step(term)];},[1,3,6]],range:["deepEqual"]}
+ ,end:{context:[a=>a*10],law:[step=>{let term=rank([1]);return [step(term),step(term)===term];},[10,true]],range:["deepEqual"]}
+ }
+ ,produce:
+[{context:[3],law:[0,1,2,Function.call],range:when(is(1,2,3))}
+,{context:[3],law:[0,rank([1,2]),Function.call],range:when(is(plural,3))}
+,{context:[3],law:[0,rank([1,2]),"call",is(plural,3),true],range:"equal"}
+,{context:[3],law:[0,rank([rank([1,2])]),"call",is(plural,3),true],range:"equal"}
+,{context:Array(100).fill(unit),law:[0,rank([rank([1,2])]),"call",is(plural,3),false],range:"equal"}
+,{identity:{context:[unit,sum,unit],law:[0,1,2,"call",produce(sum)(1,2)],range:"equal"}
+ ,associativity:{context:[produce(sum,a=>a*2),a=>a+1],law:[0,1,2,"call",produce(sum,produce(a=>a*2,a=>a+1))(1,2)],range:"equal"}
+ ,closed:{context:[slip(2),Math.pow],law:[0,3,"call",Math.pow(2,3)],range:"equal"}
+ }
 ],compose:
-[{context:[3],terms:[1,2,Function.call],condition:when(is(1,2,3))}
-,{context:[3],terms:[rank([1,2]),Function.call],condition:when(is(plural,3))}
-,{context:[3],terms:[rank([1,2]),Function.call,is(plural,3),true],condition:"equal"}
-,{context:[3],terms:[rank([rank([1,2])]),Function.call,is(plural,3),true],condition:"equal"}
-,{context:Array(100).fill(unit),terms:[rank([rank([1,2])]),Function.call,is(plural,3),false],condition:"equal"}
+[{context:[3],law:[1,2,Function.call],range:when(is(1,2,3))}
+,{context:[3],law:[rank([1,2]),Function.call],range:when(is(plural,3))}
+,{context:[3],law:[rank([1,2]),"call",is(plural,3),true],range:"equal"}
+,{context:[3],law:[rank([rank([1,2])]),"call",is(plural,3),true],range:"equal"}
+,{context:Array(100).fill(unit),law:[rank([rank([1,2])]),"call",is(plural,3),false],range:"equal"}
 ],infer:
- {undefined:{context:[],terms:[Function.call,collect,c=>c.length,0],condition:["equal"]}
- ,identity:{context:[],terms:[0,Function.call,0],condition:["equal"]}
- ,monad:{scope:true,context:[rank([2]),1],terms:[is(2,1),true],condition:["equal"]}
+ {undefined:{context:[],law:[Function.call,collect,c=>c.length,0],range:["equal"]}
+ ,identity:{context:[],law:[0,"call",0],range:["equal"]}
+ ,monad:{scope:true,context:[rank([2]),1],law:[is(2,1),true],range:["equal"]}
  ,plurality:
-[{context:[rank([2]),1],terms:[Function.call,is(1,plural),true],condition:["equal"]}
-,{context:[1,rank([2])],terms:[Function.call,is(2,1),true],condition:["equal"]}
-,{context:[],terms:[rank([rank([1,2])]),Function.call,is(plural),true],condition:["equal"]}
+[{context:[rank([2]),1],law:[Function.call,is(1,plural),true],range:["equal"]}
+,{context:[1,rank([2])],law:[Function.call,is(2,1),true],range:["equal"]}
+,{context:[],law:[rank([rank([1,2])]),"call",is(plural),true],range:["equal"]}
 ],append:
-[{context:[5,1,2],terms:[0,3,4,Function.call,collect,[0,1,2,3,4,5]],condition:["deepEqual"]}
-,{context:[3,4,5],terms:[0,1,2,Function.call,collect,[0,4,5,1,2,3]],condition:["deepEqual"]}
-],access:{scope:true,context:[[],"length"],terms:[0],condition:["equal"]}
- ,invoke:{context:[isNaN],terms:[{},Function.call,true],condition:["equal"]}
+[{context:[5,1,2],law:[0,3,4,"call",collect,[0,1,2,3,4,5]],range:["deepEqual"]}
+,{context:[3,4,5],law:[0,1,2,"call",collect,[0,4,5,1,2,3]],range:["deepEqual"]}
+],access:{scope:true,context:[[],"length"],law:[0],range:["equal"]}
+ ,invoke:{context:[isNaN],law:[{},"call",true],range:["equal"]}
  ,method:
-[{scope:true,context:[[1],"map",deduce(crop(1),cede)],terms:[[1]],condition:["deepEqual"]}
-,{scope:true,context:[{a:a=>1},"a"],terms:[1],condition:["equal"]}
-]}
+[{scope:true,context:[[1],"map",deduce(crop(1),cede)],law:[[1]],range:["deepEqual"]}
+,{scope:true,context:[{a:a=>1},"a"],law:[1],range:["equal"]}
+],interpretation:{context:[sum],law:[0,1,2,"call",sum(1,2)],range:["equal"]}
+ ,idempotence:
+ {field:{context:[infer("length")],law:["abc","call",infer("length")("abc")],range:["equal"]}
+ ,value:{context:[infer(2)],law:[3,"call",collect,collect(infer(2)(3))],range:["deepEqual"]}
+ }
+ }
  ,is:
- {nothing:{context:[something],terms:[Function.call,false],condition:["equal"]}
- ,something:{context:[something],terms:[0,Function.call,true],condition:["equal"]}
- ,anything:{context:[],terms:[1,Function.call,true],condition:["equal"]}
- ,neutral:{context:[],terms:[Function.call,true],condition:["equal"]}
- ,instance:{context:[Function],terms:[infer(undefined,function(){}),Function.call,true],condition:["equal"]}
- ,multiple:{context:[[iterable,a=>a.some(Boolean)]],terms:[[1,2],Function.call,true],condition:["equal"]}
- ,respective:{context:[[iterable,a=>a.some(Boolean)],a=>a==="a"],terms:[[1,2],"a",Function.call,true],condition:["equal"]}
- ,plural:{context:[plural],terms:[rank([rank([rank([1,2])])]),Function.call,true],condition:["equal"]}
+ {nothing:{context:[something],law:[Function.call,false],range:["equal"]}
+ ,something:{context:[something],law:[0,"call",true],range:["equal"]}
+ ,anything:{context:[],law:[1,"call",true],range:["equal"]}
+ ,neutral:{context:[],law:[Function.call,true],range:["equal"]}
+ ,instance:{context:[Function],law:[infer(undefined,function(){}),"call",true],range:["equal"]}
+ ,multiple:{context:[[iterable,a=>a.some(Boolean)]],law:[[1,2],"call",true],range:["equal"]}
+ ,respective:{context:[[iterable,a=>a.some(Boolean)],a=>a==="a"],law:[[1,2],"a","call",true],range:["equal"]}
+ ,plural:{context:[plural],law:[rank([rank([rank([1,2])])]),"call",true],range:["equal"]}
  }
  ,pass:
-[{context:[a=>a*2],terms:[1,Function.call,1],condition:"equal"}
-,{context:[a=>a*2],terms:[rank([rank([rank([1])])]),Function.call,plural,true],condition:"equal"}
+[{context:[a=>a*2],law:[1,"call",1],range:"equal"}
+,{context:[a=>a*2],law:[rank([rank([rank([1])])]),"call",plural,true],range:"equal"}
 ],when:
-[{context:[is(1)],terms:[1,Function.call,1],condition:"equal"}
+[{context:[is(1)],law:[1,"call",1],range:"equal"}
  // implicit drop(1) in when buffering condition lifts singular second rank, hence double. 
-,{context:[is(plural)],terms:[rank([rank([1,2])]),fold(infer("call")),is(plural),true],condition:"equal"}
+,{context:[is(plural)],law:[rank([rank([1,2])]),fold(infer("call")),is(plural),true],range:"equal"}
 ],unit:
-[{context:[1,2,3],condition:when(is(1,2,3))}
-,{context:[rank([rank([rank([1])])])],condition:when(is(plural))}
+[{context:[1,2,3],range:when(is(1,2,3))}
+,{context:[rank([rank([rank([rank([1])])])])],range:when(is(plural))}
 ],cede:
-[{context:[1,2,3],terms:[],condition:when(is(1,2,3))}
-,{context:[1,rank([2,3])],condition:when(is(1,2,3))}
-,{context:[1,2,Promise.resolve(3)],condition:when(is(1,2,3))}
-,{context:[1,rank([rank([2,3])])],terms:[is(1,plural),true],condition:"equal"}
-,{context:[1,2,rank([Promise.resolve(3)])],terms:[is(1,2,promise),true],condition:"equal"}
+[{context:[1,2,3],law:[],range:when(is(1,2,3))}
+,{context:[1,rank([2,3])],range:when(is(1,2,3))}
+,{context:[1,2,Promise.resolve(3)],range:when(is(1,2,3))}
+,{context:[1,rank([rank([2,3])])],law:[is(1,plural),true],range:"equal"}
+,{context:[1,2,rank([Promise.resolve(3)])],law:[is(1,2,promise),true],range:"equal"}
 ],collect:
-[{context:[1,2,3,4],terms:[[1,2,3,4]],condition:["deepEqual"]}
-,{context:[1,Promise.resolve(2),3,4],terms:[[1,2,3,4]],condition:["deepEqual"]}
-,{context:[1,rank([2,3]),4],terms:[[1,2,3,4]],condition:["deepEqual"]}
-,{context:[1,rank([2,Promise.resolve(3),4])],condition:when(match([1,2,promise,4]))}
-,{context:[1,rank([2,rank([3]),4])],condition:when(match([1,2,plural,4]))}
-,{context:[1,2,async function*(){yield* [3,4]}()],terms:[[1,2,3,4]],condition:["deepEqual"]}
+[{context:[1,2,3,4],law:[[1,2,3,4]],range:["deepEqual"]}
+,{context:[1,Promise.resolve(2),3,4],law:[[1,2,3,4]],range:["deepEqual"]}
+,{context:[1,rank([2,3]),4],law:[[1,2,3,4]],range:["deepEqual"]}
+,{context:[1,rank([2,Promise.resolve(3),4])],range:when(match([1,2,promise,4]))}
+,{context:[1,rank([2,rank([3]),4])],range:when(match([1,2,plural,4]))}
+,{context:[1,2,async function*(){yield* [3,4]}()],law:[[1,2,3,4]],range:["deepEqual"]}
 ],drop:
- {full:{context:[],terms:[1,2,3,Function.call,4,4],condition:"equal"}
+ {full:{context:[],law:[1,2,3,"call",4,4],range:"equal"}
  ,left:
-[{context:[1],terms:[1,2,3,Function.call,collect,[2,3]],condition:"deepEqual"}
-,{context:[2,1],terms:[1,2,3,Function.call,collect,[1,3]],condition:"deepEqual"}
+[{context:[1],law:[1,2,3,"call",collect,[2,3]],range:"deepEqual"}
+,{context:[2,1],law:[1,2,3,"call",collect,[1,3]],range:"deepEqual"}
 ],right:
-[{context:[-1],terms:[1,2,3,Function.call,collect,[3]],condition:"deepEqual"}
-,{context:[-2,-1],terms:[1,2,3,Function.call,collect,[2]],condition:["deepEqual"]}
+[{context:[-1],law:[1,2,3,"call",collect,[3]],range:"deepEqual"}
+,{context:[-2,-1],law:[1,2,3,"call",collect,[2]],range:["deepEqual"]}
 ],modular:
-[{context:[-1,1],terms:[1,2,3,Function.call,collect,[1,3]],condition:["deepEqual"]}
-,{context:[1,-1],terms:[1,2,3,Function.call,collect,[2]],condition:["deepEqual"]}
+[{context:[-1,1],law:[1,2,3,"call",collect,[1,3]],range:["deepEqual"]}
+,{context:[1,-1],law:[1,2,3,"call",collect,[2]],range:["deepEqual"]}
 ],functional:
- {infer:{context:[-1,1,a=>a*2],terms:[1,2,3,Function.call,collect,[1,4,3]],condition:["deepEqual"]}
- ,fold:{context:[-1,1,rank([a=>a*2])],terms:[1,2,3,Function.call,lift],condition:when(is(1,functor,3))}
- ,ignore:{context:[1,-1,a=>a*2],terms:[1,2,3,Function.call,collect,[2]],condition:["deepEqual"]}
+ {infer:{context:[-1,1,a=>a*2],law:[1,2,3,"call",collect,[1,4,3]],range:["deepEqual"]}
+ ,fold:{context:[-1,1,rank([a=>a*2])],law:[1,2,3,"call",lift],range:when(is(1,functor,3))}
+ ,ignore:{context:[1,-1,a=>a*2],law:[1,2,3,"call",collect,[2]],range:["deepEqual"]}
  }
- ,plural:{context:[1],terms:[1,rank([rank([2,3])]),Function.call,is(plural),true],condition:"equal"}
+ ,plural:{context:[1],law:[1,rank([rank([2,3])]),"call",is(plural),true],range:"equal"}
  }
- ,crop:{context:[1,a=>a*2],terms:[1,2,3,Function.call],condition:when(is(1,4))}
- ,swap:{context:[a=>a*2],terms:[1,2,3,Function.call],condition:when(is(2))}
- ,slip:{context:[a=>a*2],terms:[1,2,3,Function.call],condition:when(is(functor,1,2,3))}
- ,push:{context:[a=>a*2],terms:[1,2,3,Function.call],condition:when(is(1,2,3,functor))}
- ,surge:{context:[1,rank([rank([rank([rank([rank([rank([2,3])])])])])]),4],condition:when(is(1,2,3,4))}
- ,flush:{context:[1,rank([rank([rank([rank([2,3])])])]),4],condition:when(is(1,4))}
- ,model:{context:[0,rank([1,rank([2,3]),4,rank([5,rank([6,7]),8]),9]),10],condition:when(match({0:0,1:{0:1,1:{0:2,1:3},2:4,3:{0:5,1:{0:6,1:7},2:8},4:9},2:10}))}
+ ,crop:{context:[1,a=>a*2],law:[1,2,3,Function.call],range:when(is(1,4))}
+ ,swap:{context:[a=>a*2],law:[1,2,3,Function.call],range:when(is(2))}
+ ,slip:{context:[a=>a*2],law:[1,2,3,Function.call],range:when(is(functor,1,2,3))}
+ ,push:{context:[a=>a*2],law:[1,2,3,Function.call],range:when(is(1,2,3,functor))}
+ ,surge:{context:[1,rank([rank([rank([rank([rank([rank([2,3])])])])])]),4],range:when(is(1,2,3,4))}
+ ,flush:{context:[1,rank([rank([rank([rank([2,3])])])]),4],range:when(is(1,4))}
+ ,model:{context:[0,rank([1,rank([2,3]),4,rank([5,rank([6,7]),8]),9]),10],range:when(match({0:0,1:{0:1,1:{0:2,1:3},2:4,3:{0:5,1:{0:6,1:7},2:8},4:9},2:10}))}
  ,spill:
- {sync:{context:[1,rank([2,3]),4],terms:[lift],condition:when(is(1,2,3,4))}
- ,async:{context:[1,rank([rank([rank([rank([Promise.resolve(2),rank([rank([3])])])])])]),4],terms:[lift,],condition:when(is(1,2,3,4))}
- ,asyncgen:{context:[1,each.call(rank([Promise.resolve(2),rank([rank([3])])]),async a=>Promise.resolve(a)),4],terms:[lift],condition:when(is(1,2,3,4))}
- ,drain:{context:[1,rank([rank([rank([rank([2,3])])])]),4],terms:[flush],condition:when(is(1,4))}
+ {sync:{context:[1,rank([2,3]),4],law:[lift],range:when(is(1,2,3,4))}
+ ,async:{context:[1,rank([rank([rank([rank([Promise.resolve(2),rank([rank([3])])])])])]),4],law:[lift,],range:when(is(1,2,3,4))}
+ ,asyncgen:{context:[1,each.call(rank([Promise.resolve(2),rank([rank([3])])]),async a=>Promise.resolve(a)),4],law:[lift],range:when(is(1,2,3,4))}
+ ,drain:{context:[1,rank([rank([rank([rank([2,3])])])]),4],law:[flush],range:when(is(1,4))}
  }
  ,tether:
- {access:{context:["length"],terms:[[1,2],Function.call,2],condition:["equal"]}
- ,invoke:{context:["a"],terms:[{a:a=>a*2},3,Function.call,6],condition:["equal"]}
- ,method:{context:[Array.prototype.map,a=>a*2],terms:[[1],Function.call,[2]],condition:["deepEqual"]}
- ,identity:{context:[function scope(){return this}],terms:[2,Function.call,2],condition:["equal"]}
+ {access:{context:["length"],law:[[1,2],"call",2],range:["equal"]}
+ ,invoke:{context:["a"],law:[{a:a=>a*2},3,"call",6],range:["equal"]}
+ ,method:{context:[Array.prototype.map,a=>a*2],law:[[1],"call",[2]],range:["deepEqual"]}
+ ,identity:{context:[function scope(){return this}],law:[2,"call",2],range:["equal"]}
  }
  ,pivot:
- {scope:{context:[function(){return this;}],terms:[1,2,3,"call",collect,[1,2,3]],condition:["deepEqual"]}
- ,terms:{context:[function(term){return term;},4],terms:[1,2,3,"call",4],condition:["equal"]}
+ {scope:{context:[function(){return this;}],law:[1,2,3,"call",collect,[1,2,3]],range:["deepEqual"]}
+ ,law:{context:[function(term){return term;},4],law:[1,2,3,"call",4],range:["equal"]}
  }
  ,each:
- {map:{context:[a=>a*2],terms:[1,2,3,"call",collect,[2,4,6]],condition:"deepEqual"}
- ,cumulative:{context:[(item,past)=>item+(past.at(-1)||0)],terms:[1,10,100,"call",collect,[1,11,111]],condition:"deepEqual"}
- ,perposition:{context:[[a=>a+1,a=>a+2,a=>a+3]],terms:[10,10,10,"call",collect,[11,12,13]],condition:"deepEqual"}
- ,shortarray:{context:[[a=>a+100]],terms:[10,20,30,"call",collect,[110,20,30]],condition:"deepEqual"}
- ,async:{context:[async a=>a*2],terms:[1,2,3,"call",collect,[2,4,6]],condition:"deepEqual"}
+ {map:{context:[a=>a*2],law:[1,2,3,"call",collect,[2,4,6]],range:"deepEqual"}
+ ,cumulative:{context:[(item,past)=>item+(past.at(-1)||0)],law:[1,10,100,"call",collect,[1,11,111]],range:"deepEqual"}
+ ,perposition:{context:[[a=>a+1,a=>a+2,a=>a+3]],law:[10,10,10,"call",collect,[11,12,13]],range:"deepEqual"}
+ ,shortarray:{context:[[a=>a+100]],law:[10,20,30,"call",collect,[110,20,30]],range:"deepEqual"}
+ ,async:{context:[async a=>a*2],law:[1,2,3,"call",collect,[2,4,6]],range:"deepEqual"}
+ ,composition:{context:[produce(a=>a*2,a=>a+1)],law:[1,2,3,"call",collect,collect(produce(each(a=>a*2),each(a=>a+1))(1,2,3))],range:"deepEqual"}
+ ,kleisli:{context:[a=>rank([a,a+1])],law:[1,2,"call",lift,each(a=>rank([a,-a])),lift,collect,collect(produce(each(produce(a=>rank([a,a+1]),each(a=>rank([a,-a])),lift)),lift)(1,2))],range:"deepEqual"}
+ ,identity:{context:[a=>a],law:[1,2,3,"call",collect,[1,2,3]],range:"deepEqual"}
+ ,naturality:{context:[a=>a*2],law:[1,2,3,"call",flip,collect,collect(produce(flip,each(a=>a*2))(1,2,3))],range:"deepEqual"}
  }
  ,buffer:
-[{context:[a=>{throw Error()},fail=>2],terms:[1,Function.call,2],condition:"equal"}
-,{context:[a=>2,fail=>3],terms:[1,Function.call,2],condition:"equal"}
-,{context:[exit],terms:[Function.call,is(Error),true],condition:"equal"}
+[{context:[a=>{throw Error()},fail=>2],law:[1,"call",2],range:"equal"}
+,{context:[a=>2,fail=>3],law:[1,"call",2],range:"equal"}
+,{context:[exit],law:[Function.call,is(Error),true],range:"equal"}
+,{identity:{context:[buffer(a=>abort("b"),abort),fail=>fail],law:[1,"call","b"],range:"equal"}}
 ],differ:
-[{context:[a=>a],terms:[buffer,1,"call",tally(2)],condition:"ok"}
-,{context:[a=>2],terms:[1,"call",2],condition:"equal"}
-,{context:[],terms:[buffer,1,Function.call,tally(1)],condition:"ok"}
+[{context:[a=>a],law:[buffer,1,"call",tally(2)],range:"ok"}
+,{context:[a=>2],law:[1,"call",2],range:"equal"}
+,{context:[],law:[buffer,1,"call",tally(1)],range:"ok"}
 ],either:
- {first:{context:[a=>a*2,a=>a*3],terms:[1,Function.call,2],condition:["equal"]}
- ,second:{context:[a=>false,a=>a*3],terms:[1,Function.call,3],condition:["equal"]}
- ,abscond:{context:[a=>false,drop()],terms:[1,Function.call,collect,c=>c.length,0],condition:["equal"]}
- ,identity:{context:[],terms:[null,1,Function.call,1],condition:["equal"]}
- ,neither:{context:[differ()],terms:[buffer,0,1,2,Function.call,is("not(same(0,1,2)): 012",0,1,2),true],condition:["equal"]}
- ,promise:{context:[a=>false,a=>2],terms:[0,Promise.resolve(1),Function.call,2],condition:["equal"]}
- ,fail:{context:[a=>abort(exit("b")),a=>2],terms:[0,1,Function.call,2],condition:["equal"]}
+ {first:{context:[a=>a*2,a=>a*3],law:[1,"call",2],range:["equal"]}
+ ,second:{context:[a=>false,a=>a*3],law:[1,"call",3],range:["equal"]}
+ ,abscond:{context:[a=>false,drop()],law:[1,"call",collect,c=>c.length,0],range:["equal"]}
+ ,identity:{context:[],law:[null,1,"call",1],range:["equal"]}
+ ,neither:{context:[differ()],law:[buffer,0,1,2,"call","message","not(same(0,1,2)): 012"],range:["equal"]}
+ ,promise:{context:[a=>false,a=>2],law:[0,Promise.resolve(1),"call",2],range:["equal"]}
+ ,fail:{context:[a=>abort(exit("b")),a=>2],law:[0,1,"call",2],range:["equal"]}
+ ,associativity:{context:[either(a=>false,a=>abort(exit("b"))),a=>a*3],law:[1,"call",either(a=>false,either(a=>abort(exit("b")),a=>a*3))(1)],range:["equal"]}
+ ,leftidentity:{context:[undefine,a=>a*2],law:[1,"call",produce(a=>a*2)(1)],range:["equal"]}
+ ,idempotence:{context:[a=>false,a=>false],law:[1,"call",false],range:["equal"]}
  }
  ,whether:
  {boolean:
-[{context:[a=>true,1,2],terms:[{1:"a"},"call","a"],condition:["equal"]}
-,{context:[a=>false,1,2],terms:[{2:"a"},"call","a"],condition:["equal"]}
-],indexed:{context:[a=>a,swap(1),swap(2)],terms:[null,1,"call",2],condition:["equal"]}
- ,switch:{context:[[a=>a,a=>true],swap(1),swap(2)],terms:[null,false,"call",2],condition:["equal"]}
- ,fallback:{context:[[a=>a,a=>a],1,2,swap(3)],terms:[null,false,"call",3],condition:["equal"]}
+[{context:[a=>true,1,2],law:[{1:"a"},"call","a"],range:["equal"]}
+,{context:[a=>false,1,2],law:[{2:"a"},"call","a"],range:["equal"]}
+],indexed:{context:[a=>a,swap(1),swap(2)],law:[null,1,"call",2],range:["equal"]}
+ ,switch:{context:[[a=>a,a=>true],swap(1),swap(2)],law:[null,false,"call",2],range:["equal"]}
+ ,fallback:{context:[[a=>a,a=>a],1,2,swap(3)],law:[null,false,"call",3],range:["equal"]}
  ,literal:
-[{context:[true,()=>"YES",()=>"NO"],terms:["call","YES"],condition:"equal"}
-,{context:[false,()=>"YES",()=>"NO"],terms:["call","NO"],condition:"equal"}
-]}
+[{context:[true,()=>"YES",()=>"NO"],law:["call","YES"],range:"equal"}
+,{context:[false,()=>"YES",()=>"NO"],law:["call","NO"],range:"equal"}
+],distributivity:{context:[a=>a>0,produce(Math.sqrt,a=>a+1),produce(Math.abs,a=>a+1)],law:[9,"call",produce(whether(a=>a>0,Math.sqrt,Math.abs),a=>a+1)(9)],range:["equal"]}
+ ,idempotence:{context:[a=>a>0,Math.abs,Math.abs],law:[-9,"call",Math.abs(-9)],range:["equal"]}
+ }
  ,combine:
-[{context:[a=>a*2,a=>a*3,a=>a*4],terms:[1,Function.call,collect,[2,3,4]],condition:["deepEqual"]}
-,{context:[a=>rank([a,a]),a=>a*3,a=>a*4],terms:[1,Function.call,is(plural,3,4),true],condition:"equal"}
+[{context:[a=>a*2,a=>a*3,a=>a*4],law:[1,"call",collect,[2,3,4]],range:["deepEqual"]}
+,{context:[a=>rank([a,a]),a=>a*3,a=>a*4],law:[1,"call",is(plural,3,4),true],range:"equal"}
+,{distributivity:{context:[produce(a=>a+1,a=>a*2),produce(a=>a+1,a=>a*3)],law:[1,"call",collect,collect(produce(a=>a+1,combine(a=>a*2,a=>a*3))(1))],range:"deepEqual"}
+ ,product:{context:[a=>rank([a,a*2]),a=>a*3],law:[1,"call",combine(produce(crop(1),collect),produce(drop(1),collect)),collect,[[1,2],[3]]],range:"deepEqual"}
+ }
 ],is:
- {nothing:{context:[something],terms:[Function.call,false],condition:["equal"]}
- ,something:{context:[something],terms:[0,Function.call,true],condition:["equal"]}
- ,anything:{context:[],terms:[1,Function.call,true],condition:["equal"]}
- ,neutral:{context:[],terms:[Function.call,true],condition:["equal"]}
- ,instance:{context:[Function],terms:[infer(undefined,function(){}),Function.call,true],condition:["equal"]}
+ {nothing:{context:[something],law:[Function.call,false],range:["equal"]}
+ ,something:{context:[something],law:[0,"call",true],range:["equal"]}
+ ,anything:{context:[],law:[1,"call",true],range:["equal"]}
+ ,neutral:{context:[],law:[Function.call,true],range:["equal"]}
+ ,instance:{context:[Function],law:[infer(undefined,function(){}),"call",true],range:["equal"]}
  ,multiple:
-[{context:[[numeric,string]],terms:[5,Function.call,false],condition:"equal"}
-,{context:[[numeric,a=>a>0]],terms:[5,Function.call,true],condition:"equal"}
-],respective:{context:[[iterable,a=>a.some(Boolean)],a=>a==="a"],terms:[[1,2],"a",Function.call,true],condition:["equal"]}
+[{context:[[numeric,string]],law:[5,"call",false],range:"equal"}
+,{context:[[numeric,a=>a>0]],law:[5,"call",true],range:"equal"}
+],respective:{context:[[iterable,a=>a.some(Boolean)],a=>a==="a"],law:[[1,2],"a","call",true],range:["equal"]}
  }
  ,match:
- {deep:{context:Array(2).fill({a:{b:"a"},c:5}),terms:[true],condition:["equal"]}
- ,flat:{context:[["a",""],["a",string]],terms:[true],condition:["equal"]}
- ,flatcombinative:{context:[["a",string]],terms:[["a",""],infer,"call",true],condition:["equal"]}
- ,emptymatch:{context:[["a",""],[]],terms:[true],condition:["equal"]}
- ,emptyvalue:{context:[[],[string]],terms:[false],condition:["equal"]}
- ,mismatch:{context:[0,[string]],terms:[false],condition:["equal"]}
+ {deep:{context:Array(2).fill({a:{b:"a"},c:5}),law:[true],range:["equal"]}
+ ,flat:{context:[["a",""],["a",string]],law:[true],range:["equal"]}
+ ,flatcombinative:{context:[["a",string]],law:[["a",""],infer,"call",true],range:["equal"]}
+ ,emptymatch:{context:[["a",""],[]],law:[true],range:["equal"]}
+ ,emptyvalue:{context:[[],[string]],law:[false],range:["equal"]}
+ ,mismatch:{context:[0,[string]],law:[false],range:["equal"]}
  }
  ,prune:
- {map:{scope:true,context:[{a:1,b:2,c:3},([field,value])=>field==="b"?undefined:value*10,false,[]],terms:[{a:10,c:30}],condition:["deepEqual"]}
- ,collapse:{scope:true,context:[{a:1,b:{x:1,y:2},c:3},([field,value])=>field==="b"?undefined:value,true,[]],terms:[{a:1,x:1,y:2,c:3}],condition:["deepEqual"]}
- ,recurse:{scope:true,context:[{a:{x:1,y:2},b:3},([field,value])=>value,false,[]],terms:[{a:{x:1,y:2},b:3}],condition:["deepEqual"]}
- ,array:{scope:true,context:[[1,2,3],([field,value])=>value,false,[]],terms:[[1,2,3]],condition:["deepEqual"]}
- ,reindex:{scope:true,context:[[1,2,3,4],([field,value])=>value%2?undefined:value,false,[]],terms:[[2,4]],condition:["deepEqual"]}
- ,terminal:{scope:true,context:[{type:"Identifier",start:0,end:1,name:"a"},([field,value])=>/^(type|start|end|loc|range)$/.test(field)?undefined:value,true,1],terms:[{name:"a"}],condition:["deepEqual"]}
- ,depth:{scope:true,context:[{a:{b:{c:1,d:2},e:3},f:4},([field,value])=>value,false,1],terms:[{a:{b:{c:1,d:2},e:3},f:4}],condition:["deepEqual"]}
- ,promise:{scope:true,context:[{a:1,b:2},([field,value])=>field==="b"?Promise.resolve(value*100):value,false,[]],terms:[{a:1,b:200}],condition:["deepEqual"]}
- ,source:{scope:true,context:[{a:1,b:Promise.resolve({x:1,y:2})},([field,value])=>field==="b"?undefined:value,true,[]],terms:[{a:1,x:1,y:2}],condition:["deepEqual"]}
- ,nested:{scope:true,context:[{a:{b:Promise.resolve(5)}},([field,value])=>value,false,[]],terms:[{a:{b:5}}],condition:["deepEqual"]}
+ {map:{scope:true,context:[{a:1,b:2,c:3},([field,value])=>field==="b"?undefined:value*10,false,[]],law:[{a:10,c:30}],range:["deepEqual"]}
+ ,collapse:{scope:true,context:[{a:1,b:{x:1,y:2},c:3},([field,value])=>field==="b"?undefined:value,true,[]],law:[{a:1,x:1,y:2,c:3}],range:["deepEqual"]}
+ ,recurse:{scope:true,context:[{a:{x:1,y:2},b:3},([field,value])=>value,false,[]],law:[{a:{x:1,y:2},b:3}],range:["deepEqual"]}
+ ,array:{scope:true,context:[[1,2,3],([field,value])=>value,false,[]],law:[[1,2,3]],range:["deepEqual"]}
+ ,reindex:{scope:true,context:[[1,2,3,4],([field,value])=>value%2?undefined:value,false,[]],law:[[2,4]],range:["deepEqual"]}
+ ,terminal:{scope:true,context:[{type:"Identifier",start:0,end:1,name:"a"},([field,value])=>/^(type|start|end|loc|range)$/.test(field)?undefined:value,true,1],law:[{name:"a"}],range:["deepEqual"]}
+ ,depth:{scope:true,context:[{a:{b:{c:1,d:2},e:3},f:4},([field,value])=>value,false,1],law:[{a:{b:{c:1,d:2},e:3},f:4}],range:["deepEqual"]}
+ ,promise:{scope:true,context:[{a:1,b:2},([field,value])=>field==="b"?Promise.resolve(value*100):value,false,[]],law:[{a:1,b:200}],range:["deepEqual"]}
+ ,source:{scope:true,context:[{a:1,b:Promise.resolve({x:1,y:2})},([field,value])=>field==="b"?undefined:value,true,[]],law:[{a:1,x:1,y:2}],range:["deepEqual"]}
+ ,nested:{scope:true,context:[{a:{b:Promise.resolve(5)}},([field,value])=>value,false,[]],law:[{a:{b:5}}],range:["deepEqual"]}
  ,bottom:
- {leaf:{scope:true,context:[{a:{x:1,y:2},b:3},([field,value])=>numeric(value)?value*10:value,-1,[]],terms:[{a:{x:10,y:20},b:30}],condition:["deepEqual"]}
- ,fold:{scope:true,context:[{a:{x:1,y:2,z:3},b:4},([field,value])=>field==="a"?Object.values(value).reduce((sum,v)=>sum+v,0):value,-1,[]],terms:[{a:6,b:4}],condition:["deepEqual"]}
- ,drop:{scope:true,context:[{a:1,b:{x:1,y:2}},([field,value])=>field==="x"?undefined:value,-1,[]],terms:[{a:1,b:{y:2}}],condition:["deepEqual"]}
- ,compound:{scope:true,context:[{a:1,b:{x:1,y:2},c:3},([field,value])=>field==="b"?undefined:numeric(value)?value*10:value,-1,[]],terms:[{a:10,c:30}],condition:["deepEqual"]}
- ,terminal:{scope:true,context:[{a:{b:{c:1,d:2},e:3},f:4},([field,value])=>numeric(value)?value*10:value,-1,1],terms:[{a:{b:{c:1,d:2},e:30},f:40}],condition:["deepEqual"]}
- ,promise:{scope:true,context:[{a:{b:Promise.resolve(5)},c:2},([field,value])=>numeric(value)?value*10:value,-1,[]],terms:[{a:{b:50},c:20}],condition:["deepEqual"]}
- ,array:{scope:true,context:[[{x:1,y:2},{x:3,y:4}],([field,value])=>field==="0"||field==="1"?Object.values(value).reduce((sum,v)=>sum+v,0):value,-1,[]],terms:[[3,7]],condition:["deepEqual"]}
+ {leaf:{scope:true,context:[{a:{x:1,y:2},b:3},([field,value])=>numeric(value)?value*10:value,-1,[]],law:[{a:{x:10,y:20},b:30}],range:["deepEqual"]}
+ ,fold:{scope:true,context:[{a:{x:1,y:2,z:3},b:4},([field,value])=>field==="a"?Object.values(value).reduce((sum,v)=>sum+v,0):value,-1,[]],law:[{a:6,b:4}],range:["deepEqual"]}
+ ,drop:{scope:true,context:[{a:1,b:{x:1,y:2}},([field,value])=>field==="x"?undefined:value,-1,[]],law:[{a:1,b:{y:2}}],range:["deepEqual"]}
+ ,compound:{scope:true,context:[{a:1,b:{x:1,y:2},c:3},([field,value])=>field==="b"?undefined:numeric(value)?value*10:value,-1,[]],law:[{a:10,c:30}],range:["deepEqual"]}
+ ,terminal:{scope:true,context:[{a:{b:{c:1,d:2},e:3},f:4},([field,value])=>numeric(value)?value*10:value,-1,1],law:[{a:{b:{c:1,d:2},e:30},f:40}],range:["deepEqual"]}
+ ,promise:{scope:true,context:[{a:{b:Promise.resolve(5)},c:2},([field,value])=>numeric(value)?value*10:value,-1,[]],law:[{a:{b:50},c:20}],range:["deepEqual"]}
+ ,array:{scope:true,context:[[{x:1,y:2},{x:3,y:4}],([field,value])=>field==="0"||field==="1"?Object.values(value).reduce((sum,v)=>sum+v,0):value,-1,[]],law:[[3,7]],range:["deepEqual"]}
  }
  }
  ,revert:
-[{context:[(resolve,reject,context)=>resolve(context)],terms:[2,Function.call,2],condition:["equal"]}
-,{context:[(resolve,reject,context)=>Promise.resolve(context).then(resolve)],terms:[3,Function.call,3],condition:["equal"]}
+[{context:[(resolve,reject,context)=>resolve(context)],law:[2,"call",2],range:["equal"]}
+,{context:[(resolve,reject,context)=>Promise.resolve(context).then(resolve)],law:[3,"call",3],range:["equal"]}
 ],route:
-{direct:{context:["greet","world"],terms:[{greet(request){return "hello "+request;}},"call",collect,["hello world"]],condition:"deepEqual"}
-,nested:{context:[["a","b"],"X"],terms:[{a:{b(request){return "got "+request;}}},"call",collect,["got X"]],condition:"deepEqual"}
-,method:{context:["missing",{method:"GET"}],terms:[{get(request){return {missing:"GET"};}},"call",collect,["GET"]],condition:"deepEqual"}
-,constitution:{context:["missing",{method:"GET"}],terms:[{missing:{get(request){return "GET";}}},"call",collect,["GET"]],condition:"deepEqual"}
-,recursive:{context:[["b","c","a"]],terms:[{a(){return this+2;},b:{c:1}},"call",collect,[3]],condition:"deepEqual"}
+{direct:{context:["greet","world"],law:[{greet(request){return "hello "+request;}},"call",collect,["hello world"]],range:"deepEqual"}
+,nested:{context:[["a","b"],"X"],law:[{a:{b(request){return "got "+request;}}},"call",collect,["got X"]],range:"deepEqual"}
+,method:{context:["missing",{method:"GET"}],law:[{get(request){return {missing:"GET"};}},"call",collect,["GET"]],range:"deepEqual"}
+,constitution:{context:["missing",{method:"GET"}],law:[{missing:{get(request){return "GET";}}},"call",collect,["GET"]],range:"deepEqual"}
+,recursive:{context:[["b","c","a"]],law:[{a(){return this+2;},b:{c:1}},"call",collect,[3]],range:"deepEqual"}
 }};

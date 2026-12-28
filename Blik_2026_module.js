@@ -11,25 +11,31 @@
 
  var resolve=stash(produce(url,"href"),0,1);
  var specify=produce(infer(relate,address),expressions.local,"","replace");
- var precedent=produce(specify,modules,flip,tether(search));
+ var precedent=produce(path,modules,flip,tether(search));
  var redirect=produce(specify,sources,flip,tether(search),when(something));
- var retrieve=stash(whether(match(/^node:/)
+ var retrieve=whether(match(/^node:/)
 ,produce(crop(2),flip,tether(command)),either
 (produce(precedent,search("source")),buffer
 (produce(crop(1),true,access)
 ,produce(drop(1),stash(redirect,0),patriate)
 )
-)));
+));
+ var report=pass((...route)=>console.log(
+ "Export "+route.slice(0,2).filter(string).map(address=>
+ /^file:/.test(address)?relate(address,import.meta.url):address).join(" to "))); var target=whether(tally(3),tag(["identifier","peer","attributes"]));
+ var check=buffer(whether(match({status:"evaluated"}),({namespace,identifier})=>prove(namespace,undefined,/^file:/.test(identifier)?relate(identifier,import.meta.url):identifier).then(disclose)),console.error);
 
  export default produce
-(resolve,retrieve
-,whether(tally(3),tag(["identifier","peer","attributes"])),rotate(1)
+(resolve,either(produce(precedent,search("module")),produce
+(report,stash(retrieve),target,rotate(1)
 ,buffer(interpret,produce(crop(1),note.bind(1),abort))
+,pass(check)
+))
 );
 
- export async function interpret(source,specifier,context={},depth=0)
+ export async function interpret(source,target,context={},depth=0)
 {// uses --experimental-vm-modules. 
- let {attributes,peer=folder(import.meta.url)+"/",identifier=specifier}=specifier;
+ let {attributes,peer=folder(import.meta.url)+"/",identifier=target}=target;
  let {protocol,host,port,pathname:absolute,href:address}=url(identifier,peer);
  merge(modules
 ,{[path(address)]:{source}
@@ -48,7 +54,7 @@
  },{identifier:address,context,cachedData});
  merge(modules,virtual,[absolute,"module"]);
  let links=await virtual.moduleRequests?.reduce(record(compose
-(drop(1),combine("specifier",swap(virtual),"attributes"),lift,context,push(depth+1),each({1:search("identifier")}),module
+(drop(1),combine("specifier",swap(virtual),"attributes"),lift,push(context,depth+1),each({1:search("identifier")}),module
 )),[]);
  virtual.linkRequests
 ?await virtual.linkRequests?.(links)
@@ -330,23 +336,23 @@
 {return compose.call(source,true,access,parse,format,serialize);
 };
 
- export async function test(namespace,tests,target=namespace)
-{// compose tests defined in namespace. 
+ export async function prove(namespace,proof,target=namespace)
+{// compose proofs defined in namespace. 
  if(string(namespace))
  namespace=await command(namespace);
- tests=tests||namespace.tests||{};
+ proof=proof||namespace.proof||{};
  let assert=await import("assert");
- let noncondition=either(not(defined),simple,is([array,infer("some",({condition})=>condition)]));
- let fails=await [tests].reduce(function test(term,tests,depth,path)
-{let {scope,context=[],route=[],terms=[],condition,benchmark}=tests;
+ let noncondition=either(not(defined),simple,is([array,infer("some",({range})=>range)]));
+ let fails=await [proof].reduce(function test(term,proof,depth,path)
+{let {scope,context=[],domain=[],law=[],range,benchmark}=proof;
  benchmark=benchmark&&measure(path.join("/"))
- return noncondition(condition)
-?compose(Object.entries,infer("reduce",record(([name,tests])=>
- test(term[name]??term,tests,depth+1,[depth?path:[],name].flat())),[]),"flat")(tests)
-:buffer(compose
-(...[route].flat(),benchmark
+ return noncondition(range)
+?compose(Object.entries,infer("reduce",record(([name,proof])=>
+ prove(term[name]??term,proof,depth+1,[depth?path:[],name].flat())),[]),"flat")(proof)
+:buffer(produce
+(...[domain].flat(),benchmark
 ,buffer(scope?tether(term):term),benchmark
-,...[terms].flat(),assert[condition]||condition,swap({})
+,...[law].flat(),assert[range]||range,swap({})
 ),({stack})=>(benchmark?.(),{[path.join("/")]:stack}))(...[context].flat());
 },namespace);
  fails=fails.reduce(merge,{});
@@ -355,7 +361,7 @@
 ,([item,order,length])=>
  item+(order%Math.floor(globalThis.process.stdout.columns/length)
 ?" ".repeat(length-item.length):"\n"));
- let report=[fails,tests,namespace].map((subject,index)=>
+ let report=[fails,proof,namespace].map((subject,index)=>
  Object.keys(subject).map(index?field=>field:field=>field.match(/(.*?)(\/|$)/)[1])
 ).map((names,index,groups,past=groups.slice(0,index).flat())=>
  names.filter(name=>!past.includes(name))
@@ -365,18 +371,36 @@
 ].map(format).join("")).filter(Boolean).join("\n")+"\x1b[0m\n";
  let {length}=Object.keys(fails);
  let groups={[colors[length?"red":"green"]+"Tested "+target+colors.steady]:[report,fails]};
- return length?abort(exit("Failed tests on "+target,disclose(groups))):groups;
+ return length?abort(exit("Failed proof on "+target,disclose(groups))):groups;
 };
 
  export var external=
  {URL,Object,Blob,Reflect,Buffer,TextEncoder,TextDecoder,AbortController
  ,setTimeout,setInterval,atob,global,performance
+ ,console:globalThis.console
  ,process:
- {env:{},argv:globalThis.process.argv,execArgv:[],stdin:globalThis.process.stdin,stdout:globalThis.process.stdout,stderr:globalThis.process.stderr
+ {env:{},argv:globalThis.process.argv,execArgv:[]
+ ,stdin:globalThis.process.stdin,stdout:globalThis.process.stdout,stderr:globalThis.process.stderr
  ,version:globalThis.process.version,versions:globalThis.process.versions
  ,cwd:process.cwd
  ,nextTick(term){term();}
  }//,globalThis,navigator:{},crypto
  //,isNaN,Object,Function,Promise,String,Array,Boolean,ArrayBuffer
  //,Math,Error,JSON,Date,Symbol,ReadableStream,WritableStream,RegExp
+ };
+
+ export var proof=
+ {relevant:{context:[{a:"x",".js":{b:"y"},".ts":{c:"z"}},"file.js"],law:[{a:"x",b:"y"}],range:"deepEqual"}
+ ,bust:{context:["missing"],law:[[true]],range:"deepEqual"}
+ ,interpret:{context:["export var a=1;","node:interpreted"],law:["namespace","a",1],range:"equal"}
+ ,prove:{context:[{f:a=>a},{f:{context:[1],law:[1],range:"equal"}},"sample"],law:[Object.keys,"length",1],range:"equal"}
+ ,resolve:
+ {relative:{context:["./a.js","file:///b/c.js"],law:[collect,["file:///b/a.js","file:///b/c.js"]],range:"deepEqual"}
+ ,bare:{context:["path","file:///b/c.js"],law:[collect,["node:path","file:///b/c.js"]],range:"deepEqual"}
+ ,attributes:{context:["./a.json","file:///b/c.js",{type:"json"}],law:[collect,["file:///b/a.json","file:///b/c.js",{type:"json"}]],range:"deepEqual"}
+ }
+ ,retrieve:
+ {file:{context:[import.meta.url],law:[drop(1),source=>source.includes("export default produce"),true],range:"equal"}
+ ,node:{context:["node:path"],law:[drop(1),({sep})=>sep,"/"],range:"equal"}
+ }
  };

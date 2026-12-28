@@ -7,8 +7,8 @@
  since data is anything and everything trapped statically inside transistors: 
  this text, the module it describes, and the files it loads as we will see soon. 
  
- Operations#b are simply data that instead trigger 
- dynamic voltage signals on them when streamed into a processor#b, 
+ Operations#b are simply data that represent voltage signals 
+ to toggle transistors dynamically when streamed into a processor#b, 
  from boot#b sequences to a runtime#b logic. 
 
  Ideally we know the operations we need 
@@ -16,7 +16,7 @@
  split them up, merge them together, or extract pieces of their combined structures.
  A series of such operations is called a procedure#b. 
 
- Usually this is far from simple though, because 
+ Usually this is far from simple, because 
  we conceive of procedures at a higher level of abstraction 
  than the primitive operations we have to induce them from by default. 
 
@@ -26,13 +26,20 @@
  changing their own state#b in our imagination. 
 
  These abstractions are unfortunately not natural to procedures, 
- making them only induce a fragmented#i state imperatively. 
+ making us only induce a fragmented#i state imperatively. 
  The impulse to meet our imagination is actually achievable though at an even higher level, 
  with generic functions#b that allow deductive expression of our intents instead. 
 
- Conceiving of these requires rare trans-disciplinary logical insight, 
- which ought to constitute the true craft of programming#i - namely (category theory)#b. 
- A record of functions ideally forming such a category is called a module#b. 
+ Conceiving of these requires a trans-disciplinary logical insight, 
+ which ought to be the true craft of programming#i - namely (category theory)#b. 
+ A record of functions ideally forming a homotopy sheaf is called a module#b. 
+ A network of modules thus ideally forms a coherent category, 
+ lending integrity to procedures commanded to them. 
+ A category is modeled with commutative diagrams, 
+ while a procedure can be modeled with string diagrams. 
+
+ Loading a module takes five steps: 
+ resolution, retrieval, interpretation, linking and evaluation. 
 
  Modules have been a javascript standard since 2015, 
  yet the dominance of its former procedural system ("commonjs") in the NPM registry 
@@ -48,23 +55,22 @@
  module interpretter exposed, allowing the choice 
  to upgrade the procedural system as much as possible instead. 
 
- Loading a module takes three steps: 
- resolution, retrieval and interpretation. 
-
 module#[["/Blik_2026_source.js/module/namespace/locate"],"source/fetch","module/digest",[["exports","locate"]],"inference/record",["module"],"module/serialize",[{"source":"/Blik_2026_module.js/module/namespace/locate","scale":0.8,"gutter":213}],"script","script/index"]{background:transparent;max-width:90%;margin:auto;border-radius:.5em;border:2px dashed #616161}
 
  A module is identified by its universal resource locator address (URL), 
- which consists of a "protocol://domain/path", but may be "specified" 
- relative to a target context that it can be resolved#b against. 
- Absolute specifiers resolve to Node's internal protocol by default. 
+ which consists of a protocol#b split by a colon, an optional authority#b 
+ and path#b split by slashes, former indicated by two "//author:code@host", 
+ and the resource name#b. A dot can reference a target path that 
+ a relative one needs to be resolved#b against, while an absolute path 
+ implies its authority, and a bare name Node's internal protocol. 
 
 resolve#[["/Blik_2026_source.js/module/namespace/locate"],"source/fetch","module/digest",[["exports","locate"]],"inference/record",["module"],"module/serialize",[{"source":"/Blik_2026_module.js/module/namespace/locate","scale":0.8,"gutter":213}],"script","script/index"]{background:transparent;max-width:90%;margin:auto;border-radius:.5em;border:2px dashed #616161}
 
  The module can then be retrieved#b by accessing#b this address, 
- loaded immediately from Node's internal protocol, 
- or a precedent#b on the record of modules#b. 
- This record is observed#b for additions to monitor#b 
- changes to modules at their address and reload them accordingly. 
+ or loaded immediately from Node's internal protocol or a precedent#b 
+ on the record of modules#b where it is added after interpretation. 
+ This record is observed#b for these additions to monitor#b 
+ changes to module sources at their address and reload them accordingly. 
 
 retrieve#[["/Blik_2026_source.js/module/namespace/access"],"source/fetch","module/digest",[["exports","interpret"]],"inference/record",["module"],"module/serialize",[{"source":"/Blik_2026_module.js/module/namespace/interpret","scale":0.8,"gutter":213}],"script","script/index"]{background:transparent;max-width:90%;margin:auto;border-radius:.5em;border:2px dashed #616161}
 

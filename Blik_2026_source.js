@@ -269,3 +269,30 @@
 {return Object.fromEntries(execArgv.filter(match(/^--/)).map(flag=>
  merge(flag.slice(2).split(/ |=/),{1:true},0)));
 };
+
+ export var proof=
+ {url:
+ {relative:{context:["./a.js","file:///b/c.js"],law:["href","file:///b/a.js"],range:"equal"}
+ ,parent:{context:["../a.js","file:///b/c.js"],law:["href","file:///a.js"],range:"equal"}
+ ,bare:{context:["path"],law:["href","node:path"],range:"equal"}
+ ,protocol:{context:["https://a.b/c.js"],law:["href","https://a.b/c.js"],range:"equal"}
+ }
+ ,rebase:
+ {sibling:{context:["./a.js","file:///b/c/d.js"],law:["file:///b/c/a.js"],range:"equal"}
+ ,parent:{context:["../a.js","file:///b/c/d.js"],law:["file:///b/a.js"],range:"equal"}
+ ,root:{context:["/a.js","file:///b/c/d.js"],law:["file:///a.js"],range:"equal"}
+ } 
+ ,relate:
+ {sibling:{context:["file:///b/a.js","file:///b/c.js"],law:["./a.js"],range:"equal"}
+ ,child:{context:["file:///b/c/a.js","file:///b/d.js"],law:["./c/a.js"],range:"equal"}
+ ,parent:{context:["file:///b/a.js","file:///b/c/d.js"],law:["../a.js"],range:"equal"}
+ }
+ ,path:{context:["https://a.b/c/d/?e=1"],law:["/c/d"],range:"equal"}
+ ,folder:{context:["/a/b/c.js"],law:["/a/b"],range:"equal"}
+ ,file:{context:["/a/b/c.js"],law:["c.js"],range:"equal"}
+ ,filename:{context:["/a/b/c.js"],law:["c"],range:"equal"}
+ ,query:{context:["https://a.b/?c=1&d=x"],law:[{c:1,d:"x"}],range:"deepEqual"}
+ ,flags:{context:[{execArgv:["--a=1","--b","-c"]}],law:[{a:"1",b:true}],range:"deepEqual"}
+ ,locate:{context:["./sources.json"],law:[file,"Blik_2023_sources.json"],range:"equal"}
+ ,access:{context:[address,true],law:[source=>source.includes("export async function access"),true],range:"equal"}
+ };

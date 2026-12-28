@@ -317,7 +317,7 @@ note(author)
  console.log(" Unstaged file: "+filepath));
 };
 
- export async function push(track,ref="HEAD",credentials="protocol.json",dir=process.cwd())
+ export async function push(credentials="protocol.json",track,ref="HEAD",dir=process.cwd())
 {// commit whatever's changed and push HEAD to whichever remote branch it descends from.
  let head=await git.resolveRef({fs,dir,ref});
  track=track?.split("/").concat(true)??await trace(head,dir);
