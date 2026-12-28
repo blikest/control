@@ -1,0 +1,1297 @@
+{
+  "digitalbazaar_2013_nodeforge.js":{"https://github.com/digitalbazaar/forge":{"v1.3.1":["lib/index.js",{"syntax":"commonjs"}]}},
+  "haverbeke_2012_acorn.js":{"https://github.com/acornjs/acorn":{"8.9.0":["acorn/src/index.js"]}},
+  "haverbeke_2012_acorn_walk.js":{"https://github.com/acornjs/acorn/acorn-walk":{"8.9.0":"acorn-walk/src/index.js"}},
+  "davidbonnet_2015_astring.js":{"https://github.com/davidbonnet/astring":{"v1.8.6":["src/astring.js"]}},
+  "xtuc_2020_acorn_importattributes.js":{"https://github.com/xtuc/acorn-import-attributes":{"v1.9.2":["src/index.js",{"alias":{"acorn":"./haverbeke_2012_acorn.js"}}]}},
+  "xtuc_2020_acorn_importassertions.js":{"https://github.com/xtuc/acorn-import-attributes":{"v1.7.6":["src/index.js",{"alias":{"acorn":"./haverbeke_2012_acorn.js"}}]}},
+  "eslint_2019_typescript_estree.js":{"https://github.com/typescript-eslint/typescript-eslint/packages/typescript-estree":{"v6.4.1":["src/parser.ts"]}},
+  "microsoft_2014_typescript.js":{"https://github.com/microsoft/TypeScript":{"v5.1.6":["src/compiler/_namespaces/ts.ts",{"syntax":"typescript"}]}},
+  "jridgewell_2015_sourcemap_codec.js":{"https://github.com/jridgewell/sourcemap-codec":{"v1.4.13":["src/sourcemap-codec.ts"]}},
+  "Harris_2014_magic_string.js":{"https://github.com/rich-harris/magic-string":{"v0.27.0":["src/index.js",{
+    "alias":{"@jridgewell/sourcemap-codec":"./jridgewell_2015_sourcemap_codec.js"},
+    "edit":{"DEBUG":"false"}
+  }]}},
+  "Harris_2016_is_reference.js":{"https://github.com/Rich-Harris/is-reference":{"v3.0.1":["src/index.js"]}},
+  "Harris_2015_estree_walker.js":{"https://github.com/Rich-Harris/estree-walker":{"v2.0.2":["src/index.js"]}},
+  "Harris_2016_locate_character.js":{"https://github.com/Rich-Harris/locate-character":{"v3.0.0":["src/index.js"]}},
+  "lukeed_2019_dequal.js":{"https://github.com/lukeed/flru":{"v2.0.3":["src/index.js"]}},
+  "lukeed_2019_flru.js":{"https://github.com/lukeed/flru":{"v1.0.2":["src/index.js"]}},
+  "sindresorhus_2015_builtin_modules_static.js":{"https://github.com/sindresorhus/builtin-modules":{"v3.3.0":["builtin-modules.json",{"syntax":"commonjs"}]}},
+  "sindresorhus_2015_builtin_modules.js":{"https://github.com/sindresorhus/builtin-modules":{"v3.3.0":["index.js",{"syntax":"commonjs"}]}},
+  "sindresorhus_2015_is-builtin-module.js":{"https://github.com/sindresorhus/is-builtin-module":{"v3.2.1":["index.js",{"syntax":"commonjs","alias":{"builtin-modules":"./sindresorhus_2015_builtin_modules.js"}}]}},
+  "micromatch_2018_picomatch.js":{"https://github.com/micromatch/picomatch":{"2.3.0":["lib/picomatch.js",{"syntax":"commonjs"}]}},
+  "definitely_2015_estree.js":{"https://registry.npmjs.org/@types/estree/-/estree-1.0.0.tgz":["index.d.ts"]},
+  "definitely_2015_resolve.js":{"https://registry.npmjs.org/@types/resolve/-/resolve-1.20.2.tgz":["index.d.ts"]},
+  "jorgebucaran_2018_colorette.js":{"https://github.com/jorgebucaran/colorette":{"2.0.20":["index.js",{"syntax":"commonjs"}]}},
+  "browserify_2011_resolve.js":{"https://github.com/browserify/resolve":{"v1.22.1":["index.js",{"syntax":"commonjs","alias":{
+    "path-parse":"./jbgutierrez_2021_path_parse.js",
+    "supports-preserve-symlinks-flag":"./ljharb_2022_preserve_symlinks_flag.js",
+    "is-core-module":"./ljharb_2014_is_core_module.js"
+  }}]}},
+  "Raynos_2014_function_bind.js":{"https://github.com/Raynos/function-bind":{"v1.1.1":["index.js",{"syntax":"commonjs"}]}},
+  "tarruda_2013_has.js":{"https://github.com/tarruda/has":{"v1.0.3":["src/index.js",{"syntax":"commonjs","alias":{"function-bind":"./Raynos_2014_function_bind.js"}}]}},
+  "ljharb_2014_is_core_module.js":{"https://github.com/inspect-js/is-core-module":{"v2.9.0":["index.js",{"syntax":"commonjs","alias":{"has":"./tarruda_2013_has.js"}}]}},
+  "ljharb_2022_preserve_symlinks_flag.js":{"https://github.com/inspect-js/node-supports-preserve-symlinks-flag":{"v1.0.0":["index.js",{"syntax":"commonjs"}]}},
+  "jbgutierrez_2021_path_parse.js":{"https://github.com/jbgutierrez/path-parse":{"v1.0.7":["index.js",{"syntax":"commonjs"}]}},
+  "timaschew_2014_is-module.js":{"https://github.com/component/is-module":{"1.0.0":["index.js",{"syntax":"commonjs"}]}},
+  "Fisher_2012_deepmerge.js":{"https://github.com/TehShrike/deepmerge":{"v4.3.1":["index.js",{"syntax":"commonjs","alias":{
+    "is-mergeable-object":"./TehStrike_2017_is-mergeable-object.js"
+  }}]}},
+  "TehStrike_2017_is-mergeable-object.js":{"https://github.com/TehShrike/is-mergeable-object":{"v1.1.0":["index.js",{"syntax":"commonjs"}]}},
+  "Harris_2015_rollup.js":{"https://github.com/rollup/rollup/src cli browser":{"v3.28.1":["src/node-entry.ts",{"syntax":"typescript","alias":{
+    "package.json":"./Harris_2015_rollup/0/package.json",
+    "acorn":"./haverbeke_2012_acorn.js",
+    "locate-character":"./Harris_2016_locate_character.js",
+    "acorn-import-assertions":"./xtuc_2020_acorn_importassertions.js",
+    "@rollup/pluginutils":"./Harris_2015_pluginutils.js",
+    "magic-string":"./Harris_2014_magic_string.js",
+    "acorn-walk":"./haverbeke_2012_acorn_walk.js",
+    "flru":"./lukeed_2019_flru.js",
+    "is-reference":"./Harris_2016_is_reference.js",
+    "@jridgewell/sourcemap-codec":"./jridgewell_2015_sourcemap_codec.js",
+    "builtin-modules/static":"./sindresorhus_2015_builtin_modules_static.js",
+    "colorette":"./jorgebucaran_2018_colorette.js",
+    "chokidar":"./paulmillr_2012_chokidar.js"
+  }}]}},
+  "Harris_2015_pluginutils.js":{"https://github.com/rollup/plugins/packages/pluginutils":{"pluginutils-v5.0.4":[
+    "packages/pluginutils/src/index.ts",
+    {"alias":{
+      "estree":"./definitely_2015_estree.js",
+      "estree-walker":"./Harris_2015_estree_walker.js",
+      "picomatch":"./micromatch_2018_picomatch.js"
+    }}
+  ]}},
+  "jonschlinkert_2015_matched.js":{"https://github.com/jonschlinkert/matched":{"v5.0.1":["index.js",{
+    "syntax":"commonjs",
+    "alias":{"glob":"./isaacs_2010_glob.js","picomatch":"./micromatch_2018_picomatch.js"},
+    "comment":"glob version 9 offers modular rewrite but also API changes. This module should adopt it."
+  }]}},
+  "Harris_2015_alias.js":{"https://github.com/rollup/plugins/packages/alias":{"alias-v5.0.0":["packages/alias/src/index.js"]}},
+  "Harris_2015_virtual.js":{"https://github.com/rollup/plugins/packages/virtual":{"virtual-v3.0.0":["packages/virtual/src/index.ts",{
+    "edit":{"{ (Plugin|RollupVirtualOptions) }":"{type $1}"}
+  }]}},
+  "Harris_2015_multientry.js":{"https://github.com/rollup/plugins/packages/multi-entry":{"multi-entry-v6.0.0":["packages/multi-entry/src/index.js",{
+    "edit":{"{ promise as matched }":"matched","matched\\(":"matched.promise("},
+    "alias":{"matched":"./jonschlinkert_2015_matched.js","@rollup/plugin-virtual":"./Harris_2015_virtual.js"}
+  }]}},
+  "Harris_2015_noderesolve.js":{"https://github.com/rollup/plugins/packages/node-resolve":{"node-resolve-v15.2.1":["packages/node-resolve/src/index.js",{
+    "alias":{
+      "deepmerge":"./Fisher_2012_deepmerge.js",
+      "resolve":"./browserify_2011_resolve.js",
+      "is-module":"./timaschew_2014_is-module.js",
+      "is-builtin-module":"./sindresorhus_2015_is-builtin-module.js",
+      "@rollup/pluginutils":"./Harris_2015_pluginutils.js",
+      "@types/resolve":"./definitely_2015_resolve.js"
+    }
+  }]}},
+  "Harris_2015_json.js":{"https://github.com/rollup/plugins/packages/json":{"json-v6.0.0":["packages/json/src/index.js",{"alias":{
+    "@rollup/pluginutils":"./Harris_2015_pluginutils.js"
+  }}]}},
+  "isaacs_2011_rimraf.js": {
+    "https://github.com/isaacs/rimraf": {
+      "v4.4.0": [
+        "src/index.ts",
+        {
+          "syntax":"commonjs",
+          "./Harris_2015_alias.js": {"entries": [{"find": "^(.*)\\.js$", "replacement": "$1.ts"}]}
+        }
+      ]
+    }
+  },
+  "lupomontero_2019_psl.js":{"https://github.com/lupomontero/psl":{"v1.1.33":["index.js",{
+    "syntax":"commonjs",
+    "alias":{"punycode":"./Bynens_2011_punycode.js"}
+  }]}},
+  "ryanzim_2017_universalify.js":{"https://github.com/RyanZim/universalify":{"v0.2.0":["index.js",{"syntax":"commonjs"}]}},
+  "unshiftio_2014_querystringify.js":{"https://github.com/unshiftio/querystringify":{"2.1.1":["index.js",{"syntax":"commonjs"}]}},
+  "unshiftio_2015_port_requisite.js":{"https://github.com/unshiftio/requires-port":{"1.0.0":["index.js",{"syntax":"commonjs"}]}},
+  "unshiftio_2014_urlparse.js":{"https://github.com/unshiftio/url-parse/":{"1.5.3":[
+    "index.js",{"syntax":"commonjs","alias":{
+      "requires-port":"./unshiftio_2015_port_requisite.js",
+      "querystringify":"./unshiftio_2014_querystringify.js"
+    }}
+  ]}},
+  "Bynens_2011_punycode.js":{"https://github.com/mathiasbynens/punycode.js":{"v2.1.1":["punycode.js",{"syntax":"commonjs"}]}},
+  "salesforce_2011_toughcookie.js": {
+    "https://github.com/salesforce/tough-cookie": {
+      "v4.1.2": [
+        "lib/cookie.js", {
+          "edit":{"lib/utilHelper.js":{"require\\(\"util\"\\)":"null"}},
+          "alias": {
+            "punycode/": "./Bynens_2011_punycode.js","url-parse":"./unshiftio_2014_urlparse.js","universalify":"./ryanzim_2017_universalify.js",
+            "psl":"./lupomontero_2019_psl.js"
+          },
+          "syntax":"commonjs"
+        }
+      ]
+    }
+  },
+  "domenic_2014_webidl.js":{"https://github.com/jsdom/webidl-conversions":{"v7.0.0":["lib/index.js",{"syntax":"commonjs"}]}},
+  "domenic_2016_html_encodingsniffer.js":{"https://github.com/jsdom/html-encoding-sniffer": {"v3.0.0": ["lib/html-encoding-sniffer.js",{"syntax":"commonjs","alias":{"whatwg-encoding":"./domenic_2016_whatwg_encoding.js"}}]}},
+  "isaacs_2015_yallist.js":{"https://github.com/isaacs/yallist":{"v4.0.0":["yallist.js",{"syntax":"commonjs"}]}},
+  "isaacs_2017_minipass.js":{"https://github.com/isaacs/minipass": {"v3.1.0": ["index.js", {
+    "syntax":"commonjs",
+    "alias":{"yallist":"./isaacs_2015_yallist.js"}
+  }]}},
+  "isaacs_2019_minipass_sized.js":{"https://github.com/isaacs/minipass-sized":{"v1.0.3":["index.js",{"syntax":"commonjs","alias":{"minipass":"./isaacs_2017_minipass.js"}}]}},
+  "isaacs_2017_minizlib.js":{"https://github.com/isaacs/minizlib":{"v2.0.0":["index.js",{"syntax":"commonjs","alias":{"minipass":"./isaacs_2017_minipass.js"}}]}},
+  "isaacs_2019_minipass_fetch.js":{"https://github.com/npm/minipass-fetch":{"v1.4.1":["lib/index.js",
+    {
+      "syntax":"commonjs",
+      "alias": {
+        "minizlib": "./isaacs_2017_minizlib.js",
+        "minipass": "./isaacs_2017_minipass.js",
+        "minipass-sized": "./isaacs_2019_minipass_sized.js"
+      },
+      "comment":"encoding is an optional dependency, its failed resolution is handled by the module"
+    }
+  ]}},
+  "isaacs_2011_minimatch.js":{"https://github.com/isaacs/minimatch":{"v5.0.1":["minimatch.js",{"alias":{"brace-expansion":"./isaacs_2014_brace_expansion.js"},"syntax":"commonjs"}]}},
+  "isaacs_2013_balanced_match.js":{"https://github.com/isaacs/balanced-match":{"0.1.0":["index.js",{"syntax":"commonjs"}]}},
+  "isaacs_2014_brace_expansion.js":{"https://registry.npmjs.org/brace-expansion/-/brace-expansion-2.0.1.tgz":["index.js",{"syntax":"commonjs","alias":{"balanced-match":"./isaacs_2013_balanced_match.js"}}]},
+  "isaacs_2012_once.js":{"https://github.com/isaacs/once":{"v1.3.0":["once.js",{"syntax":"commonjs"}]}},
+  "isaacs_2014_wrappy.js":{"https://github.com/isaacs/wrappy":{"v1.0.0":["wrappy.js",{"syntax":"commonjs"}]}},
+  "isaacs_2015_inherits.js":{"https://github.com/isaacs/inherits":{"v2.0.4":["inherits.js",{"syntax":"commonjs"}]}},
+  "isaacs_2014_inflight.js":{"https://github.com/isaacs/inflight":{"v1.0.4":["inflight.js",{"syntax":"commonjs","alias":{"wrappy":"./isaacs_2014_wrappy.js","once":"./isaacs_2012_once.js"}}]}},
+  "isaacs_2016_fs_realpath.js":{"https://github.com/isaacs/fs.realpath":{"v1.0.0":["index.js",{"syntax":"commonjs"}]}},
+  "isaacs_2010_glob.js":{"https://github.com/isaacs/node-glob":{"v8.0.3":["glob.js",{
+    "syntax":"commonjs",
+    "alias":{
+      "inflight":"./isaacs_2014_inflight.js",
+      "inherits":"./isaacs_2015_inherits.js","minimatch":"./isaacs_2011_minimatch.js",
+      "once":"./isaacs_2012_once.js","fs.realpath":"./isaacs_2016_fs_realpath.js"
+    },
+    "edit":{"sync.js":{"var Glob = .*?\n":""}},
+    "comment":"pointless, unused circular dependency detached. Version 9 upgrade recommended."
+  }]}},
+  "w3c_2016_webidl2.js": {
+    "https://github.com/w3c/webidl2.js": {
+      "v24.4.0": [
+        "index.js", {
+          "edit":{"index.js":{"export":"import","^((?:.*[\n$])*)": "$1\nexport default {parse,write,validate,WebIDLParseError};"}},
+          "comment":"webidl2js requires (aka default-imports) this module, despite it only re-exports namespaces. re-exported namespaces can't be default exported, hence the conversion to imports before the new default export."
+        }
+      ]
+    }
+  },
+  "domenic_2022_jsdom_webidl2js.js": {
+    "https://github.com/jsdom/webidl2js": {
+      "v17.1.0": [
+        "lib/transformer.js", {
+          "scripts": "./domenic_2022_jsdom_webidl2js_output_utils.js",
+          "syntax":"commonjs",
+          "alias": {
+            "webidl2": "./w3c_2016_webidl2.js",
+            "webidl-conversions": "./domenic_2014_webidl.js"
+          },
+          "detach":["prettier"],
+          "edit":{"lib/transformer.js":{
+            "_prettify\\(source\\) \\{": "_prettify(source){return source;",
+            "\"output/utils.js\"":"\"../../../domenic_2022_jsdom_webidl2js_output_utils.js\"",
+            "(utilsText = await )(.*?);":"$1new Promise(function expect_utils_bundle(resolve){$2.then(resolve).catch(fail=>console.log(\"Awaiting webidl output_utils bundle for \"+import.meta.url+\"...\")||setTimeout(time=>expect_utils_bundle(resolve),2500))})"
+          }},
+          "replace": {
+            "lib/transformer.js":{"Literal":{"../../../domenic_2022_jsdom_webidl2js_output_utils.js":"domenic_2022_jsdom_webidl2js_output_utils.js"}}
+          },
+          "comment":"prettier was easy to detach with one small edit. libs/output/utils.js asset is preserved in a separate bundle, and therefore awaited in case it's preceded by usage."
+        }
+      ]
+    }
+  },
+  "domenic_2022_jsdom_webidl2js_output_utils.js": {
+    "https://github.com/jsdom/webidl2js/lib/output/utils.js": {
+      "v17.1.0": [
+        "lib/output/utils.js",{
+          "syntax":"commonjs",
+          "comment": "preserved during webidl2js bundling as a static part of scripts written by its Transformer (used by eg. whatwg_url's transform and jsdom's convert script to produce webidl modules)."
+        }
+      ]
+    }
+  },
+  "Mayr_2017_tr46.js":{"https://github.com/jsdom/tr46":{"v4.1.1":["index.js",{
+    "syntax":"commonjs",
+    "scripts":["Mayr_2017_tr46/0/scripts/generateMappingTable.js","Mayr_2017_tr46/0/scripts/generateRegexes.js"],
+    "alias":{
+      "punycode/":"./Bynens_2011_punycode.js",
+      "minipass-fetch":"./isaacs_2019_minipass_fetch.js",
+      "regenerate":"./Bynens_2013_regenerate.js",
+      "@unicode/unicode-15.0.0/General_Category/Mark/code-points.js":"./Bynens_2022_unicode_Mark.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/Left_To_Right/code-points.js":"./Bynens_2022_unicode_LTR.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/Right_To_Left/code-points.js":"./Bynens_2022_unicode_RTL.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/Arabic_Letter/code-points.js":"./Bynens_2022_unicode_Arabic.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/European_Number/code-points.js":"./Bynens_2022_unicode_EU_number.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/European_Separator/code-points.js":"./Bynens_2022_unicode_EU_separator.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/European_Terminator/code-points.js":"./Bynens_2022_unicode_EU_terminator.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/Common_Separator/code-points.js":"./Bynens_2022_unicode_Common_separator.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/Nonspacing_Mark/code-points.js":"./Bynens_2022_unicode_Nonspacing_mark.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/Boundary_Neutral/code-points.js":"./Bynens_2022_unicode_Neutral_Boundary.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/Other_Neutral/code-points.js":"./Bynens_2022_unicode_Neutral.js",
+      "@unicode/unicode-15.0.0/Bidi_Class/Arabic_Number/code-points.js":"./Bynens_2022_unicode_Arabic_number.js"
+    },
+    "edit":{
+      "scripts/generateMappingTable.js":{"main\\(\\)\\.catch":"module.exports=main().catch"},
+      "scripts/generateRegexes.js":{"main\\(\\)\\.catch":"module.exports=main().catch","`(.*)\\${unicodeVersion}(.*)`":"\"$115.0.0$2\""}
+    }
+  }]}},
+  "Bynens_2022_unicode_Mark.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Mark":{"v1.3.1":["General_Category/Mark/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_LTR.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/Left_To_Right":{"v1.3.1":["Bidi_Class/Left_To_Right/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_RTL.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/Right_To_Left":{"v1.3.1":["Bidi_Class/Right_To_Left/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_Arabic.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/Arabic_Letter":{"v1.3.1":["Bidi_Class/Arabic_Letter/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_EU_number.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/European_Number":{"v1.3.1":["Bidi_Class/European_Number/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_EU_separator.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/European_Separator":{"v1.3.1":["Bidi_Class/European_Separator/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_EU_terminator.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/European_Terminator":{"v1.3.1":["Bidi_Class/European_Terminator/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_Common_separator.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/Common_Separator":{"v1.3.1":["Bidi_Class/Common_Separator/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_Nonspacing_mark.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/Nonspacing_Mark":{"v1.3.1":["Bidi_Class/Nonspacing_Mark/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_Neutral_Boundary.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/Boundary_Neutral":{"v1.3.1":["Bidi_Class/Boundary_Neutral/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_Neutral.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/Other_Neutral":{"v1.3.1":["Bidi_Class/Other_Neutral/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_Arabic_number.js":{"https://github.com/node-unicode/unicode-15.0.0/Bidi_Class/Arabic_Number":{"v1.3.1":["Bidi_Class/Arabic_Number/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_whitespace.js":{"https://github.com/node-unicode/unicode-15.0.0/Binary_Property/White_Space":{"v1.3.1":["Binary_Property/White_Space/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_diacritics.js":{"https://github.com/node-unicode/unicode-15.0.0/Block/Combining_Diacritical_Marks":{"v1.3.1":["Block/Combining_Diacritical_Marks/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_letter.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Letter":{"v1.3.1":["General_Category/Letter/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_lowercase.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Lowercase_Letter":{"v1.3.1":["General_Category/Lowercase_Letter/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_Mark.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Mark":{"v1.3.1":["General_Category/Mark/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_number.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Number":{"v1.3.1":["General_Category/Number/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_dash.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Dash_Punctuation":{"v1.3.1":["General_Category/Dash_Punctuation/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_connector.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Connector_Punctuation":{"v1.3.1":["General_Category/Connector_Punctuation/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_initial.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Initial_Punctuation":{"v1.3.1":["General_Category/Initial_Punctuation/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_other_punctuation.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Other_Punctuation":{"v1.3.1":["General_Category/Other_Punctuation/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_open_punctuation.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Open_Punctuation":{"v1.3.1":["General_Category/Open_Punctuation/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_close_punctuation.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Close_Punctuation":{"v1.3.1":["General_Category/Close_Punctuation/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2022_unicode_final_punctuation.js":{"https://github.com/node-unicode/unicode-15.0.0/General_Category/Final_Punctuation":{"v1.3.1":["General_Category/Final_Punctuation/code-points.js",{"syntax":"commonjs"}]}},
+  "Bynens_2013_regenerate.js":{"https://github.com/mathiasbynens/regenerate":{"v1.4.2":["regenerate.js",{"syntax":"commonjs"}]}},
+  "Isonen_2014_jss.js":{"https://github.com/cssinjs/jss/packages/jss":{"v10.10.0":["packages/jss/src/index.js",{
+    "alias":{"is-in-browser":"./Anderson_2016_isinbrowser.js"},
+    "detach":["tiny-warning"],
+    "edit":{"warning\\(":"console.warn(","process.env.VERSION":"undefined"},
+    "comment":"tiny-warning is a useless module for server-side logging."
+  }]}},
+  "Isonen_2014_jss_nested.js":{"https://github.com/cssinjs/jss/packages/jss-plugin-nested":{"v10.10.0":["packages/jss-plugin-nested/src/index.js",{"detach":["tiny-warning"],"edit":{"warning\\(":"console.warn("}}]}},
+  "Isonen_2014_jss_extend.js":{"https://github.com/cssinjs/jss/packages/jss-plugin-extend":{"v10.10.0":["packages/jss-plugin-extend/src/index.js",{"detach":["tiny-warning"],"edit":{"warning\\(":"console.warn("}}]}},
+  "Isonen_2014_jss_global.js":{"https://github.com/cssinjs/jss/packages/jss-plugin-global":{"v10.10.0":["packages/jss-plugin-global/src/index.js",{"alias":{"jss":"./Isonen_2014_jss.js"}}]}},
+  "Anderson_2016_isinbrowser.js":{"https://github.com/tuxsudo/is-in-browser":{"v.2.0.0":["src/index.ts"]}},
+  "domenic_2015_whatwg_url.js": {
+    "https://github.com/jsdom/whatwg-url": {
+      "v12.0.0": [
+        "index.js", {
+          "syntax":"commonjs",
+          "scripts": ["./domenic_2015_whatwg_url/0/scripts/transform.js"],
+          "alias":{
+            "webidl-conversions":"./domenic_2014_webidl.js","tr46":"./Mayr_2017_tr46.js",
+            "rimraf": "./isaacs_2011_rimraf.js",
+            "webidl2js": "./domenic_2022_jsdom_webidl2js.js",
+            "minipass-fetch": "./isaacs_2019_minipass_fetch.js"
+          },
+          "edit": {"scripts/transform.js": {
+            "transformer\\.generate": "module.exports=transformer.generate"
+          }},
+          "comment":"commonjs executes synchronously, so its thread needs to be exported to track after modularization."
+        }
+      ]
+    }
+  },
+  "domenic_2015_whatwg_url_webidl_wrapper.js": {
+    "https://github.com/jsdom/whatwg-url": {
+      "v12.0.0": [
+        "webidl2js-wrapper.js", {
+          "syntax":"commonjs",
+          "scripts": ["./domenic_2015_whatwg_url_webidl_wrapper/0/scripts/transform.js"],
+          "alias":{
+            "webidl-conversions":"./domenic_2014_webidl.js","tr46":"./Mayr_2017_tr46.js",
+            "rimraf": "./isaacs_2011_rimraf.js",
+            "webidl2js": "./domenic_2022_jsdom_webidl2js.js",
+            "minipass-fetch": "./isaacs_2019_minipass_fetch.js"
+          },
+          "edit": {"scripts/transform.js": {
+            "transformer\\.generate": "module.exports=transformer.generate"
+          }},
+          "comment":"commonjs executes synchronously, so its thread needs to be exported to track after modularization."
+        }
+      ]
+    }
+  },
+  "facebook_2014_flow_parser.js":{"https://registry.npmjs.org/flow-parser/-/flow-parser-0.216.1.tgz":["flow_parser.js",{
+    "syntax":"commonjs",
+    "edit":{"require\\(z_\\)":"require('fs')"}
+  }]},
+  "facebook_2013_react.js":{"https://github.com/facebook/react/packages/react packages/shared":{"v18.3.1":["packages/react/src/React.js",{
+    "syntax":"flow",
+    "edit":{
+      "__DEV__":"false",
+      "packages/react/src/ReactServerContext.js":{"shared/ReactSharedInternals":"./ReactSharedInternals.js"},
+      "packages/react":{"from 'shared/":"from '../../shared/"},
+      "packages/shared":{"shared/ReactSharedInternals":"../react/src/ReactSharedInternals.js","from 'shared/":"from './","__EXPERIMENTAL__":"false","__PROFILE__":"false"}
+    },
+    "alias":{"shared/ReactSharedInternals.js":{"react":"./facebook_2013_react/0/packages/react/src/React.js"}},
+    "comment":"shared/ReactSharedInternals circularly imports React, which imports it back indirectly. redirected those imports to the original react/src/ReactSharedInternals..."
+  }]}},
+  "facebook_2013_react_dom_client.js":{"https://github.com/facebook/react/packages/react-dom packages/shared packages/react-reconciler packages/scheduler react-dom-bindings/src react-client/src/ReactClientConsoleConfigBrowser.js":
+    {"v18.3.1":["packages/react-dom/src/client/ReactDOM.js",{
+      "syntax":"flow",
+      "edit":{
+        "packages/react-dom/src/events/plugins":{"from '(shared|react-reconciler)":"from '../../../../$1"},
+        "packages/react-dom":{"from '(shared|react-reconciler|scheduler)":"from '../../../$1"},
+        "packages/react-reconciler":{
+          "from '(react-dom-bindings|react-client|react-dom)":"from '../../../$1",
+          "from '(shared|scheduler)":"from '../../$1",
+          "from 'react-reconciler":"from '.."
+        },
+        "packages/react-dom-bindings":{
+          "from '(react-reconciler|react-dom-bindings|react-dom|shared)":"from '../../../$1"
+        },
+        "packages/shared":{"from 'shared/":"from './","__EXPERIMENTAL__":"false","__PROFILE__":"false"},
+        "__DEV__":"false"
+      },
+      "alias":{
+        "react":"./facebook_2013_react.js",
+        "./ReactFiberHostConfig":"./facebook_2013_react_dom_client/0/packages/react-reconciler/src/forks/ReactFiberHostConfig.dom.js"
+      }
+    }]
+  }},
+  "facebook_2013_react_dom_server.js":{"https://github.com/facebook/react/packages/react-dom packages/react-server packages/shared":{"v18.3.1":["packages/react-dom/src/server/ReactDOMFizzServerNode.js","packages/react-dom/src/server/ReactDOMLegacyServerNode.js",{
+    "syntax":"flow",
+    "edit":{
+      "__DEV__":"false",
+      "packages/react-server/src":{"from '(shared)":"from '../../$1"},
+      "packages/shared":{"from '(shared)":"from './","__EXPERIMENTAL__":"false","__PROFILE__":"false"},
+      "from '(react-server|shared)":"from '../../../$1",
+      "ReactDOMFizzServerNode.js":{", ReactVersion as version":""}
+    },
+    "alias":{
+      "react":"./facebook_2013_react.js",
+      "./ReactServerFormatConfig":"./facebook_2013_react_dom_server/0/packages/react-dom/src/server/ReactDOMServerFormatConfig.js",
+      "./ReactServerStreamConfig":"./facebook_2013_react_dom_server/0/packages/react-server/src/ReactServerStreamConfigNode.js",
+      "../../../react-server/src/ReactServerStreamConfig":"./facebook_2013_react_dom_server/0/packages/react-server/src/ReactServerStreamConfigNode.js"
+    }
+  }]}},
+  "remix_2015_history.js":{"https://github.com/remix-run/history/packages/history":{"v5.3.0":["packages/history/index.ts",{"edit":{"__DEV__":"false"}}]}},
+  "remix_2014_react_router_dom.js":{"https://github.com/remix-run/react-router/packages/react-router-dom packages/react-router":{"v6.3.0":["packages/react-router-dom/index.tsx",{
+    "syntax":"typescript","edit":{"__DEV__":"false","lib/components.tsx":{", Navigator":""}},
+    "alias":{
+      "react":"./facebook_2013_react.js","react-dom":"./facebook_2013_react_dom_client.js","history":"./remix_2015_history.js",
+      "react-router":"./remix_2014_react_router_dom/0/packages/react-router/index.ts"
+    }
+  }]}},
+  "remix_2014_react_router_dom_server.js":{"https://github.com/remix-run/react-router/packages/react-router-dom":{"v6.3.0":["packages/react-router-dom/server.tsx",{
+    "syntax":"typescript",
+    "edit":{"server.tsx":{", Location, To":""}},
+    "alias":{"react":"./facebook_2013_react.js","history":"./remix_2015_history.js","react-router-dom":"./remix_2014_react_router_dom.js"}
+  }]}},
+  "mui_2014_material.js":{"https://github.com/mui/material-ui/packages/mui-material":{"v5.14.10":[
+    "src/index.ts",
+    {"comment":"dependencies go to deep, let's just not use this okay? do really you need babel as runtime dependency for a layout library?"}
+  ]}},
+  "domenic_2016_whatwg_encoding.js": {
+    "https://github.com/jsdom/whatwg-encoding": {
+      "v2.0.0": [
+        "lib/whatwg-encoding.js",
+        { "scripts": "./domenic_2016_whatwg_encoding/0/scripts/update.js",
+          "syntax":"commonjs",
+          "alias": {
+            "minipass-fetch": "./isaacs_2019_minipass_fetch.js",
+            "iconv-lite":"./ashtuchkin_2012_iconv_lite.js"
+          },
+          "edit": {"scripts/update.js": {
+            "(res = await (fetch\\((.*)\\)));":"$1.catch(function retry(fail,index=1){if(index<50)return console.log(index+\"/50 attempt to fetch \"+$3+\": \"+fail.stack),$2.catch(fail=>retry(fail,index+1));throw fail;})",
+            "(main\\(\\)\\.catch)":"module.exports=$1"
+          }}
+        }
+      ]
+    }
+  },
+  "domenic_2016_whatwg_mimetype.js":{"https://github.com/jsdom/whatwg-mimetype":{"v3.0.0":["lib/mime-type.js",{"syntax":"commonjs"}]}},
+  "Skovoroda_2018_saferbuffer.js":{"https://github.com/ChALkeR/safer-buffer":{"v2.1.2":["safer.js",{"syntax":"commonjs"}]}},
+  "ashtuchkin_2012_iconv_lite.js":{"https://github.com/ashtuchkin/iconv-lite":{"v0.6.3":["lib/index.js",{
+    "syntax":"commonjs",
+    "alias":{"safer-buffer":"./Skovoroda_2018_saferbuffer.js"},
+    "edit":{"encodings/index.js":{"var module = modules":"let module=modules"}},
+    "comment":"hoisted commonjs variable named 'module' edited to local scope to not conflict with inserted module variable in module scope after standardization."
+  }]}},
+  "rrweb_2010_cssom.js": {"https://github.com/rrweb-io/CSSOM": {"a469aae2f92e454e669aec821781626924f98d17": ["lib/index.js", {
+    "scripts":["./rrweb_2010_cssom/0/build.js"],
+    "syntax":"commonjs",
+    "edit":{
+      "lib/parse.js":{"(CSSOM\\.CSSStyleDeclaration = require\\('\\.\\/CSSStyleDeclaration'\\).CSSStyleDeclaration)":"!async function(){$1}()"},
+      "lib/CSSStyleSheet.js":{
+        "CSSOM = ({(?:.*\n)*?});((?:.*\n)*)(CSSOM.CSSStyleSheet.prototype =(?:.*\n)*)(exports.CSSStyleSheet =)":"CSSOM={};!async function(){Object.assign(CSSOM,$1);\n$3}();\n$2$4",
+        "(CSSOM\\.parse = require\\('\\.\\/parse'\\).parse)":"!async function(){$1}()"
+      },
+      "lib/CSSStyleRule.js":{"var CSSOM = ({(?:.*\n)*?});((?:.*\n)*)(CSSOM.CSSStyleRule.prototype =(?:.*\n)*)(CSSOM.CSSStyleRule.parse =)":"var CSSOM={};\n!async function(){Object.assign(CSSOM,$1);\n$3}();\n$2$4"},
+      "lib/CSSFontFaceRule.js":{"var CSSOM = ({(?:.*\n)*?});((?:.*\n)*)(CSSOM.CSSFontFaceRule.prototype =(?:.*\n)*)(exports.CSSFontFaceRule =)":"var CSSOM={};\n!async function(){Object.assign(CSSOM,$1);\n$3}();\n$2$4"},
+      "lib/CSSKeyframeRule.js":{"var CSSOM = ({(?:.*\n)*?});((?:.*\n)*)(CSSOM.CSSKeyframeRule.prototype =(?:.*\n)*)(exports.CSSKeyframeRule =)":"var CSSOM={};\n!async function(){Object.assign(CSSOM,$1);\n$3}();\n$2$4"},
+      "build.js":{
+          "__dirname":"PATH.dirname(new URL(import.meta.url).pathname)",
+          "process.stdout":"module.exports=process.stdout",
+          ", 0755":""
+      }
+    },
+    "comment":"circular requires edited dynamic to resolve horrific circular dependency. there must be a generic way to modularize synchronous circular imports without these edits (rollup's commonjs plugin may have hints). This way, some throttling is expected before the module is ready to use. Hopefully not many commonjs dependencies have such an insane structure for this to need general support."
+  }]}},
+  "Sakas_2018_cssstyle.js": {"https://github.com/jsdom/cssstyle": {
+    "v3.0.0": [
+      "lib/CSSStyleDeclaration.js", {
+        "syntax":"commonjs",
+        "scripts": ["./Sakas_2018_cssstyle/0/scripts/download_latest_properties.js","./Sakas_2018_cssstyle/0/scripts/generate_implemented_properties.js","./Sakas_2018_cssstyle/0/scripts/generate_properties.js"],
+        "edit":{
+          "scripts/download_latest_properties.js":{
+            "(res = await (fetch\\(url\\)));":"$1.catch(function retry(fail,index=1){if(index<50)return console.log(index+\"/50 attempt to fetch \"+url+\": \"+fail.stack),$2.catch(fail=>retry(fail,index+1));throw fail;})",
+            "main\\(\\)\\.catch":"module.exports=main().catch",
+            "(out_file.end\\(function \\(err\\) {)":"return new Promise(resolve=>$1resolve(err);",
+            "(ties.\\'\\);\n  }\\))":"$1)"
+          },
+          "scripts/generate_implemented_properties.js":{
+            "^((?:.*[\n$])*)":" let [{promises:{readdir:r,writeFile:w}},{dirname:d,basename:b}]=await Promise.all(['fs','path'].map(m=>import(m)))\n,l=d(new URL(import.meta.url).pathname)\n,f=await r(l+'/../lib/properties').then(f=>\n new Set(f.flatMap(f=>/\\.js$/.test(f)?b(f,'.js').replace(/[A-Z]/,'-$&').replace(/^([^-]+)-/,(m,g)=>\n ['o','moz','ms','webkit'].includes(g)?'-'+m:m).toLowerCase():[])));\n module.exports=w(l+'/../lib/implementedProperties.js','module.exports=new Set('+JSON.stringify(Array.from(f))+')');"
+          },
+          "scripts/generate_properties.js":{
+            "^((?:.*[\n$])*)":"let [{promises:{readdir:r,writeFile:w}},{dirname:d,basename:b}]=await Promise.all(['fs','path'].map(m=>import(m)))\n,l=d(new URL(import.meta.url).pathname)\n,f=await r(l+'/../lib/properties').then(f=>\n Array.from(new Set(f.flatMap((f,n)=>[n=b(f,'.js'),n.replace(/[A-Z]/,'-$&').replace(/^([^-]+)-/,(m,g)=>\n ['o','moz','ms','webkit'].includes(g)?'-'+m:m).toLowerCase()].map(n=>'\"'+n+'\":require(\"./properties/'+f+'\").definition')))));\n f='const properties={'+f+'};module.exports=function(prototype){Object.defineProperties(prototype,properties);}';\n module.exports=w(l+'/../lib/properties.js',f)"
+          }
+        },
+        "alias": {"rrweb-cssom": "./rrweb_2010_cssom.js","minipass-fetch":"./isaacs_2019_minipass_fetch.js"},
+        "comment":"generate_implemented_properties originally generates an imperative script from ast literal, with babel (!), instead of simply iterating directly.... \n generate_properties is a simple bundler: parses property files listing their dependencies, sorts external dependencies above local, reconciles namespace of exports and imports, exports function to extend a prototype with property namespace entries, in dashed and camel case. the last step is sufficient input for an external bundler."
+      }
+    ]
+  }},
+  "McKenzie_2014_babel_types.js": {"https://github.com/babel/babel/packages/babel-types": {"v6.13.0": ["src/index.js",{"syntax": "typescript"}]}},
+  "domenic_2018_dataurls.js":{"https://github.com/jsdom/data-urls":{"v4.0.0":["lib/parser.js",{"syntax":"commonjs","alias":{
+    "whatwg-url": "./domenic_2015_whatwg_url.js",
+    "whatwg-mimetype": "./domenic_2016_whatwg_mimetype.js",
+    "abab":"./Carpenter_2015_abab.js"
+  }}]}},
+  "Carpenter_2015_abab.js":{"https://github.com/jsdom/abab":{"2.0.6":["index.js",{"syntax":"commonjs"}]}},
+  "wel_2015_symbol_tree.js":{"https://github.com/jsdom/js-symbol-tree":{"v3.2.4":["lib/SymbolTree.js",{"syntax":"commonjs"}]}},
+  "domenic_2017_domexception_webidl2js-wrapper.js":{"https://github.com/jsdom/domexception":{"v4.0.0":["webidl2js-wrapper.js",{
+    "syntax":"commonjs",
+    "scripts":"./domenic_2017_domexception_webidl2js-wrapper/0/scripts/generate.js",
+    "alias":{"webidl-conversions":"./domenic_2014_webidl.js","webidl2js":"./domenic_2022_jsdom_webidl2js.js"},
+    "edit":{"scripts/generate.js":{"transformer\\.generate": "module.exports=transformer.generate"}},
+    "comment":"commonjs executes synchronously, so its thread needs to be exported to track after modularization."
+  }]}},
+  "jonathanong_2014_mimedb.js":{"https://github.com/jshttp/mime-db":{"v1.24.0":["index.js",{"syntax":"commonjs"}]}},
+  "felixge_2011_delayedstream.js":{"https://github.com/felixge/node-delayed-stream":{"1.0.0":["lib/delayed_stream.js",{"syntax":"commonjs"}]}},
+  "jonathanong_2014_mimetypes.js":{"https://github.com/jshttp/mime-types":{"2.1.12":["index.js",{"syntax":"commonjs","alias":{"mime-db":"./jonathanong_2014_mimedb.js"}}]}},
+  "felixge_2015_combined_stream.js":{"https://github.com/felixge/node-combined-stream":{"v1.0.8":["lib/combined_stream.js",{"syntax":"commonjs","alias":{"delayed-stream":"./felixge_2011_delayedstream.js"}}]}},
+  "alexindigo_2016_asynckit.js":{"https://github.com/alexindigo/asynckit":{"v0.4.0":["index.js",{"syntax":"commonjs"}]}},
+  "alexindigo_2013_formdata.js":{"https://github.com/form-data/form-data":{"v4.0.0":["lib/form_data.js",{"syntax":"commonjs","alias":{
+    "asynckit":"./alexindigo_2016_asynckit.js","combined-stream":"./felixge_2015_combined_stream.js","mime-types":"./jonathanong_2014_mimetypes.js"
+  }}]}},
+  "rauchg_2012_ms.js":{"https://github.com/vercel/ms":{"2.1.2":["index.js",{"syntax":"commonjs"}]}},
+  "MikeMcl_2014_decimal.js":{"https://github.com/MikeMcl/decimal.js":{"v10.4.3":["decimal.mjs"]}},
+  "Holowaychuk_2011_debug.js":{"https://github.com/debug-js/debug":{"4.3.4":["src/node.js",{
+    "syntax":"commonjs",
+    "alias":{"ms":"./rauchg_2012_ms.js"},
+    "edit":{"src/node.js":{"module\\.exports = require":"module.exports=await require"}},
+    "comment":"support-color is an optional dependency, its failed resolution is handled by the module."
+  }]}},
+  "TooTallNate_2015_agent_base.js":{"https://github.com/TooTallNate/proxy-agents/packages/agent-base":{"agent-base@7.1.0":["packages/agent-base/src/index.ts",{"alias":{"debug":"./Holowaychuk_2011_debug.js"}}]}},
+  "TooTallNate_2015_http_proxy_agent.js":{"https://github.com/TooTallNate/proxy-agents/packages/http-proxy-agent":{"http-proxy-agent@6.0.1":["packages/http-proxy-agent/src/index.ts",{
+    "alias":{"agent-base":"./TooTallNate_2015_agent_base.js","debug":"./Holowaychuk_2011_debug.js"},
+    "edit":{"src/index.ts":{"export class HttpProxyAgent":"export default class HttpProxyAgent"}},
+    "comment":"JSDOM default imports version 5.0.0 with ambiguous type/namespace import of 'http' module (import name AND import type {type} from 'http'!). Upgraded to namespace import of 6.2.0 where this was mostly fixed. The ambiguity would cause excessive edits or polyphyletic generalization (which tsc has normalized)."
+  }]}},
+  "TooTallNate_2015_https_proxy_agent.js":{"https://github.com/TooTallNate/proxy-agents/packages/https-proxy-agent":{"https-proxy-agent@6.2.0":["packages/https-proxy-agent/src/index.ts",{
+    "alias":{"agent-base":"./TooTallNate_2015_agent_base.js","debug":"./Holowaychuk_2011_debug.js"},
+    "edit":{
+      "src/index.ts":{"export class HttpsProxyAgent":"export default class HttpsProxyAgent"},
+      "src/parse-proxy-response.ts":{"import { IncomingHttpHeaders }":"import { type IncomingHttpHeaders }"}
+    },
+    "comment":"JSDOM default imports version 5.0.0 with ambiguous type/namespace import of 'http' module (import name AND import type {type} from 'http'!). Upgraded to namespace import of 6.2.0 where this was mostly fixed. The ambiguity would cause excessive edits or polyphyletic generalization (which tsc has normalized)."
+  }]}},
+  "Bynens_2016_potential_customelementname.js":{"https://github.com/mathiasbynens/is-potential-custom-element-name":{"v1.0.1":["index.js",{"syntax":"commonjs"}]}},
+  "dperini_2017_nwsapi.js":{"https://github.com/dperini/nwsapi":{"8d71cdfcdeb85800d7c0578476e8bca31d36285b":["src/nwsapi.js",{"syntax":"commonjs"}]}},
+  "Boehm_2014_entities_decode.js":{"https://github.com/fb55/entities/src":{"v4.4.0":["src/decode.ts",{"edit":{"from \"(.*?)\\.js\"":"from \"$1.ts\""}}]}},
+  "Boehm_2014_entities_decode_7.js":{"https://github.com/fb55/entities/src":{"v7.0.1":["src/decode.ts",{"edit":{"from \"(.*?)\\.js\"":"from \"$1.ts\""}}]}},
+  "Boehm_2014_entities_escape.js":{"https://github.com/fb55/entities/src/escape.ts":{"v4.4.0":["src/escape.ts"]}},
+  "inikulin_2013_parse5.js":{"https://github.com/inikulin/parse5/packages/parse5":{"v7.1.2":["packages/parse5/lib/index.ts",{
+    "alias":{
+      "entities/lib/escape.js":"./Boehm_2014_entities_escape.js",
+      "entities/lib/decode.js":"./Boehm_2014_entities_decode.js"
+    },
+    "edit":{"from '\\.(.*?)\\.js'":"from '.$1'","lib/index.ts":{
+      "import { Parser, type ParserOptions } from '.\\/parser\\/index';\\n":"",
+      "import type { DefaultTreeAdapterMap } from '.\\/tree-adapters\\/default';\\n":"",
+      "import type { TreeAdapterTypeMap } from '.\\/tree-adapters\\/interface';\\n":"",
+      "export ([*{])":"import $1",
+      "^((?:.*[\n$])*)": "$1\nexport default {defaultTreeAdapter,serialize,serializeOuter,ErrorCodes,foreignContent,html,Token,Tokenizer,TokenizerMode,parse,parseFragment};"
+    }},
+    "comment":"jsdom requires (aka default-imports) this module. re-exported namespaces can't be default exported, hence the conversion to imports before the added default export."
+  }]}},
+  "Dubeau_2018_xmlns1_ed3_chars.js":{"https://github.com/lddubeau/xmlchars/src/xmlns/1.0":{"v2.2.0":["src/xmlns/1.0/ed3.ts"]}},
+  "Dubeau_2018_xml1_ed5_chars.js":{"https://github.com/lddubeau/xmlchars/src/xml/1.0":{"v2.2.0":["src/xml/1.0/ed5.ts"]}},
+  "Dubeau_2018_xml1_2ed2_chars.js":{"https://github.com/lddubeau/xmlchars/src/xml/1.1":{"v2.2.0":["src/xml/1.1/ed2.ts"]}},
+  "Dubeau_2011_saxes.js":{"https://github.com/lddubeau/saxes":{"v6.0.0":["src/saxes.ts",{
+    "alias":{
+      "xmlchars/xmlns/1.0/ed3":"./Dubeau_2018_xmlns1_ed3_chars.js",
+      "xmlchars/xml/1.0/ed5":"./Dubeau_2018_xml1_ed5_chars.js",
+      "xmlchars/xml/1.1/ed2":"./Dubeau_2018_xml1_2ed2_chars.js"
+    },
+    "edit":{"src/saxes.ts":{"^((?:.*[\n$])*)": "$1\nexport default {SaxesParser};"}},
+    "comment":"jsdom requires (aka default-imports) this module despite it's a namespace."
+  }]}},
+  "einaros_2011_ws.js":{"https://github.com/websockets/ws":{"8.13.0":["index.js",{
+    "syntax":"commonjs",
+    "comment":"bufferutil and utf8-validate are optional dependencies. resolution errors can be ignored."
+  }]}},
+  "Mayr_2018_w3c_xmlserializer.js":{"https://github.com/jsdom/w3c-xmlserializer":{"v4.0.0":["lib/serialize.js",{"syntax":"commonjs","alias":{"xml-name-validator":"./domenic_2014_xml_name_validator.js"}}]}},
+  "domenic_2014_xml_name_validator.js":{"https://github.com/jsdom/xml-name-validator":{"v4.0.0":["lib/xml-name-validator.js",{"syntax":"commonjs"}]}},
+  "Domenic_2010_jsdom.js": {
+    "https://github.com/jsdom/jsdom": {"22.1.0": [
+      "lib/api.js",
+      {
+        "syntax": "commonjs",
+        "scripts": ["./Domenic_2010_jsdom/0/scripts/webidl/convert.js", "./Domenic_2010_jsdom/0/scripts/generate-js-globals.js"],
+        "alias": {
+          "tough-cookie": "./salesforce_2011_toughcookie.js",
+          "webidl-conversions": "./domenic_2014_webidl.js",
+          "html-encoding-sniffer": "./domenic_2016_html_encodingsniffer.js",
+          "whatwg-url/webidl2js-wrapper": "./domenic_2015_whatwg_url_webidl_wrapper.js",
+          "whatwg-url": "./domenic_2015_whatwg_url.js",
+          "whatwg-encoding": "./domenic_2016_whatwg_encoding.js",
+          "whatwg-mimetype": "./domenic_2016_whatwg_mimetype.js",
+          "cssstyle": "./Sakas_2018_cssstyle.js",
+          "rrweb-cssom":"./rrweb_2010_cssom.js",
+          "symbol-tree":"./wel_2015_symbol_tree.js",
+          "abab":"./Carpenter_2015_abab.js",
+          "data-urls":"./domenic_2018_dataurls.js",
+          "xml-name-validator":"./domenic_2014_xml_name_validator.js",
+          "decimal.js":"./MikeMcl_2014_decimal.js",
+          "domexception/webidl2js-wrapper":"./domenic_2017_domexception_webidl2js-wrapper.js",
+          "form-data":"./alexindigo_2013_formdata.js",
+          "http-proxy-agent":"./TooTallNate_2015_http_proxy_agent.js",
+          "https-proxy-agent":"./TooTallNate_2015_https_proxy_agent.js",
+          "is-potential-custom-element-name": "./Bynens_2016_potential_customelementname.js",
+          "nwsapi": "./dperini_2017_nwsapi.js",
+          "parse5": "./inikulin_2013_parse5.js",
+          "saxes": "./Dubeau_2011_saxes.js",
+          "ws": "./einaros_2011_ws.js",
+          "w3c-xmlserializer":"./Mayr_2018_w3c_xmlserializer.js",
+          "rimraf": "./isaacs_2011_rimraf.js",
+          "webidl2js": "./domenic_2022_jsdom_webidl2js.js"
+        },
+        "input": { "external": ["prettier"] },
+        "edit":{
+          "scripts/generate-js-globals.js": {
+            "fs\\.writeFileSync": "module.exports=fs.writeFileSync"
+          },
+          "scripts/webidl/convert.js": {
+            "transformer\\.generate": "module.exports=transformer.generate"
+          },
+          "living/nodes/Document-impl.js":{
+            "const (documents) = (require\\(\"..\\/documents.js\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();",
+            "const (DOMImplementation) = (require\\(\"..\\/generated\\/DOMImplementation\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"
+          },
+          "living/nodes/HTMLFrameElement-impl.js":{"const (window) = (require\\(\"..\\/..\\/browser\\/Window\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "living/generated/AbortSignal.js":{
+            "const (Impl) = (require\\(\"..\\/aborting\\/AbortSignal-impl.js\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();",
+            "const (EventTarget) = (require\\(\".\\/EventTarget.js\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"
+          },
+          "living/generated/MouseEventInit.js":{"const (EventTarget) = (require\\(\".\\/EventTarget.js\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "living/generated/MouseEvent.js":{"const (EventTarget) = (require\\(\".\\/EventTarget.js\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "helpers/create-element.js":{"const (interfaces) = (require\\(\"..\\/interfaces\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "living/range/Range-impl.js":{"const (Range) = (require\\(\"..\\/generated\\/Range\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "living/webstorage/Storage-impl.js":{"const (StorageEvent) = (require\\(\"..\\/generated\\/StorageEvent\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "living/file-api/Blob-impl.js":{"const (Blob) = (require\\(\"..\\/generated\\/Blob\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "living/geometry/DOMRectReadOnly-impl.js":{"const (DOMRectReadOnly) = (require\\(\"..\\/generated\\/DOMRectReadOnly\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "living/geometry/DOMRect-impl.js":{"const (DOMRect) = (require\\(\"..\\/generated\\/DOMRect\"\\))":"var $1;(async function expect_hoisted_$1(){try{$1=$2}catch(fail){setTimeout(expect_hoisted_$1,100);}})();"},
+          "XMLHttpRequest-impl.js":{"(const syncWorkerFile =) .*?\n":"$1 null;"},
+          "lib/api.js":{"^((?:.*[\n$])*)":"$1\nexport default new Promise(function expect(resolve){setTimeout(...module.exports.JSDOM&&idlUtils?[time=>resolve(module.exports),3000]:[time=>expect(resolve),1000]);});"}
+        },
+        "comment":"circular static requires need to be edited to await hoisted assignment in bundle. AbortSignal seems to be the last file in the bundle. should be generalized from a list of circular require specifiers."
+      }
+    ]}
+  },
+  "jonschlinkert_2015_is_number.js":{"https://github.com/jonschlinkert/is-number":{"7.0.0":["index.js",{"syntax":"commonjs"}]}},
+  "jonschlinkert_2015_regex_range.js":{"https://github.com/micromatch/to-regex-range":{"5.0.1":["index.js",{"syntax":"commonjs","alias":{"is-number":"./jonschlinkert_2015_is_number.js"}}]}},
+  "jonschlinkert_2014_fill_range.js":{"https://github.com/jonschlinkert/fill-range":{"7.0":["index.js",{"syntax":"commonjs","alias":{"to-regex-range":"./jonschlinkert_2015_regex_range.js"}}]}},
+  "paulmillr_2013_anymatch.js":{"https://github.com/micromatch/anymatch":{"3.1.2":["index.js",{"syntax":"commonjs","alias":{
+    "picomatch":"./micromatch_2018_picomatch.js",
+    "normalize-path":"./jonschlinkert_2015_normalize_path.js"
+  }}]}},
+  "jonschlinkert_2014_braces.js":{"https://github.com/micromatch/braces":{"3.0.2":["index.js",{"syntax":"commonjs","alias":{"fill-range":"./jonschlinkert_2014_fill_range.js"}}]}},
+  "phated_2021_glob_parent.js":{"https://github.com/gulpjs/glob-parent":{"v5.1.2":["index.js",{"syntax":"commonjs","alias":{"is-glob":"./jonschlinkert_2015_is_glob.js"}}]}},
+  "sindresorhus_2015_is-plain-obj.js":{"https://github.com/sindresorhus/is-plain-obj":{"v4.1.0":["index.js"]}},
+  "sindresorhus_2015_binary_extensions.js":{"https://github.com/sindresorhus/binary-extensions":{"v2.0.0":["index.js",{"syntax":"commonjs"}]}},
+  "sindresorhus_2015_is_binary_path.js":{"https://github.com/sindresorhus/is-binary-path":{"v2.1.0":["index.js",{"syntax":"commonjs","alias":{"binary-extensions":"./sindresorhus_2015_binary_extensions.js"}}]}},
+  "jonschlinkert_2015_is_extglob.js":{"https://github.com/micromatch/is-extglob":{"2.1.1":["index.js",{"syntax":"commonjs"}]}},
+  "jonschlinkert_2015_is_glob.js":{"https://github.com/micromatch/is-glob":{"4.0.1":["index.js",{"syntax":"commonjs","alias":{"is-extglob":"./jonschlinkert_2015_is_extglob.js"}}]}},
+  "jonschlinkert_2015_normalize_path.js":{"https://github.com/jonschlinkert/normalize-path":{"3.0.0":["index.js",{"syntax":"commonjs"}]}},
+  "paulmillr_2012_readdirp.js":{"https://github.com/paulmillr/readdirp":{"3.6.0":["index.js",{"syntax":"commonjs","alias":{"picomatch":"./micromatch_2018_picomatch.js"}}]}},
+  "paulmillr_2012_chokidar.js":{"https://github.com/paulmillr/chokidar":{"3.5.3":["index.js",{"syntax":"commonjs","comment":"fsevents is optional dependency, resolution failure can be ignored.","alias":{
+    "anymatch":"./paulmillr_2013_anymatch.js",
+    "braces":"./jonschlinkert_2014_braces.js",
+    "glob-parent":"./phated_2021_glob_parent.js",
+    "is-binary-path":"./sindresorhus_2015_is_binary_path.js",
+    "is-glob":"./jonschlinkert_2015_is_glob.js",
+    "normalize-path":"./jonschlinkert_2015_normalize_path.js",
+    "readdirp":"./paulmillr_2012_readdirp.js"
+  }}]}},
+  "Bostock_2011_internmap.js":{"https://github.com/mbostock/internmap":{"v2.0.3":"src/index.js"}},
+  "Bostock_2015_array.js":{"https://github.com/d3/d3-array":{"v3.2.0":["src/index.js",{"alias":{"internmap":"./Bostock_2011_internmap.js"}}]}},
+  "Bostock_2011_d3_select.js":{"https://github.com/d3/d3-selection":{"v3.0.0":"src/index.js"}},
+  "Vasturiano_2017_binarytree.js":{"https://github.com/vasturiano/d3-binarytree":{"v1.0.2":"src/index.js"}},
+  "Bostock_2011_quadtree.js":{"https://github.com/d3/d3-quadtree":{"v3.0.1":"src/index.js"}},
+  "Vasturiano_2015_octree.js":{"https://github.com/vasturiano/d3-octree":{"v1.1.0":"src/index.js"}},
+  "Bostock_2011_dispatch.js":{"https://github.com/d3/d3-dispatch":{"v3.0.1":"src/index.js"}},
+  "Bostock_2011_timer.js":{"https://github.com/d3/d3-timer":{"v3.0.1":"src/index.js"}},
+  "Bostock_2011_force.js":{"https://github.com/d3/d3-force":{"v3.0.0":["src/index.js",{"alias":{
+      "d3-quadtree":"./Bostock_2011_quadtree.js",
+      "d3-dispatch":"./Bostock_2011_dispatch.js",
+      "d3-timer":"./Bostock_2011_timer.js"
+    }}]}
+  },
+  "Bostock_2011_d3.js":{
+    "https://github.com/d3/d3-time":{"v3.0.0":["src/index.js",{"alias":{"d3-array":"./Bostock_2015_array.js"}}]},
+    "https://github.com/d3/d3-time-format": {"v4.1.0":["src/index.js",{"alias": {"d3-time": "./Bostock_2011_d3/0/src/index.js"}}]},
+    "https://github.com/d3/d3-color": {"v3.0.1": "src/index.js"},
+    "https://github.com/d3/d3-interpolate": {"v3.0.1": ["src/index.js",{"alias": {"d3-color": "./Bostock_2011_d3/2/src/index.js"}}]},
+    "https://github.com/d3/d3-format": {"v3.1.0": "src/index.js"},
+    "https://github.com/d3/d3-scale":{"v4.0.2":["src/index.js",{"alias":{
+      "d3-array": "./Bostock_2015_array.js",
+      "d3-time": "./Bostock_2011_d3/0/src/index.js",
+      "d3-time-format": "./Bostock_2011_d3/1/src/index.js",
+      "d3-interpolate": "./Bostock_2011_d3/3/src/index.js",
+      "d3-format": "./Bostock_2011_d3/4/src/index.js"
+    }}]},
+    "https://github.com/d3/d3-hierarchy":{"v3.1.2":"src/index.js"},
+    "https://github.com/d3/d3-path":{"v3.0.1":"src/index.js"},
+    "https://github.com/d3/d3-drag":{"v3.0.0":["src/index.js",{"alias":{"d3-dispatch":"./Bostock_2011_dispatch.js","d3-selection":"./Bostock_2011_d3_select.js"}}]},
+    "https://github.com/d3/d3-shape":{"v3.1.0":["src/index.js",{"alias":{"d3-path":"./Bostock_2011_d3/7/src/index.js"}}]},
+    "https://github.com/d3/d3-zoom":{"v3.0.0":["src/index.js",{"alias":{
+      "d3-dispatch":"./Bostock_2011_dispatch.js",
+      "d3-drag":"./Bostock_2011_d3/8/src/index.js",
+      "d3-interpolate":"./Bostock_2011_d3/3/src/index.js",
+      "d3-selection":"./Bostock_2011_d3_select.js",
+      "d3-transition":"./Bostock_2011_d3/11/src/index.js"
+    }}]},
+    "https://github.com/d3/d3-transition":{"v3.0.1":["src/index.js",{"alias":{
+      "d3-selection":"./Bostock_2011_d3_select.js",
+      "d3-color":"./Bostock_2011_d3/2/src/index.js",
+      "d3-dispatch":"./Bostock_2011_dispatch.js",
+      "d3-ease":"./Bostock_2011_d3/12/src/index.js",
+      "d3-interpolate":"./Bostock_2011_d3/3/src/index.js",
+      "d3-timer":"./Bostock_2011_timer.js"
+    }}]},
+    "https://github.com/d3/d3-ease":{"v3.0.1":"src/index.js"}
+  },
+  "Bostock_2016_axis.js":{"https://github.com/d3/d3-axis":{"v3.0.0":["src/index.js"]}},
+  "Bostock_2016_geo.js":{"https://github.com/d3/d3-geo":{"v3.1.1":["src/index.js",{"alias":{"d3-array":"./Bostock_2015_array.js"}}]}},
+  "Bostock_2016_tiles.js":{"https://github.com/d3/d3-tile":{"v1.0.0":"src/index.js"}},
+  "Bostock_2016_topojson.js":{"https://github.com/topojson/topojson-client":{"v3.1.0":"src/feature.js"}},
+  "mapbox_2014_vectortile.js":{"https://github.com/mapbox/vector-tile-js":{"v1.3.0":["index.js",{"syntax":"commonjs","alias":{"point-geometry":"./mapbox_2014_point-geometry.js"}}]}},
+  "mapbox_2014_point-geometry.js":{"https://github.com/mapbox/point-geometry":{"v0.1.0":["index.js",{"syntax":"commonjs"}]}},
+  "mapbox_2014_protocolbuffer.js":{"https://github.com/mapbox/pbf":{"v3.2.1":["index.js",{"syntax":"commonjs","alias":{"ieee754":"./Feross_2013_ieee754.js","resolve-protobuf-schema":"./Buus_2014_protocolbuffer_schema_resolve.js"}}]}},
+  "mapbox_2014_geojson_tiles.js":{"https://github.com/mapbox/geojson-vt":{"v4.0.2":["src/index.js"]}},
+  "mapbox_2014_vectortile_buffer.js":{"https://github.com/mapbox/vt-pbf":{"v3.1.3":["index.js",{
+    "syntax":"commonjs",
+    "alias":{"@mapbox/point-geometry":"./mapbox_2014_point-geometry.js","@mapbox/vector-tile":"./mapbox_2014_vectortile.js","pbf":"./mapbox_2014_protocolbuffer.js"}}]
+  }},
+  "Feross_2013_ieee754.js":{"https://github.com/feross/ieee754":{"v1.2.1":["index.js",{"syntax":"commonjs"}]}},
+  "Buus_2014_protocolbuffer_schema_resolve.js":{"https://github.com/mafintosh/resolve-protobuf-schema":{"v2.1.0":["index.js",{"syntax":"commonjs","alias":{"protocol-buffers-schema":"./Buus_2014_protocolbuffer_schema.js"}}]}},
+  "Buus_2014_protocolbuffer_schema.js":{"https://github.com/mafintosh/protocol-buffers-schema":{"v3.6.0":["index.js",{"syntax":"commonjs"}]}},
+  "haverbeke_2020_crelt.js":{"https://github.com/marijnh/crelt":{"1.0.6":["index.js"]}},
+  "haverbeke_2022_lezer.js":{"https://github.com/lezer-parser/common/src":{"1.2.1":["src/index.ts"]}},
+  "haverbeke_2022_lezer_lr.js":{"https://github.com/lezer-parser/lr/src":{"1.4.2":["src/index.ts",{"alias":{
+    "@lezer/common": "./haverbeke_2022_lezer.js"
+  }}]}},
+  "haverbeke_2022_lezer_lr_constants.js":{"https://github.com/lezer-parser/lr/src/constants":{"1.4.2":["src/constants.ts"]}},
+  "haverbeke_2022_lezer_highlight.js":{"https://github.com/lezer-parser/highlight/src":{"1.2.1":["src/highlight.ts",{"alias":{
+    "@lezer/common": "./haverbeke_2022_lezer.js"
+  }}]}},
+  "haverbeke_2022_lezer_js.js":{
+    "https://github.com/lezer-parser/javascript":{"1.4.18":["src/parser.js",{"syntax":"javascript","alias":{
+      "@lezer/common": "./haverbeke_2022_lezer.js",
+      "@lezer/lr": "./haverbeke_2022_lezer_lr.js",
+      "@lezer/highlight": "./haverbeke_2022_lezer_highlight.js"
+    }}]},
+    "https://github.com/lezer-parser/generator":{"1.7.1":["src/lezer-generator.cjs",{"syntax":"commonjs",
+      "alias":{"..":"./haverbeke_2022_lezer_generator.js"},
+      "edit":{"#!.*?\n":"var argv=['node','./haverbeke_2022_lezer_generator.js','./haverbeke_2022_lezer_js/0/src/javascript.grammar','-o','./haverbeke_2022_lezer_js/0/src/parser'];\n","process.argv":"argv"},
+      "scripts":["./haverbeke_2022_lezer_js/1/src/lezer-generator.cjs"],
+      "comment":"another contrived usage of commonjs importing local typescript namespace. latter bundled separately with default export of its namespace for commonjs."
+    }]}
+  },
+  "haverbeke_2022_lezer_generator.js":{"https://github.com/lezer-parser/generator":{"1.7.1":["src/index.ts",{"alias":{
+      "@lezer/common": "./haverbeke_2022_lezer.js",
+      "@lezer/lr": "./haverbeke_2022_lezer_lr.js",
+      "@lezer/lr/dist/constants":"./haverbeke_2022_lezer_lr_constants.js"
+    },"edit":{"index.ts":{
+      "export":"import","(\"./error\")":"$1;export default {BuildOptions,buildParser,buildParserFile,GenError}"
+    }}}]}
+  },
+  "haverbeke_2022_codemirror_language.js":{"https://github.com/codemirror/language/src":{"6.10.8":["src/index.ts",{"alias":{
+    "@codemirror/state":"./haverbeke_2022_codemirror_state.js",
+    "@codemirror/view":"./haverbeke_2022_codemirror_view.js",
+    "@lezer/common": "./haverbeke_2022_lezer.js",
+    "@lezer/highlight": "./haverbeke_2022_lezer_highlight.js",
+    "@lezer/lr": "./haverbeke_2022_lezer_lr.js",
+    "style-mod":"./haverbeke_2022_stylemod.js"
+  },"edit":{"highlight.ts":{"StyleSpec, ":"",": {scope.*?\n":"\n"},"fold.ts":{"d(ocument.createElement)":"view.dom.ownerD$1"}}}]}},
+  "haverbeke_2022_codemirror_autocomplete.js":{"https://github.com/codemirror/autocomplete/src":{"6.18.1":["src/index.ts",{"alias":{
+    "@codemirror/language":"./haverbeke_2022_codemirror_language.js",
+    "@codemirror/state":"./haverbeke_2022_codemirror_state.js",
+    "@codemirror/view":"./haverbeke_2022_codemirror_view.js",
+    "@lezer/common": "./haverbeke_2022_lezer.js"
+  }}]}},
+  "haverbeke_2022_codemirror_lint.js":{"https://github.com/codemirror/lint/src":{"6.8.1":["src/lint.ts",{"alias":{
+    "@codemirror/state":"./haverbeke_2022_codemirror_state.js",
+    "@codemirror/view":"./haverbeke_2022_codemirror_view.js",
+    "crelt": "./haverbeke_2020_crelt.js"
+  }}]}},
+  "haverbeke_2022_codemirror_js.js":{"https://github.com/codemirror/lang-javascript/src":{"6.2.2":["src/index.ts",{"alias":{
+    "@codemirror/state":"./haverbeke_2022_codemirror_state.js",
+    "@codemirror/view":"./haverbeke_2022_codemirror_view.js",
+    "@codemirror/lint":"./haverbeke_2022_codemirror_lint.js",
+    "@codemirror/language":"./haverbeke_2022_codemirror_language.js",
+    "@codemirror/autocomplete":"./haverbeke_2022_codemirror_autocomplete.js",
+    "@lezer/common":"./haverbeke_2022_lezer.js",
+    "@lezer/javascript":"./haverbeke_2022_lezer_js.js"
+  }}]}},
+  "haverbeke_2022_codemirror_view.js":{"https://github.com/codemirror/view/src":{"6.33.0":["src/index.ts",{
+    "alias":{
+      "@codemirror/state":"./haverbeke_2022_codemirror_state.js",
+      "style-mod":"./haverbeke_2022_stylemod.js",
+      "w3c-keyname":"./haverbeke_2022_w3ckeyname.js",
+      "interface":"./Blik_2023_interface.js"
+    },
+    "edit":{
+      "editorview.ts":{
+        "(import {EditorState)":"import {window} from \"interface\";\n$1",
+        "(new ViewState\\(config.state \\|\\| EditorState.create\\(config\\))\\)":"$1,window)",
+        "(config: EditorViewConfig = {})":"$1,window",
+        "(= |\\| |\\(|\\) )document":"$1 window.document",
+        "(new DOMObserver\\(this)\\)":"$1,window)",
+        "(requestAnimationFrame)":"$1?.",
+        ", StyleSpec":""
+      },
+      "blockview.ts":{
+        "(DOM\\(|hack = )document":"$1view.dom.ownerDocument",
+        "(elt = )document":"$1arguments[0].dom.ownerDocument"
+      },
+      "inlineview.ts":{"d(ocument.create(TextNode|Element))":"this.parent.dom.ownerD$1"},
+      "layer.ts":{"\\(d(ocument.createElement)":"(view.dom.ownerD$1"},
+      "extension.ts":{
+        "(import {EditorState)":"import {window} from \"interface\";\n$1",
+        "(new cls\\(view)\\)":"$1,window)"
+      },
+      "theme.ts":{", StyleSpec":""},
+      "gutter.ts":{"this.dom = document":"this.dom=view.dom.ownerDocument","(toDOM\\()\\) {":"$1view){let document=view.dom.ownerDocument;"},
+      "draw-selection.ts":{"import {StyleSpec} from \"style-mod\"\n":""},
+      "bidi.ts":{"T.L | T.R | T.AL":"1","T.EN | T.AN":"8"},
+      "viewstate.ts":{
+        "(constructor\\(public state: EditorState)\\)":"$1,window)","VP.Margin / 4":"1000 / 4",
+        "(elt = )document":"$1arguments[0].dom.ownerDocument"
+      },
+      "domobserver.ts":{"(private view: EditorView)":"$1,window","new (MutationObserver)":"new window.$1","= Margin \\* 3":"= 10000 * 3"}
+    },
+    "comment":"edited ambiguous type/namespace imports, browser context assumptions. latter might be inferrable from this.dom.ownerDocument more often."
+  }]}},
+  "haverbeke_2022_codemirror_state.js":{"https://github.com/codemirror/state/src":{"6.4.1":["src/index.ts",{"edit":{
+    "rangeset.ts":{"static of<T extends RangeValue>":"static of"},
+    "text.ts":{"<< Tree.BranchShift":"<< 5"}
+  },"comment":"reckless typescript syntax edited."}]}},
+  "haverbeke_2022_codemirror_commands.js":{"https://github.com/codemirror/commands/src":{"6.6.2":["src/commands.ts",{"alias":{
+    "@codemirror/language": "./haverbeke_2022_codemirror_language.js",
+    "@codemirror/state": "./haverbeke_2022_codemirror_state.js",
+    "@codemirror/view": "./haverbeke_2022_codemirror_view.js",
+    "@lezer/common": "./haverbeke_2022_lezer.js"
+  }}]}},
+  "haverbeke_2020_codemirror.js":{"https://github.com/codemirror/codemirror5/src":{"5.48.4":["src/codemirror.js"]}},
+  "haverbeke_2020_codemirror_jsmode.js":{"https://github.com/codemirror/codemirror5/mode/javascript":{"5.48.4":["mode/javascript/javascript.js"]}},
+  "haverbeke_2022_w3ckeyname.js":{"https://github.com/marijnh/w3c-keyname":{"2.2.8":["index.js"]}},
+  "haverbeke_2022_stylemod.js":{"https://github.com/marijnh/style-mod/src":{"4.1.2":["src/style-mod.js"]}},
+  "Yahoo_2014_serialize.js":{"https://github.com/yahoo/serialize-javascript":{"v6.0.2":["index.js",{"syntax":"commonjs","edit":{
+    "randomBytes = require\\('randombytes'\\)":"{randomBytes}=globalThis.crypto?{}:await import('crypto')",
+    "= generateUID":"= globalThis.crypto?.randomUUID()||generateUID"
+  }}]}},
+  "Fogel_2016_polygonclipping.js":{"https://github.com/mfogel/polygon-clipping":{"v0.15.7":["src/index.js",{"alias":{"splaytree":"./Milevski_2018_splaytree.js","robust-predicates":"./Agafonkin_2019_robustpredicates.js"}}]}},
+  "Agafonkin_2019_robustpredicates.js":{"https://github.com/mourner/robust-predicates":{"v3.0.2":["src/orient2d.js","src/orient3d.js","src/incircle.js","src/insphere.js"]}},
+  "Milevski_2018_splaytree.js":{"https://github.com/w8r/splay-tree":{"v3.1.2":["src/index.ts"]}},
+  "Reinman_2014_libqp.js":{"https://github.com/nodemailer/libqp":{"v2.1.1":["lib/libqp.js",{"syntax":"commonjs"}]}},
+  "Reinman_2014_libbase64.js":{"https://github.com/nodemailer/libbase64":{"v1.3.0": ["lib/libbase64.js",{"syntax":"commonjs"}]}},
+  "Reinman_2014_libmime.js":{"https://github.com/nodemailer/libmime":{"v5.4.2":["lib/libmime.js",{"syntax":"commonjs","alias":{
+      "encoding-japanese":"./polygonplanet_2014_encoding.js",
+      "libbase64":"./Reinman_2014_libbase64.js",
+      "libqp":"./Reinman_2014_libqp.js",
+      "iconv-lite":"./ashtuchkin_2012_iconv_lite.js"
+    }}]}
+  },
+  "polygonplanet_2014_encoding.js":{"https://github.com/polygonplanet/encoding.js": {"2.2.0": ["src/index.js",{
+      "syntax":"commonjs",
+      "edit":{
+        "util.js":{"var (config = require\\('\\.\\/config'\\))":"var config;!async function(){$1}()"}
+      },
+      "comment":"circular commonjs require scoped to produce dynamic import."
+    }]}},
+  "Hammer_2019_topo.js":{"https://github.com/hapijs/topo/lib":{"v6.0.2":["lib/index.js",{"syntax":"commonjs","alias":{
+        "@hapi/hoek": "./Nguyen_2012_hoek.js"
+  }}]}},
+  "Hammer_2019_tlds.js":{
+    "https://github.com/hapijs/tlds/src":{"v1.1.1":["src/index.ts",{
+      "syntax":"typescript",
+      "edit":{
+        "\\.\\/tlds\\.js":"./tlds.ts",
+        "index.ts":{"^((?:.*[\\n$])*)":"$1export default {tlds};\n"}
+      },
+      "comment":"Commonjs import by Joi expects default export, hence added."
+    }]}
+  },
+  "Hammer_2019_pinpoint.js":{"https://github.com/hapijs/pinpoint/lib":{"v2.0.1":["lib/index.js",{"syntax":"commonjs"}]}},
+  "Hammer_2019_formula.js":{"https://github.com/hapijs/formula/lib":{"v3.0.2":["lib/index.js",{"syntax":"commonjs"}]}},
+  "Nguyen_2012_hoek.js":{"https://github.com/hapijs/hoek/lib":{"v11.0.7":["lib/index.js",{"syntax":"commonjs"}]}},
+  "Hammer_2019_address.js":{"https://github.com/hapijs/address/src":{"v5.1.1":["src/index.ts",{
+    "syntax":"typescript",
+    "alias":{
+      "@hapi/hoek": "./Nguyen_2012_hoek.js"
+    },
+    "edit":{
+      "(import )(\\{ assert(?:, escapeRegex)* \\})( from '\\@hapi\\/hoek';)":"$1hoek$3\nvar $2=hoek;",
+      "index.ts":{
+        "export \\* from '\\.\\/domain';":"import {analyzeDomain,isDomainValid,validateDomainOptions} from './domain';",
+        "export \\* from '\\.\\/email';":"import {analyzeEmail,isEmailValid} from './email';",
+        "export \\{":"import {",
+        "^((?:.*[\\n$])*)":"$1export default {analyzeDomain,isDomainValid,validateDomainOptions,analyzeEmail,isEmailValid,errorCodes,ipRegex,uriRegex,uriDecode};\n"
+      },
+      "email.ts":{"Analysis, DomainOptions":"type Analysis, type DomainOptions"}
+    },
+    "comment":"hoek is commonjs without inherent notion of name exports, so modified to a destructured default import. address's own two namespace re-exports (domain, email) are converted to plain imports hardcoding their runtime export names (interfaces excluded, since \"export *\" can't be introspected by regex and type-only names don't exist at runtime), and all four named re-exports likewise become plain imports, with an added default export hardcoding every name, since joi's commonjs requires (aka default-imports) it."
+  }]}},
+  "Nguyen_2012_joi.js":{"https://github.com/hapijs/joi":{"v18.2.3":["lib/index.js",{"syntax":"commonjs","alias":{
+        "@hapi/address": "./Hammer_2019_address.js",
+        "@hapi/formula": "./Hammer_2019_formula.js",
+        "@hapi/hoek": "./Nguyen_2012_hoek.js",
+        "@hapi/pinpoint": "./Hammer_2019_pinpoint.js",
+        "@hapi/tlds": "./Hammer_2019_tlds.js",
+        "@hapi/topo": "./Hammer_2019_topo.js"
+    },"detach":["@standard-schema/spec"]
+    ,"edit":{
+      "lib/annotate.js":{"const (Common) = (require\\('\\.\\/common'\\));":"var $1;(async function expect_circular_$1(){try{$1=$2}catch(fail){setTimeout(expect_circular_$1,100);}})();"},
+      "lib/types/alternatives.js":{"const (Any) = (require\\('\\.\\/any'\\));":"var $1;(async function expect_circular_$1(){try{$1=$2}catch(fail){setTimeout(expect_circular_$1,100);}})();"},
+      "lib/errors.js":{
+        "const (Common) = (require\\('\\.\\/common'\\));":"var $1;(async function expect_circular_$1(){try{$1=$2}catch(fail){setTimeout(expect_circular_$1,100);}})();",
+        "const (Template) = (require\\('\\.\\/template'\\));":"var $1;(async function expect_circular_$1(){try{$1=$2}catch(fail){setTimeout(expect_circular_$1,100);}})();"
+      },
+      "lib/ref.js":{
+        "const (Common) = (require\\('\\.\\/common'\\));":"var $1;(async function expect_circular_$1(){try{$1=$2}catch(fail){setTimeout(expect_circular_$1,100);}})();",
+        "(internals\\.Ref\\.prototype\\[Common\\.symbols\\.ref\\] = true;)":"(async function expect_circular_ref(){try{$1}catch(fail){setTimeout(expect_circular_ref,100);}})();"
+      },
+      "lib/template.js":{
+        "const (Common) = (require\\('\\.\\/common'\\));":"var $1;(async function expect_circular_$1(){try{$1=$2}catch(fail){setTimeout(expect_circular_$1,100);}})();",
+        "const (Ref) = (require\\('\\.\\/ref'\\));":"var $1;(async function expect_circular_$1(){try{$1=$2}catch(fail){setTimeout(expect_circular_$1,100);}})();",
+        "(internals\\.Template\\.prototype\\[Common\\.symbols\\.template\\] = true;)":"(async function expect_circular_template(){try{$1}catch(fail){setTimeout(expect_circular_template,100);}})();"
+      },
+      "lib/common.js":{
+        "let Messages;":"var Messages;(async function expect_circular_Messages(){try{Messages=require('./messages')}catch(fail){setTimeout(expect_circular_Messages,100);}})();",
+        "let Schemas;":"var Schemas;(async function expect_circular_Schemas(){try{Schemas=require('./schemas')}catch(fail){setTimeout(expect_circular_Schemas,100);}})();",
+        "Messages = Messages \\|\\| require\\('\\.\\/messages'\\);":"",
+        "Schemas = Schemas \\|\\| require\\('\\.\\/schemas'\\);":""
+      },
+      "lib/types/any.js":{
+        "(module.exports = Base.extend(?:.*[\\n$])*)":"await async function expect_circular_exports(){try{$1}catch(fail){setTimeout(expect_circular_exports,100);}}()"
+      },
+      "lib/types/string.js":{
+        "(module\\.exports) = (Any\\.extend[\\s\\S]*)(\\/\\/ Helpers)":"await async function expect_circular_exports(){try{$1=$2}catch(fail){setTimeout(expect_circular_exports,100);}}()\n$3"
+      },
+      "(module\\.exports = Keys\\.extend[\\s\\S]*)":"await async function expect_circular_exports(){try{$1}catch(fail){setTimeout(expect_circular_exports,100);}}()",
+      "(module\\.exports = Any\\.extend[\\s\\S]*)":"await async function expect_circular_exports(){try{$1}catch(fail){setTimeout(expect_circular_exports,100);}}()"
+    }
+    ,"comment":"lots of circular imports, but having schemas.js resolve first makes index.js evaluate before it."
+  }]}},
+  "Berson_2012_tldts_core.js":{"https://github.com/remusao/tldts/packages/tldts-core":{"v7.4.10":["packages/tldts-core/index.ts",{"syntax":"typescript"}]}},
+  "Berson_2012_tldts.js":{"https://github.com/remusao/tldts/packages/tldts":{"v7.4.10":["packages/tldts/index.ts",{"syntax":"typescript","alias":{
+    "tldts-core":"./Berson_2012_tldts_core.js"
+  }}]}},
+  "Nagy_2020_undici.js":{"https://github.com/nodejs/undici":{"v8.10.0":["index.js",{"syntax":"commonjs"}]}},
+  "Reinman_2022_vmc.js":{
+    "https://github.com/postalsys/vmc":{"v1.1.5":["lib/vmc.js",{"syntax":"commonjs","alias":{
+        "@peculiar/asn1-schema": "./Reinman_2022_vmc/1/packages/schema/src/index.ts",
+        "@peculiar/asn1-x509": "./Reinman_2022_vmc/2/packages/x509/src/index.ts",
+        "@peculiar/asn1-x509-logotype": "./Reinman_2022_vmc/3/packages/x509-logotype/src/index.ts"
+    }}]},
+    "https://github.com/PeculiarVentures/asn1-schema/packages/schema":{"v2.8.0":[{"syntax":"typescript","alias":{
+      "@peculiar/utils":  "./Reinman_2022_vmc/6/src/index.ts",
+      "@peculiar/utils/bytes":  "./Reinman_2022_vmc/6/src/bytes/index.ts",
+      "asn1js": "./Reinman_2022_vmc/4/src/index.ts",
+      "tslib": "./Hegazy_2016_tslib.js"
+    },"detach":["./types","../types"]}]},
+    "https://github.com/PeculiarVentures/asn1-schema/packages/x509":{"v2.8.0":[{"syntax":"typescript","alias":{
+      "@peculiar/asn1-schema": "./Reinman_2022_vmc/1/packages/schema/src/index.ts",
+      "@peculiar/utils":  "./Reinman_2022_vmc/6/src/index.ts",
+      "@peculiar/utils/bytes":  "./Reinman_2022_vmc/6/src/bytes/index.ts",
+      "@peculiar/utils/encoding":  "./Reinman_2022_vmc/6/src/encoding/index.ts",
+      "asn1js": "./Reinman_2022_vmc/4/src/index.ts",
+      "tslib": "./Hegazy_2016_tslib.js"
+    },"detach":["./types"]}]},
+    "https://github.com/PeculiarVentures/asn1-schema/packages/x509-logotype":{"v2.8.0":[{"syntax":"typescript","alias":{
+      "@peculiar/asn1-schema": "./Reinman_2022_vmc/1/packages/schema/src/index.ts",
+      "@peculiar/asn1-x509": "./Reinman_2022_vmc/2/packages/x509/src/index.ts",
+      "asn1js": "./Reinman_2022_vmc/4/src/index.ts",
+      "tslib": "./Hegazy_2016_tslib.js"
+    }}]},
+    "https://github.com/PeculiarVentures/ASN1.js":{"v3.0.10":[{"syntax":"typescript","alias":{
+      "pvtsutils": "./Reinman_2022_vmc/5/src/index.ts",
+      "pvutils": "./Reinman_2022_vmc/7/src/index.ts",
+      "tslib": "./Hegazy_2016_tslib.js"
+    },"edit":{
+      "HexBlock.ts":{"(import {)( LocalBaseBlockConstructor)":"$1type$2"},
+      "(\\{ |, )([a-zA-Z]+Block(?:Json|Params))([a-zA-Z, \n]})":"$1type $2$3"
+    },"detach":["./types","../types"]}]},
+    "https://github.com/PeculiarVentures/pvtsutils":{"v1.3.6":[{"syntax":"typescript","alias":{
+      "tslib": "./Hegazy_2016_tslib.js"
+    },"edit":{"from \"(.*?)\\.js\"":"from \"$1.ts\""}}]},
+    "https://github.com/PeculiarVentures/pvtsutils/src":{"v2.0.2":[{"syntax":"typescript","alias":{
+      "tslib": "./Hegazy_2016_tslib.js"
+    },"edit":{"from \"(.*?)\\.js\"":"from \"$1.ts\""}}]},
+    "https://github.com/PeculiarVentures/pvutils/src":{"v1.1.5":[{"syntax":"typescript"}]}
+  },
+  "Hegazy_2016_tslib.js":{"https://github.com/microsoft/tslib":{"v2.8.1":["tslib.js",{"syntax":"commonjs"}]}},
+  "Reinman_2020_mailauth.js":{"https://github.com/postalsys/mailauth":{"v5.0.2":["lib/mailauth.js",{"syntax":"commonjs","alias":{
+    "libmime": "./Reinman_2014_libmime.js",
+    "nodemailer":"./Reinman_2011_nodemailer.js",
+    "punycode.js":"./Bynens_2011_punycode.js",
+    "undici":"./Nagy_2020_undici.js",
+    "tldts":"./Berson_2012_tldts.js",
+    "joi":"./Nguyen_2012_joi.js",
+    "@postalsys/vmc": "./Reinman_2022_vmc.js",
+    "fast-xml-parser": "./Gupta_2018_fast-xml-parser.js",
+    "ipaddr.js": "./Catherine_2011_ip.js",
+    "nodemailer/lib/addressparser": "./Reinman_2011_nodemailer_addressparser.js"
+  },"detach":["commander"],"edit":{"..\\/package":"../package.json"}}]}},
+  "Catherine_2011_ip.js":{"https://github.com/whitequark/ipaddr.js/lib":{"6a616fbfc63ab1dedd73a0407d11b7a062bce642":["lib/ipaddr.js"]}},
+  "Gupta_2018_fast-xml-parser.js":{"https://github.com/NaturalIntelligence/fast-xml-parser":{"v5.10.1":["src/fxp.js",{"alias":{
+    "@nodable/entities": "./Gupta_2026_entities.js",
+    "fast-xml-builder": "./Gupta_2018_fast-xml-builder.js",
+    "is-unsafe": "./Gupta_2026_isunsafe.js",
+    "path-expression-matcher": "./Gupta_2018_path-expression-matcher.js",
+    "strnum": "./Gupta_2026_strnum.js",
+    "xml-naming": "./Gupta_2018_xml-naming.js"
+  }}]}},
+  "Gupta_2026_entities.js":{"https://github.com/nodable/val-parsers/Entity":{"d2070d76a8ba07e6c7fa142caeb51ffd756e47eb":["Entity/src/index.js"]}},
+  "Gupta_2018_fast-xml-builder.js":{"https://github.com/NaturalIntelligence/fast-xml-builder":{"v1.2.0":["src/fxb.js",{"alias":{
+      "path-expression-matcher":"./Gupta_2018_path-expression-matcher.js",
+      "xml-naming":"./Gupta_2018_xml-naming.js"
+    },"comment":"uses pem/xn 1.5.0/0.1.0, but peer fxp's 1.6.2/0.3.0 dependency is backwards compatible."
+  }]}},
+  "Gupta_2018_path-expression-matcher.js":{"https://github.com/NaturalIntelligence/path-expression-matcher":{"v1.6.2":["src/index.js"]}},
+  "Gupta_2018_xml-naming.js":{"https://github.com/NaturalIntelligence/xml-naming":{"0330d0cfa57ee483a834c474b2d0a4f0449ee81d":["src/index.js"]}},
+  "Gupta_2026_isunsafe.js":{"https://github.com/NaturalIntelligence/is-unsafe":{"fcc5f3010c1c8e04dbe8baa1f47fee4f2078625f":["src/index.js"]}},
+  "Gupta_2026_strnum.js":{"https://github.com/NaturalIntelligence/strnum":{"f7828f5fd44174da359015ab475637eed6cecda6":["strnum.js",{"alias":{
+     "anynum":"./Gupta_2026_anynum.js"
+  }}]}},
+  "Gupta_2026_anynum.js":{"https://github.com/NaturalIntelligence/anynum":{"41fe283fc8c247e3acbb794764f29f7028b97b2d":["anynum.js"]}},
+  "Reinman_2015_smtp.js":{"https://github.com/nodemailer/smtp-server":{"v3.13.6":["lib/smtp-server.js",{
+    "syntax":"commonjs",
+    "alias":{"punycode.js":"./Bynens_2011_punycode.js","base32.js":"./Lee_2015_base32.js","nodemailer/lib/shared":"./Reinman_2011_nodemailer_shared.js"},
+    "edit":{"const ipv6normalize = require\\('ipv6-normalize'\\)":"function ipv6normalize(address){var _address=address.toLowerCase(),segments=_address.split(':'),length=segments.length,total=8,pos,_segments;\nif(segments[0]===''&&segments[1]===''&&segments[2]==='')segments.shift(),segments.shift();\nelse if(segments[0]===''&&segments[1]==='')segments.shift();\nelse if(segments[length-1]===''&&segments[length-2]==='')segments.pop();\nlength=segments.length;\nif(segments[length-1].indexOf('.')!==-1)total=7;\nfor(pos=0;pos<length;pos++)\nif(segments[pos]==='')break;\nif(pos<total){segments.splice(pos,1,'0000');while(segments.length<total)segments.splice(pos,0,'0000');length=segments.length;}\nfor(var i=0;i<total;i++){_segments=segments[i].split('');for(var j=0;j<3;j++)if(_segments[0]==='0'&&_segments.length > 1)_segments.splice(0,1);else break;segments[i]=_segments.join('');}\nvar best=-1,_best=0,_current=0,current=-1,inzeroes=false;\nfor(i=0;i<total;i++)if(inzeroes)if(segments[i]==='0')_current+=1;else{inzeroes=false;if(_current>_best)best=current,_best=_current;}else if(segments[i]==='0')\ninzeroes=true,current=i,_current=1;\nif(_current>_best)best=current,_best=_current;\nif(_best>1)segments.splice(best, _best, '');\nlength=segments.length;\nvar result='';\nif(segments[0]==='')result=':';\nfor(i in segments)result+=segments[i]+(i===length-1?'':':');\nif(segments[length-1]==='')result+=':';\nreturn result;}"}
+  }]}},
+  "Reinman_2011_nodemailer_shared.js":{"https://github.com/nodemailer/nodemailer":{"v9.0.5":["lib/shared/index.js",{"syntax":"commonjs","alias":{
+    "./url":"./Reinman_2011_nodemailer_url.js"
+  }}]}},
+  "Reinman_2011_nodemailer_url.js":{"https://github.com/nodemailer/nodemailer/lib":{"v9.0.5":["lib/shared/url.js",{"syntax":"commonjs"}]}},
+  "Reinman_2011_nodemailer_addressparser.js":{"https://github.com/nodemailer/nodemailer/lib/addressparser":{"v9.0.5":["lib/addressparser/index.js",{"syntax":"commonjs"}]}},
+  "Reinman_2011_nodemailer.js":{"https://github.com/nodemailer/nodemailer":{"v9.0.5":["lib/nodemailer.js",{"syntax":"commonjs","alias":{
+    "./shared":"./Reinman_2011_nodemailer_shared.js",
+    "../shared":"./Reinman_2011_nodemailer_shared.js",
+    "../shared/url":"./Reinman_2011_nodemailer_url.js",
+    "../addressparser":"./Reinman_2011_nodemailer_addressparser.js"
+  }}]}},
+  "Reinman_2011_mailparser.js":{
+    "https://github.com/mathiasbynens/he": {"v1.2.0": [{"syntax":"commonjs"}]},
+    "https://github.com/html-to-text/node-html-to-text":{"9.0.5":[{
+      "alias":{
+      "@selderee/plugin-htmlparser2": "./Reinman_2011_mailparser/5/packages/plugin-htmlparser2/src/hp2-builder.ts",
+      "dom-serializer": "./Reinman_2011_mailparser/6/src/index.ts",
+      "htmlparser2": "./Reinman_2011_mailparser/7/src/index.ts",
+      "selderee": "./Reinman_2011_mailparser/8/packages/selderee/src/selderee.ts",
+      "deepmerge":"./Fisher_2012_deepmerge.js"
+      },"edit":{
+      "@html-to-text\\/base\\/src":"../../base/src",
+      "@html-to-text\\/base":"../../base/src",
+      "html-to-text.js":{"(export) \\{":"$1 default {","(convert) as (htmlToText)":"$2:$1"}
+      },"comment":"Named exports edited to default export, since mailparser's commonjs is importing it with bad practice as CJS has no inherent notion of named exports and their live binding in modules."
+    }]},
+    "https://github.com/markdown-it/linkify-it": {"5.0.2": [{"syntax":"typescript","alias":{
+      "uc.micro":"./Reinman_2011_mailparser/17/index.mjs"
+    }}]},
+    "https://github.com/zone-eu/mailsplit": {"v5.4.15": [{"syntax":"commonjs","alias":{
+      "libbase64": "./Reinman_2014_libbase64.js",
+      "libmime": "./Reinman_2014_libmime.js",
+      "libqp": "./Reinman_2014_libqp.js"
+    }}]},
+    "https://github.com/stephenmathieson/node-tlds": {"fa5cc188e27503ee67787a274436bfe1a3af46a4": [{"syntax":"json"}]},
+    "https://github.com/mxxii/selderee/packages/plugin-htmlparser2": {"v0.11.0": [{"syntax":"typescript","alias":{
+      "domhandler": "./Reinman_2011_mailparser/15/src/index.ts",
+      "selderee": "./Reinman_2011_mailparser/9/packages/selderee/src/selderee.ts"
+    }}]},
+    "https://github.com/cheeriojs/dom-serializer": {"v3.0.0": [{"syntax":"typescript","alias":{
+          "entities": "./Reinman_2011_mailparser/13/src/index.ts",
+          "domelementtype": "./Reinman_2011_mailparser/14/src/index.ts",
+          "domhandler": "./Reinman_2011_mailparser/15/src/index.ts"
+    },"edit":{"\\.js\";":".ts\";"}}]},
+    "https://github.com/fb55/htmlparser2": {"v10.1.0": [{"syntax":"typescript",
+      "edit":{"\\.js\";":".ts\";"},
+      "alias":{
+          "domutils": "./Reinman_2011_mailparser/12/src/index.ts",
+          "entities/decode": "./Boehm_2014_entities_decode_7.js",
+          "domelementtype": "./Reinman_2011_mailparser/14/src/index.ts",
+          "domhandler": "./Reinman_2011_mailparser/15/src/index.ts"
+      }
+    }]},
+    "https://github.com/mxxii/selderee/packages/selderee": {"v0.11.0": [{"syntax":"typescript","alias":{
+      "parseley": "./Reinman_2011_mailparser/9/src/parseley.ts"
+    }}]},
+    "https://github.com/mxxii/parseley": {"v0.13.1": [{"syntax":"typescript","alias":{
+      "leac": "./Reinman_2011_mailparser/10/src/leac.ts",
+      "peberminta": "./Reinman_2011_mailparser/11/src/core.ts"
+    }}]},
+    "https://github.com/mxxii/leac": {"v0.7.0": [{"syntax":"typescript"}]},
+    "https://github.com/mxxii/peberminta": {"v0.10.0": [{"syntax":"typescript"}]},
+    "https://github.com/fb55/domutils": {"v4.0.2": [{"syntax":"typescript","alias":{
+      "dom-serializer": "./Reinman_2011_mailparser/7/src/index.ts",
+      "domelementtype": "./Reinman_2011_mailparser/14/src/index.ts",
+      "domhandler": "./Reinman_2011_mailparser/15/src/index.ts"
+    },"edit":{"\\.js\";":".ts\";"}}]},
+    "https://github.com/fb55/entities": {"v8.0.0": [{"syntax":"typescript","edit":{"\\.js\";":".ts\";"}}]},
+    "https://github.com/fb55/domelementtype": {"v3.0.0": [{"syntax":"typescript"}]},
+    "https://github.com/fb55/domhandler": {"v6.0.0": [{"syntax":"typescript","alias":{
+      "domelementtype": "./Reinman_2011_mailparser/14/src/index.ts"
+    },"edit":{"\\.js\";":".ts\";"}}]},
+    "https://github.com/nodemailer/mailparser":{"v3.9.15":["index.js",{"syntax":"commonjs","alias":{
+      "encoding-japanese":"./polygonplanet_2014_encoding.js",
+      "he":"./Reinman_2011_mailparser/0/he.js",
+      "html-to-text":"./Reinman_2011_mailparser/1/packages/html-to-text/src/html-to-text.js",
+      "linkify-it":"./Reinman_2011_mailparser/2/index.mjs",
+      "@zone-eu/mailsplit":"./Reinman_2011_mailparser/3/index.js",
+      "@zone-eu/mailsplit/lib/flowed-decoder":"./Reinman_2011_mailparser/3/lib/flowed-decoder.js",
+      "tlds":"./Reinman_2011_mailparser/4/index.json",
+      "libmime":"./Reinman_2014_libmime.js",
+      "iconv-lite":"./ashtuchkin_2012_iconv_lite.js",
+      "nodemailer/lib/addressparser":"./Reinman_2011_nodemailer_addressparser.js",
+      "punycode.js":"./Bynens_2011_punycode.js"
+    }}]},
+    "https://github.com/markdown-it/uc.micro":{"2.0.0":[]}
+  },
+  "Lee_2015_base32.js":{"https://github.com/speakeasyjs/base32.js":{"v0.1.0":["index.js",{"syntax":"commonjs"}]}},
+  "mrdoob_2010_three.js":{"https://github.com/mrdoob/three.js/src":{"r175":["src/Three.js"]}},
+  "mrdoob_2019_svgrenderer.js":{"https://github.com/mrdoob/three.js/examples/jsm":{"r175":["examples/jsm/renderers/SVGRenderer.js","examples/jsm/loaders/SVGLoader.js",{"alias":{"three":"./mrdoob_2010_three.js"}}]}},
+  "mrdoob_2010_three_effects.js":{"https://github.com/mrdoob/three.js/examples/jsm":{"r175":[
+    "examples/jsm/postprocessing/EffectComposer.js",
+    "examples/jsm/postprocessing/OutlinePass.js",
+    "examples/jsm/postprocessing/RenderPass.js",
+    "examples/jsm/postprocessing/ShaderPass.js",
+    "examples/jsm/postprocessing/BloomPass.js",
+    "examples/jsm/postprocessing/FilmPass.js",
+    "examples/jsm/modifiers/SimplifyModifier.js",
+    "examples/jsm/shaders/FXAAShader.js",
+    {"alias":{"three":"./mrdoob_2010_three.js"}}
+  ]}},
+  "mrdoob_2010_three_actions.js":{"https://github.com/mrdoob/three.js/examples/jsm":{"r175":[
+    "examples/jsm/controls/OrbitControls.js",
+    {"alias":{"three":"./mrdoob_2010_three.js"}}
+  ]}},
+  "Vasturiano_2016_force3d.js":{"https://github.com/vasturiano/d3-force-3d/src":{"v3.0.6":["src/index.js",{"alias":{
+      "d3-binarytree":"./Vasturiano_2017_binarytree.js",
+      "d3-quadtree":"./Bostock_2011_quadtree.js",
+      "d3-octree":"./Vasturiano_2015_octree.js",
+      "d3-dispatch":"./Bostock_2011_dispatch.js",
+      "d3-timer":"./Bostock_2011_timer.js"
+  }}]}},
+  "Wormer_2015_bail.js":{"https://github.com/wooorm/bail":{"2.0.2":["index.js"]}},
+  "Wormer_2023_devlop.js":{"https://github.com/wooorm/devlop":{"1.1.0":["lib/default.js",{"alias":{"dequal":"./lukeed_2019_dequal.js"}}]}},
+  "justmoon_2012_extend.js":{"https://github.com/justmoon/node-extend":{"v3.0.2":["index.js",{"syntax":"commonjs"}]}},
+  "Wormer_2016_trough.js":{"https://github.com/wooorm/trough":{"2.2.0":["lib/index.js"]}},
+  "Wormer_2015_unified.js":{"https://github.com/unifiedjs/unified/lib":{"11.0.5":["lib/index.js",{"alias":{
+    "bail": "./Wormer_2015_bail.js",
+    "devlop": "./Wormer_2023_devlop.js",
+    "extend": "./justmoon_2012_extend.js",
+    "is-plain-obj": "./sindresorhus_2015_is-plain-obj.js",
+    "trough": "./Wormer_2016_trough.js",
+    "vfile":"./Wormer_2015_vfile.js"
+  }}]}},
+  "Wormer_2014_array-iterate.js":{"https://github.com/wooorm/array-iterate/lib":{"2.0.1":["lib/index.js"]}},
+  "Wormer_2015_unist-modify-children.js":{"https://github.com/syntax-tree/unist-util-modify-children/lib":{"4.0.0":["lib/index.js",{"alias":{
+    "array-iterate":"./Wormer_2014_array-iterate.js"
+  }}]}},
+  "Wormer_2015_unist-visit-children.js":{"https://github.com/syntax-tree/unist-util-visit-children/lib":{"3.0.0":["lib/index.js"]}},
+  "Wormer_2014_parse-latin.js":{"https://github.com/wooorm/parse-latin":{"7.0.0":["index.js",{"alias":{
+    "nlcst-to-string":"./Wormer_2014_nlcst2string.js",
+    "unist-util-modify-children":"./Wormer_2015_unist-modify-children.js",
+    "unist-util-visit-children":"./Wormer_2015_unist-visit-children.js",
+    "vfile":"./Wormer_2015_vfile.js",
+    "regenerate":"./Bynens_2013_regenerate.js",
+    "@unicode/unicode-15.0.0/Binary_Property/White_Space/code-points.js":"./Bynens_2022_unicode_whitespace.js",
+    "@unicode/unicode-15.0.0/Block/Combining_Diacritical_Marks/code-points.js":"./Bynens_2022_unicode_diacritics.js",
+    "@unicode/unicode-15.0.0/General_Category/Letter/code-points.js":"./Bynens_2022_unicode_letter.js",
+    "@unicode/unicode-15.0.0/General_Category/Lowercase_Letter/code-points.js":"./Bynens_2022_unicode_lowercase.js",
+    "@unicode/unicode-15.0.0/General_Category/Mark/code-points.js":"./Bynens_2022_unicode_Mark.js",
+    "@unicode/unicode-15.0.0/General_Category/Number/code-points.js":"./Bynens_2022_unicode_number.js",
+    "@unicode/unicode-15.0.0/General_Category/Dash_Punctuation/code-points.js":"./Bynens_2022_unicode_dash.js",
+    "@unicode/unicode-15.0.0/General_Category/Connector_Punctuation/code-points.js":"./Bynens_2022_unicode_connector.js",
+    "@unicode/unicode-15.0.0/General_Category/Close_Punctuation/code-points.js":"./Bynens_2022_unicode_close_punctuation.js",
+    "@unicode/unicode-15.0.0/General_Category/Final_Punctuation/code-points.js":"./Bynens_2022_unicode_final_punctuation.js",
+    "@unicode/unicode-15.0.0/General_Category/Initial_Punctuation/code-points.js":"./Bynens_2022_unicode_initial.js",
+    "@unicode/unicode-15.0.0/General_Category/Other_Punctuation/code-points.js":"./Bynens_2022_unicode_other_punctuation.js",
+    "@unicode/unicode-15.0.0/General_Category/Open_Punctuation/code-points.js":"./Bynens_2022_unicode_open_punctuation.js"
+  },"scripts":"./Wormer_2014_parse-latin/0/script/build-expressions.js"}]}},
+  "Wormer_2014_retext-stringify.js":{"https://github.com/retextjs/retext/packages/retext-stringify":{"retext-stringify@4.0.0":["packages/retext-stringify/index.js",{"alias":{
+    "nlcst-to-string":"./Wormer_2014_nlcst2string.js",
+    "unified":"./Wormer_2015_unified.js"
+  }}]}},
+  "Wormer_2014_retext-latin.js":{"https://github.com/retextjs/retext/packages/retext-latin":{"retext-latin@4.0.0":["packages/retext-latin/index.js",{"alias":{
+    "parse-latin":"./Wormer_2014_parse-latin.js",
+    "unified":"./Wormer_2015_unified.js"
+  }}]}},
+  "Wormer_2014_retext.js":{"https://github.com/retextjs/retext/packages/retext":{"9.0.0":["packages/retext/index.js",{"alias":{
+    "retext-latin":"./Wormer_2014_retext-latin.js",
+    "retext-stringify":"./Wormer_2014_retext-stringify.js",
+    "unified":"./Wormer_2015_unified.js"
+  }}]}},
+  "Wormer_2017_vfile-message.js":{"https://github.com/vfile/vfile-message/lib":{"4.0.2":["lib/index.js",{"alias":{
+    "unist-util-stringify-position":"./Wormer_2016_unist-string-position.js"
+  }}]}},
+  "Wormer_2015_vfile.js":{"https://github.com/vfile/vfile/lib":{"6.0.3":["lib/index.js",{"alias":{
+    "vfile-message":"./Wormer_2017_vfile-message.js"
+  },"edit":{"(from ')#(min[^']+)":"$1./$2.browser.js"}}]}},
+  "Wormer_2016_unist-string-position.js":{"https://github.com/syntax-tree/unist-util-stringify-position/lib":{"4.0.0":["lib/index.js"]}},
+  "Wormer_2015_unist-is.js":{"https://github.com/syntax-tree/unist-util-is/lib":{"6.0.0":["lib/index.js"]}},
+  "Wormer_2016_unist-visit-parents.js":{"https://github.com/syntax-tree/unist-util-visit-parents/lib":{"6.0.1":["lib/index.js",{"alias":{
+    "unist-util-is":"./Wormer_2015_unist-is.js",
+    "unist-util-visit-parents/do-not-use-color":"./Wormer_2016_unist-visit-parents/0/lib/color.node.js"
+  }}]}},
+  "Wormer_2015_unist-visit.js":{"https://github.com/syntax-tree/unist-util-visit/lib":{"5.0.0":["lib/index.js",{"alias":{
+    "unist-util-visit-parents":"./Wormer_2016_unist-visit-parents.js",
+    "unist-util-is":"./Wormer_2015_unist-is.js"
+  }}]}},
+  "Wormer_2014_stemmer.js":{"https://github.com/words/stemmer":{"2.0.1":["index.js"]}},
+  "Wormer_2014_nlcst2string.js":{"https://github.com/syntax-tree/nlcst-to-string/lib":{"4.0.0":["lib/index.js"]}},
+  "Wormer_2014_retext-keywords.js":{"https://github.com/retextjs/retext-keywords/lib":{"8.0.2":["lib/index.js",{"alias":{
+    "nlcst-to-string":"./Wormer_2014_nlcst2string.js",
+    "stemmer":"./Wormer_2014_stemmer.js",
+    "unist-util-visit":"./Wormer_2015_unist-visit.js",
+    "vfile":"./Wormer_2015_vfile.js"
+  }}]}},
+  "Kazemi_2011_pos.js":{"https://github.com/dariusk/pos-js":{"9daabf9f086998aaefaee75efb88f634cb292531":["index.js",{"syntax":"commonjs"}]}},
+  "Wormer_2014_retext-pos.js":{"https://github.com/retextjs/retext-pos/lib":{"5.0.0":["lib/index.js",{"alias":{
+    "nlcst-to-string":"./Wormer_2014_nlcst2string.js",
+    "unist-util-visit":"./Wormer_2015_unist-visit.js",
+    "pos":"./Kazemi_2011_pos.js"
+  }}]}},
+  "McMahon_2012_async.js":{"https://github.com/caolan/async/lib":{"v3.2.6":["lib/index.js"]}},
+  "Shiranuit_2021_segfault.node":{
+    "https://github.com/Shiranuit/node-segfault-handler":{"v1.4.2":["binding.gyp",{"syntax":"gyp","edit":{"'nan'":"'../1/include_dirs.js'"}}]},
+    "https://github.com/nodejs/nan":{"v2.23.0":[]}
+  },
+  "Cardaci_2013_devtools_interface.js":{"https://github.com/cyrus-and/chrome-remote-interface":{"v0.33.3":["lib/chrome.js",{
+    "syntax":"commonjs",
+    "alias":{"ws":"./Cardaci_2013_devtools_interface/0/lib/websocket-wrapper.js"},
+    "detach":["http","https","dns"]
+  }]}},
+  "Hilton_2017_isomorphic-git.js":{"https://github.com/isomorphic-git/isomorphic-git/tarball/v1.38.4 /src/":["src/index.js",{"alias":{
+    "async-lock": "./Schouten_2015_async-lock.js",
+    "clean-git-ref": "./White_2016_clean-gitref.js",
+    "crc-32": "./Sheets_2014_crc32.js",
+    "diff3": "./Wanek_2016_diff3.js",
+    "ignore": "./Kael_2015_ignore.js",
+    "minimisted": "./Hinosawa_2015_minimisted.js",
+    "pako": "./Puzrin_2014_pako.js",
+    "pify": "./sindresorhus_2015_pify.js",
+    "readable-stream": "./isaacs_2012_readable-stream.js",
+    "sha.js/sha1.js": "./Tarr_2014_sha1.js",
+    "simple-get": "./Feross_2014_simpleget.js"
+  },"edit":{
+    "src/utils/deflate.js":{"(function testCompressionStream\\(\\) \\{\\n  try \\{\\n)":"$1    if(global.process?.versions?.node?.startsWith('22.3'))\n    throw Exit('https://github.com/isomorphic-git/isomorphic-git/issues/1933#issuecomment-2188809217')\n"},
+    "src/utils/walkerToTreeEntryMap.js":{"(await GitIgnoreManager\\.isIgnored\\(\\{ fs, dir, gitdir, filepath \\}\\))":"!(isStage && stage) && $1"}
+  }}]},
+  "Feross_2014_simpleget.js": {
+    "https://github.com/feross/simple-get":{"v4.0.1": ["index.js",{"syntax": "commonjs","alias": {
+      "decompress-response": "./Feross_2014_simpleget/1/index.js",
+      "once": "./Feross_2014_simpleget/2/once.js",
+      "simple-concat": "./Feross_2014_simpleget/3/index.js"
+    }}]},
+    "https://github.com/sindresorhus/decompress-response":{"v6.0.0": [{"syntax": "commonjs","alias": {
+      "mimic-response": "./Feross_2014_simpleget/4/index.js" 
+    }}]},
+    "https://github.com/isaacs/once": {"v1.4.0": [{"syntax": "commonjs","alias": {
+      "wrappy": "./Feross_2014_simpleget/5/wrappy.js"
+    }}]},
+    "https://github.com/feross/simple-concat": {"v1.0.1": [{"syntax":"commonjs"}]},
+    "https://github.com/sindresorhus/mimic-response": { "v3.1.0": [{"syntax":"commonjs"}] },
+    "https://github.com/npm/wrappy":{"v1.0.2":[{"syntax":"commonjs"}]}
+  },
+  "Schouten_2015_async-lock.js":{"https://github.com/rogierschouten/async-lock/lib":{"v1.4.1":["lib/index.js",{"syntax":"commonjs"}]}},
+  "White_2016_clean-gitref.js":{"https://github.com/elicwhite/clean-git-ref":{"v2.0.1":["src/index.js",{"syntax":"commonjs"}]}},
+  "Sheets_2014_crc32.js":{"https://github.com/SheetJS/js-crc32":{"v1.2.0":["crc32.js",{"syntax":"commonjs"}]}},
+  "Wanek_2016_diff3.js":{"https://github.com/axosoft/diff3":{"cd8d7618bb1505b65f70fea7d260344cc99ace38":["diff3.js",{"syntax":"commonjs","alias":{"./onp":"./Wanek_2016_onp.js"}}]}},
+  "Wanek_2016_onp.js":{"https://github.com/axosoft/diff3":{"cd8d7618bb1505b65f70fea7d260344cc99ace38":["onp.js",{"syntax":"commonjs","edit":{"ed = delta \\+ 2 \\* p;":"var ed = delta + 2 * p;"}}]}},
+  "Kael_2015_ignore.js":{"https://github.com/kaelzhang/node-ignore":{"7.0.5":["index.js",{"syntax":"commonjs"}]}},
+  "Hinosawa_2015_minimisted.js":{
+    "https://github.com/kt3k/minimisted":{"v2.0.1":["index.js",{
+      "syntax":"commonjs",
+      "alias":{"minimist":"./Hinosawa_2015_minimisted/1/index.js"}
+    }]},
+    "https://github.com/minimistjs/minimist":{"v1.2.5":[{"syntax":"commonjs"}]}
+  },
+  "Puzrin_2014_pako.js":{"https://github.com/nodeca/pako":{"1.0.10":["index.js",{"syntax":"commonjs"}]}},
+  "sindresorhus_2015_pify.js":{"https://github.com/sindresorhus/pify/tree/v6.1.0":{"v4.0.1":["index.js",{"syntax":"commonjs"}]}},
+  "isaacs_2012_readable-stream.js":{
+    "https://github.com/nodejs/readable-stream":{"v4.0.0":["src/index.js",{"syntax":"commonjs","alias":{
+      "abort-controller":"./isaacs_2012_readable-stream/1/src/abort-controller.ts"
+    }}]},
+    "https://github.com/mysticatea/abort-controller":{"v3.0.0":[{"alias":{"event-target-shim":"./isaacs_2012_readable-stream/2/src/event-target.mjs"}}]},
+    "https://github.com/mysticatea/event-target-shim":{"v5.0.0":[]}
+  },
+  "Tarr_2014_sha1.js":{
+    "https://github.com/browserify/sha.js":{"v2.4.12":["sha1.js",{"syntax":"commonjs","alias":{
+      "inherits": "./isaacs_2015_inherits.js",
+      "safe-buffer": "./Tarr_2014_sha1/1/index.js",
+      "to-buffer": "./Tarr_2014_sha1/2/index.js"
+    }}]},
+    "https://github.com/feross/buffer":{"v6.0.3":[{"syntax":"commonjs","alias":{
+      "base64-js":"./Tarr_2014_sha1/4/index.js",
+      "ieee754":"./Feross_2013_ieee754.js"
+    }}]},
+    "https://github.com/browserify/to-buffer":{"v1.2.0":[{"syntax":"commonjs","alias":{
+      "safe-buffer":"./Tarr_2014_sha1/1/index.js",
+      "isarray":"./Tarr_2014_sha1/3/index.js"
+    }}]},
+    "https://github.com/juliangruber/isarray":{"v2.0.5":[{"syntax":"commonjs"}]},
+    "https://github.com/beatgammit/base64-js":{"v1.3.1":[{"syntax":"commonjs"}]}
+  },
+  "Hilton_2018_lightningfs.js": {
+    "https://github.com/isomorphic-git/lightning-fs": {
+      "v4.6.2": ["src/index.js",{"syntax":"commonjs","alias":{
+          "@isomorphic-git/idb-keyval": "./Hilton_2018_lightningfs/1/idb-keyval.ts",
+          "just-debounce-it": "./Hilton_2018_lightningfs/3/packages/function-debounce/index.mjs",
+          "just-once": "./Hilton_2018_lightningfs/4/packages/function-once/index.mjs"
+      },"edit":{
+        "src/DefaultBackend.js":{"{ encode, decode } = require\\(\\\"isomorphic-textencoder\\\"\\)":"{encode,decide}=globalThis.process?await import('../../2/main.js'):await import('../../2/browser.js')"}
+      }}]
+    },
+    "https://github.com/isomorphic-git/idb-keyval": {"v3.3.2": [{"syntax":"typescript","edit":{"export class":"export default class"}}]},
+    "https://github.com/billiegoose/isomorphic-textencoder": {"v1.0.0": [{"syntax":"commonjs"}]},
+    "https://github.com/angus-c/just/packages/function-debounce": {"just-debounce-it@3.0.1": []},
+    "https://github.com/angus-c/just/packages/function-once": {"just-once@2.0.1": []}
+  },
+  "Hilton_2018_isomorphic-git-http.js":{"https://github.com/isomorphic-git/isomorphic-git/tarball/v1.38.4 /src/http/":["src/http/node/index.js",{"detach":["../../typedefs-http.js"],"alias":{"simple-get":"./Feross_2014_simpleget.js"}}]},
+  "Ruizok_2021_perfect-freehand.js":{"https://github.com/steveruizok/perfect-freehand/packages/perfect-freehand/src":{"v1.2.3":["packages/perfect-freehand/src/index.ts"]}},
+  "Yisi_2021_resvg.js":{
+    "https://github.com/thx/resvg-js":{"v2.6.2":["wasm-binding.ts",{
+      "syntax":"typescript",
+      "alias":{"./wasm/dist":"./Reizner_2017_resvg_binding.js"},
+      "edit":{"import { (CustomFonts)":"import type { $1",", InitInput }":",type $1}"}
+    }]}
+  },
+  "Reizner_2017_resvg_binding.js":{"https://github.com/thx/resvg-js":{"v2.6.2":["src/lib.rs",{
+    "replace":{"Literal":{"index_bg.wasm":"./Reizner_2017_resvg_binding.wasm"}},
+    "modify":{
+      "^((?:.*[\n$])*)":"import {fetch} from \"./Blik_2023_interface.js\";\n$1",
+      "(fetch\\(module_or_path\\))":"$1.then(response=>response.arrayBuffer())"
+    }
+  }]}},
+  "Simon_2025_acorn_typescript.js":{"https://github.com/sveltejs/acorn-typescript":{"@sveltejs/acorn-typescript@1.0.13":["src/index.ts",{"syntax":"typescript","alias":{
+    "acorn":"./haverbeke_2012_acorn.js"
+  }}]}},
+  "Rajlich_2015_speaker.js":{
+  	"https://github.com/TooTallNate/node-speaker":{
+  	  "v0.5.4":["binding.gyp",{"syntax":"gyp"}]
+  	}
+  }
+}
