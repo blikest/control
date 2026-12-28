@@ -9,11 +9,11 @@
  export var sources=await produce(locate,true,access,JSON.parse)("./sources.json",address);
  export var inspector;
 
- var resolve=stash(produce(url,"href"),0,1);
+ export var resolve=stash(produce(url,"href"),0,1);
  var specify=produce(infer(relate,address),expressions.local,"","replace");
  var precedent=produce(path,modules,flip,tether(search));
  var redirect=produce(specify,sources,flip,tether(search),when(something));
- var retrieve=whether(match(/^node:/)
+ export var retrieve=whether(match(/^node:/)
 ,produce(crop(2),flip,tether(command)),either
 (produce(precedent,search("source")),buffer
 (produce(crop(1),true,access)
@@ -400,7 +400,7 @@
  ,attributes:{context:["./a.json","file:///b/c.js",{type:"json"}],law:[collect,["file:///b/a.json","file:///b/c.js",{type:"json"}]],range:"deepEqual"}
  }
  ,retrieve:
- {file:{context:[import.meta.url],law:[drop(1),source=>source.includes("export default produce"),true],range:"equal"}
- ,node:{context:["node:path"],law:[drop(1),({sep})=>sep,"/"],range:"equal"}
+ {file:{context:[import.meta.url],law:[source=>source.includes("export default produce"),true],range:"equal"}
+ ,node:{context:["node:path",import.meta.url],law:[({sep})=>sep,"/"],range:"equal"}
  }
  };

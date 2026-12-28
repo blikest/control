@@ -405,7 +405,7 @@
 
  export function differ(term)
 {// infer without allowing identity. 
- return compose.call(this,combine(compose(same,not,when),term),lift,infer,Function.call);
+ return compose.call(this,combine(compose(same,not,when),term),lift,infer,"call");
 };
 
  export function pass(term,...context)
@@ -1064,8 +1064,8 @@
  ,end:{context:[a=>a*10],law:[step=>{let term=rank([1]);return [step(term),step(term)===term];},[10,true]],range:["deepEqual"]}
  }
  ,produce:
-[{context:[3],law:[0,1,2,Function.call],range:when(is(1,2,3))}
-,{context:[3],law:[0,rank([1,2]),Function.call],range:when(is(plural,3))}
+[{context:[3],law:[0,1,2,"call"],range:when(is(1,2,3))}
+,{context:[3],law:[0,rank([1,2]),"call"],range:when(is(plural,3))}
 ,{context:[3],law:[0,rank([1,2]),"call",is(plural,3),true],range:"equal"}
 ,{context:[3],law:[0,rank([rank([1,2])]),"call",is(plural,3),true],range:"equal"}
 ,{context:Array(100).fill(unit),law:[0,rank([rank([1,2])]),"call",is(plural,3),false],range:"equal"}
@@ -1074,18 +1074,18 @@
  ,closed:{context:[slip(2),Math.pow],law:[0,3,"call",Math.pow(2,3)],range:"equal"}
  }
 ],compose:
-[{context:[3],law:[1,2,Function.call],range:when(is(1,2,3))}
-,{context:[3],law:[rank([1,2]),Function.call],range:when(is(plural,3))}
+[{context:[3],law:[1,2,"call"],range:when(is(1,2,3))}
+,{context:[3],law:[rank([1,2]),"call"],range:when(is(plural,3))}
 ,{context:[3],law:[rank([1,2]),"call",is(plural,3),true],range:"equal"}
 ,{context:[3],law:[rank([rank([1,2])]),"call",is(plural,3),true],range:"equal"}
 ,{context:Array(100).fill(unit),law:[rank([rank([1,2])]),"call",is(plural,3),false],range:"equal"}
 ],infer:
- {undefined:{context:[],law:[Function.call,collect,c=>c.length,0],range:["equal"]}
+ {undefined:{context:[],law:["call",collect,c=>c.length,0],range:["equal"]}
  ,identity:{context:[],law:[0,"call",0],range:["equal"]}
  ,monad:{scope:true,context:[rank([2]),1],law:[is(2,1),true],range:["equal"]}
  ,plurality:
-[{context:[rank([2]),1],law:[Function.call,is(1,plural),true],range:["equal"]}
-,{context:[1,rank([2])],law:[Function.call,is(2,1),true],range:["equal"]}
+[{context:[rank([2]),1],law:["call",is(1,plural),true],range:["equal"]}
+,{context:[1,rank([2])],law:["call",is(2,1),true],range:["equal"]}
 ,{context:[],law:[rank([rank([1,2])]),"call",is(plural),true],range:["equal"]}
 ],append:
 [{context:[5,1,2],law:[0,3,4,"call",collect,[0,1,2,3,4,5]],range:["deepEqual"]}
@@ -1102,10 +1102,10 @@
  }
  }
  ,is:
- {nothing:{context:[something],law:[Function.call,false],range:["equal"]}
+ {nothing:{context:[something],law:["call",false],range:["equal"]}
  ,something:{context:[something],law:[0,"call",true],range:["equal"]}
  ,anything:{context:[],law:[1,"call",true],range:["equal"]}
- ,neutral:{context:[],law:[Function.call,true],range:["equal"]}
+ ,neutral:{context:[],law:["call",true],range:["equal"]}
  ,instance:{context:[Function],law:[infer(undefined,function(){}),"call",true],range:["equal"]}
  ,multiple:{context:[[iterable,a=>a.some(Boolean)]],law:[[1,2],"call",true],range:["equal"]}
  ,respective:{context:[[iterable,a=>a.some(Boolean)],a=>a==="a"],law:[[1,2],"a","call",true],range:["equal"]}
@@ -1152,10 +1152,10 @@
  }
  ,plural:{context:[1],law:[1,rank([rank([2,3])]),"call",is(plural),true],range:"equal"}
  }
- ,crop:{context:[1,a=>a*2],law:[1,2,3,Function.call],range:when(is(1,4))}
- ,swap:{context:[a=>a*2],law:[1,2,3,Function.call],range:when(is(2))}
- ,slip:{context:[a=>a*2],law:[1,2,3,Function.call],range:when(is(functor,1,2,3))}
- ,push:{context:[a=>a*2],law:[1,2,3,Function.call],range:when(is(1,2,3,functor))}
+ ,crop:{context:[1,a=>a*2],law:[1,2,3,"call"],range:when(is(1,4))}
+ ,swap:{context:[a=>a*2],law:[1,2,3,"call"],range:when(is(2))}
+ ,slip:{context:[a=>a*2],law:[1,2,3,"call"],range:when(is(functor,1,2,3))}
+ ,push:{context:[a=>a*2],law:[1,2,3,"call"],range:when(is(1,2,3,functor))}
  ,surge:{context:[1,rank([rank([rank([rank([rank([rank([2,3])])])])])]),4],range:when(is(1,2,3,4))}
  ,flush:{context:[1,rank([rank([rank([rank([2,3])])])]),4],range:when(is(1,4))}
  ,model:{context:[0,rank([1,rank([2,3]),4,rank([5,rank([6,7]),8]),9]),10],range:when(match({0:0,1:{0:1,1:{0:2,1:3},2:4,3:{0:5,1:{0:6,1:7},2:8},4:9},2:10}))}
@@ -1189,7 +1189,7 @@
  ,buffer:
 [{context:[a=>{throw Error()},fail=>2],law:[1,"call",2],range:"equal"}
 ,{context:[a=>2,fail=>3],law:[1,"call",2],range:"equal"}
-,{context:[exit],law:[Function.call,is(Error),true],range:"equal"}
+,{context:[exit],law:["call",is(Error),true],range:"equal"}
 ,{identity:{context:[buffer(a=>abort("b"),abort),fail=>fail],law:[1,"call","b"],range:"equal"}}
 ],differ:
 [{context:[a=>a],law:[buffer,1,"call",tally(2)],range:"ok"}
@@ -1227,10 +1227,10 @@
  ,product:{context:[a=>rank([a,a*2]),a=>a*3],law:[1,"call",combine(produce(crop(1),collect),produce(drop(1),collect)),collect,[[1,2],[3]]],range:"deepEqual"}
  }
 ],is:
- {nothing:{context:[something],law:[Function.call,false],range:["equal"]}
+ {nothing:{context:[something],law:["call",false],range:["equal"]}
  ,something:{context:[something],law:[0,"call",true],range:["equal"]}
  ,anything:{context:[],law:[1,"call",true],range:["equal"]}
- ,neutral:{context:[],law:[Function.call,true],range:["equal"]}
+ ,neutral:{context:[],law:["call",true],range:["equal"]}
  ,instance:{context:[Function],law:[infer(undefined,function(){}),"call",true],range:["equal"]}
  ,multiple:
 [{context:[[numeric,string]],law:[5,"call",false],range:"equal"}
