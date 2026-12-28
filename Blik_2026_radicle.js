@@ -1,4 +1,4 @@
- import {note,drop,undefine,compose,command,slip,swap,unary,buffer,expect,record,prune,exit,abort,merge,wait} from "./Blik_2026_control.js";
+ import {note,produce,crop,drop,undefine,compose,command,slip,swap,unary,buffer,expect,record,prune,exit,abort,search,merge,wait} from "./Blik_2026_control.js";
  import {path,folder,url,query,relate,prompt,print,access,locate} from "./Blik_2026_source.js";
  import {colors,string,defined} from "./Blik_2026_predicate.js";
  import http from "./Hilton_2018_isomorphic-git-http.js";
@@ -139,9 +139,7 @@
  {fs,http,dir,remote,ref:branch,singleBranch:true
  ,onProgress,async onAuth(address)
 {let [author]=await authorize();
-note(author)
  let {code}=await authenticate(address,author,credentials);
- note({author,code})
  return {username:author,password:code};
 }});
 };
@@ -405,8 +403,7 @@ note(author)
 
  export async function authenticate(address,author,credentials="protocol.json")
 {let {host}=url(address);
- let {personal_token:code}=syndication[host]||await locate(credentials).then(note).then(wait(5000)).then((module)=>
- access(module,"object")).then(credentials=>credentials[host][author])||{};
+ let {personal_token:code}=syndication[host]||await produce(locate,crop(1),"object",access,search([host,author]))(credentials)||{};
  return {author,code};
 };
 
