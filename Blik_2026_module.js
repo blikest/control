@@ -343,7 +343,7 @@
  proof=proof||namespace.proof||{};
  let assert=await import("assert");
  let noncondition=either(not(defined),simple,is([array,infer("some",({range})=>range)]));
- let fails=await [proof].reduce(function test(term,proof,depth,path)
+ let fails=await [proof].reduce(function prove(term,proof,depth,path)
 {let {scope,context=[],domain=[],law=[],range,benchmark}=proof;
  benchmark=benchmark&&measure(path.join("/"))
  return noncondition(range)
