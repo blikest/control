@@ -1,4 +1,4 @@
- import {note,has,disclose,measure,when,agent,features,pass,command,spawn,observe,unzip,zap,sort,is,extract,match,tally,collapse,spill,surge,collect,rank,flatten,dependency,search,each,conjure,exit,not,tag,flip,index,abort,compose,combine,whether,undefine,expect,buffer,cede,produce,either,slip,crop,drop,swap,lift,push,merge,record,infer,stash,tether,rotate,prune,sum,minor} from "./Blik_2026_control.js";
+ import {note,has,disclose,measure,when,agent,features,pass,command,spawn,observe,unzip,zap,sort,is,extract,match,tally,collapse,spill,surge,collect,rank,flatten,dependency,search,each,conjure,exit,not,tag,flip,index,abort,compose,combine,whether,undefine,expect,buffer,cede,produce,either,slip,crop,drop,swap,lift,push,merge,record,infer,stash,tether,rotate,prune,sum,minor,float,deduce} from "./Blik_2026_control.js";
  import {bug,path,locate,relate,rebase,url,filename,attribute,annotate,access,purge,fetch,persist,folder,location,address,file} from "./Blik_2026_source.js";
  import {colors,defined,expressions,something,modular,simple,array,string} from "./Blik_2026_predicate.js";
  import {SourceTextModule,SyntheticModule,createContext,isContext} from "vm";
@@ -28,7 +28,7 @@
  var link=produce
 (whether(tally(2),crop(-1,infer(sum,1)),push(1))
 ,combine("moduleRequests","identifier","context",drop(1)),lift
-,zap,each(produce(crop(-1),recurse)),collect
+,zap,deduce(float,tether(each,produce(crop(-1),recurse))),collect
 );
  var store=produce(stash(produce("identifier",resolve,path,"module",index),1),crop(2),modules,rotate(1),merge);
  var cache=produce(combine("createCachedData",produce("identifier",resolve,path,"virtual",index)),modules,rotate(1),merge);
@@ -42,7 +42,9 @@
 ,infer("link",recurse)
 ))
 ,pass(whether(is(SourceTextModule),cache))
-,pass(whether(produce(index,match({1:undefined})),combine("instantiate","evaluate")))
+,pass(whether
+(produce(index,match({1:undefined})),produce(combine("instantiate","evaluate"),lift)
+))
 ,pass(check),crop(1)
 ))
 );
@@ -63,7 +65,7 @@
  return modular(source)
 ?await produce(combine(Object.keys,produce(slip(synthesize),tether)),{identifier:absolute,context},conjure(SyntheticModule))(source)
 :produce(merge,source||"",flip,conjure(SourceTextModule))(
- {importModuleDynamically:compose(crop(3),push(context,0),each({1:search("identifier")}),module,"namespace")
+ {importModuleDynamically:compose(crop(3),push(context),each({1:search("identifier")}),module,"namespace")
  ,initializeImportMeta:infer(merge,{url:address})
  },{identifier:address,context,cachedData});
 };
@@ -250,20 +252,19 @@
  return path(relate("./pkg/index.js",cargo));
 };
 
- async function monitor(scope,location)
+ async function monitor(modules,location)
 {if(!location.startsWith("/"))
  return;
- //console.log(" Monitoring "+location+".");
- return command.call(import.meta.url,"fs","watch",location,buffer(tether(async function(scope,event,filename)
+ return command.call(import.meta.url,"fs","watch",location,buffer(tether(async function(modules,event,filename)
 {console.warn("File "+event+": "+filename);
  let file="/"+filename;
- let local=await dependency.call(scope,file,"imports");
+ let local=await dependency.call(modules,file,"imports");
  await reload(local);
- let remote=await scope[file]?.maps?.map(file=>
- dependency.call(scope,file,"imports")).reduce(merge,local)||[local];
+ let remote=await modules[file]?.maps?.map(file=>
+ dependency.call(modules,file,"imports")).reduce(merge,local)||[local];
  let stale=flatten(remote);
- stale.forEach(path=>delete scope[path]);
-},scope),note));
+ stale.forEach(path=>delete modules[path]);
+},modules),note));
 };
 
  async function* crawl(modules)

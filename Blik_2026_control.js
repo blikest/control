@@ -356,8 +356,8 @@
 
  export function tether(term,...stack)
 {// infer term with scope. 
- let bind=describe(compose(when(defined),infer(functor(term)?Function.call.bind(term):term,...stack)),tether,...arguments);
- return defined(this)?bind(this):bind;
+ let scope=describe(induce(whether(defined,functor(term)?bind(...arguments):infer(...arguments),when(defined))),tether,...arguments);
+ return defined(this)?scope(this):scope;
 };
 
  export function infer(term,...stack)
@@ -431,12 +431,11 @@
 
  export function when(...terms)
 {// demand conditions on context. 
- let condition=pass(describe(combine
-(...terms.map((term,index,terms)=>produce
-(drop(index),combine(not(term),unit),lift,(fail,...context)=>fail&&
- abort(exit(term.name+": "+context.map(buffer(JSON.stringify,drop(1,2))).join("")))
-))
-),when,...terms));
+ let conditions=terms.map(term=>whether(not(term),(...context)=>
+ abort(exit(term.name+": "+context.map(buffer(JSON.stringify,drop(1,2))).join(""))),swap()));
+ let condition=pass(describe(induce((...context)=>lift
+(...conditions.map((condition,index)=>condition(...context.slice(index)))
+)),when,...terms));
  return defined(this)?condition(this):condition;
 };
 
