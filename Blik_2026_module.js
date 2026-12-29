@@ -1,4 +1,4 @@
- import {note,disclose,measure,when,agent,features,pass,command,spawn,observe,unzip,sort,is,extract,match,tally,collapse,spill,surge,collect,rank,flatten,dependency,search,each,conjure,exit,not,tag,flip,index,abort,compose,combine,whether,undefine,expect,buffer,cede,produce,either,slip,crop,drop,swap,lift,push,merge,record,infer,stash,tether,rotate,prune} from "./Blik_2026_control.js";
+ import {note,has,disclose,measure,when,agent,features,pass,command,spawn,observe,unzip,zap,sort,is,extract,match,tally,collapse,spill,surge,collect,rank,flatten,dependency,search,each,conjure,exit,not,tag,flip,index,abort,compose,combine,whether,undefine,expect,buffer,cede,produce,either,slip,crop,drop,swap,lift,push,merge,record,infer,stash,tether,rotate,prune,sum,minor} from "./Blik_2026_control.js";
  import {bug,path,locate,relate,rebase,url,filename,attribute,annotate,access,purge,fetch,persist,folder,location,address,file} from "./Blik_2026_source.js";
  import {colors,defined,expressions,something,modular,simple,array,string} from "./Blik_2026_predicate.js";
  import {SourceTextModule,SyntheticModule,createContext,isContext} from "vm";
@@ -9,12 +9,12 @@
  export var sources=await produce(locate,true,access,JSON.parse)("./sources.json",address);
  export var inspector;
 
- export var resolve=stash(produce(url,"href"),0,1);
+ export var resolve=produce(url,"href");
  var specify=produce(infer(relate,address),expressions.local,"","replace");
  var precedent=produce(path,modules,flip,tether(search));
  var redirect=produce(specify,sources,flip,tether(search),when(something));
  export var retrieve=whether(match(/^node:/)
-,produce(crop(2),flip,tether(command)),either
+,produce(push(address),crop(2),flip,tether(command)),either
 (produce(precedent,search("source")),buffer
 (produce(crop(1),true,access)
 ,produce(drop(1),stash(redirect,0),patriate)
@@ -22,14 +22,28 @@
 ));
  var report=pass((...route)=>console.log(
  "Export "+route.slice(0,2).filter(string).map(address=>
- /^file:/.test(address)?relate(address,import.meta.url):address).join(" to "))); var target=whether(tally(3),tag(["identifier","peer","attributes"]));
+ /^file:/.test(address)?relate(address,import.meta.url):address).join(" to "))); var target=whether(tally(4),tag(["identifier","peer","attributes"]));
  var check=buffer(whether(match({status:"evaluated"}),({namespace,identifier})=>prove(namespace,undefined,/^file:/.test(identifier)?relate(identifier,import.meta.url):identifier).then(disclose)),console.error);
+ var recurse=produce(stash(infer("attributes"),2),stash(infer("specifier"),0,1),slip("./Blik_2026_module.js","default"),command);
+ var link=produce
+(whether(tally(2),crop(-1,infer(sum,1)),push(1))
+,combine("moduleRequests","identifier","context",drop(1)),lift
+,zap,each(produce(crop(-1),recurse)),collect
+);
+ var store=produce(stash(produce("identifier",resolve,path,"module",index),1),crop(2),modules,rotate(1),merge);
+ var cache=produce(combine("createCachedData",produce("identifier",resolve,path,"virtual",index)),modules,rotate(1),merge);
 
  export default produce
-(resolve,either(produce(precedent,search("module")),produce
+(stash(resolve,0,1),either(produce(precedent,search("module")),produce
 (report,stash(retrieve),target,rotate(1)
-,buffer(interpret,produce(crop(1),note.bind(1),abort))
-,pass(check)
+,stash(interpret,0,3),pass(store),pass(whether
+(has("moduleRequests")
+,produce(stash(link,1),"linkRequests")
+,infer("link",recurse)
+))
+,pass(whether(is(SourceTextModule),cache))
+,pass(whether(produce(index,match({1:undefined})),combine("instantiate","evaluate")))
+,pass(check),crop(1)
 ))
 );
 
@@ -46,25 +60,12 @@
  if(!isContext(context))
  context=createContext([external,{modules},context].reduce(merge));
  let cachedData=await modules[absolute]?.virtual;
- let virtual=modular(source)
+ return modular(source)
 ?await produce(combine(Object.keys,produce(slip(synthesize),tether)),{identifier:absolute,context},conjure(SyntheticModule))(source)
 :produce(merge,source||"",flip,conjure(SourceTextModule))(
- {importModuleDynamically:compose(crop(3),context,push(0),each({1:search("identifier")}),module,"namespace")
+ {importModuleDynamically:compose(crop(3),push(context,0),each({1:search("identifier")}),module,"namespace")
  ,initializeImportMeta:infer(merge,{url:address})
  },{identifier:address,context,cachedData});
- merge(modules,virtual,[absolute,"module"]);
- let links=await virtual.moduleRequests?.reduce(record(compose
-(drop(1),combine("specifier",swap(virtual),"attributes"),lift,push(context,depth+1),each({1:search("identifier")}),module
-)),[]);
- virtual.linkRequests
-?await virtual.linkRequests?.(links)
-:await virtual.link(compose(crop(3),context,push(depth+1),each({1:search("identifier")}),buffer(module,produce(note,abort))));
- if(is(SourceTextModule)(virtual))
- merge(modules,virtual.createCachedData(),[absolute,"virtual"]);
- if(!depth)
- virtual.instantiate?.()
-,await virtual.evaluate().catch(compose({[absolute]:virtual},note,abort));
- return virtual;
 };
 
  export function synthesize(module)
