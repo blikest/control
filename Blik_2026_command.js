@@ -1,5 +1,5 @@
- import {note,is,pass,buffer,merge,undefine,slip,prune,expect,whether,produce,swap,crop,drop,flip,infer,stash,tether,rotate,abort,exit} from "./Blik_2026_control.js";
- import {prompt} from "./Blik_2026_source.js";
+ import {is,pass,buffer,merge,undefine,slip,prune,expect,whether,produce,swap,crop,drop,flip,infer,stash,tether,rotate,abort,exit} from "./Blik_2026_control.js";
+ import {note,prompt} from "./Blik_2026_source.js";
  import module from "./Blik_2026_module.js";
 
  whether(is("object"),produce(swap(`

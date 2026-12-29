@@ -1,7 +1,5 @@
 
- import {colors,describe,cast,construct,type,defined,something,functor,simple,compound,string,numeric,iterable,array,heritage,asynchronous,promise,generator,asyncgenerator,plural,pattern,basic,native} from "./Blik_2026_predicate.js";
- export const {pathname:address,origin}=new URL(import.meta.url);
- export const location=address.replace(/\/[^/]*$/,"");
+ import {describe,cast,construct,type,defined,something,functor,simple,compound,string,numeric,iterable,array,heritage,asynchronous,promise,generator,asyncgenerator,plural,pattern,basic,native} from "./Blik_2026_predicate.js";
  var warn={};
 
  // CONTEXT ALGEBRA
@@ -326,30 +324,6 @@
 :basic(source)?something(target)&&Object.keys(source).every(field=>
  match(target[field],source[field]))
 :false;
-};
-
- export function clock(mark,precision="time")
-{mark=mark?is(Date)(mark)?mark:Number(mark)
-?new Date(string(mark)
-?mark.split("").reduce((date,mark,index,{length})=>
- date+(index&&!(index%2)?index>2?index>7?index===8?" ":":":"/":"":"")+mark
-,"")
-:mark)
-:string(mark)
-?new Date(mark)
-:new Date():new Date();
- //[new Date(mark),new Date(new Date(mark).getTime()+new Date(mark).getTimezoneOffset()*60*1000)].reduce((utc,date)=>
- //date.setHours(utc.getHours()-utc.getTimezoneOffset()/60)&&date);
- let [date,time,minute]="date/time/minute".split("/").map(range=>precision.includes(range));
- return (
-[...Object.assign(Array(3),date&&[mark.getFullYear(),mark.getMonth()+1,mark.getDate()])
-,...Object.assign(Array(3),(time||minute)&&[mark.getHours(),mark.getMinutes(),!minute&&mark.getSeconds()])
-]).map(value=>numeric(value)?String(value):"").reduce((time,value,index,times)=>
-{if(!value)return time;
- let zeros="0".repeat(Math.max(2,value.length)-value.length);
- let separator=times[index-1]&&index?index<4?index==3?". ":".":":":"";
- return time+separator+zeros+value;
-},"");
 };
 
  // INFERENCE 
@@ -808,84 +782,6 @@
 
  export function debug(...context){debugger;return rank(context);};
 
- var stack=compose
- // parse nodejs stack trace entry. 
-(either
-(infer("match",compose(Object.values,infer("map",infer("source")),"","join",RegExp)(
- // at object.property/Promise.all
- {term:/at(?: async){0,1}(?: (Promise\.all|.*) | )/
- // (protocol:path/file:line:index)/(index 0)/(<anonymous>)
- ,location:/\(*((?:index [0-9]+)|(?:.+?(?::[0-9]+){0,2}))\)*$/
- }))
-,swap([])
-),infer("slice",1),infer("map",match=>match||"anonymous")
-,infer("filter",match=>match!=="Promise.all")
-);
-
- export function note(...context)
-{// expose context in console. (combine(compose(note,drop()),unit))
- let {steady,dim,bright,blue,gray,bold}=colors;
- let stack=trace().slice(0,-1);
- if(stack.at(-6)?.[0]==="rank.pivot")
- stack=stack.slice(0,-6);
- let source=dim+gray+"@"+bright+blue+(stack.at(-1)?.[1]??"...intractable");
- let path=stack.map(([term,position],index,{length})=>index<length-1
-?term||position?.replace(origin+location.slice(1),".")
-:steady+bright+blue+term).join(dim+blue+"/"+dim+gray)+steady;
- let stream=console[this?"info":"log"];
- console.groupCollapsed(steady+bright+bold+blue+" "+clock(new Date())+source+steady);
- stream(bright+blue+path+steady+":");
- console.groupEnd();
- let color=!compound(this)&&this;
- let phase=colors[color]||Object.values(colors)[color]||steady;
- if(agent.browser)
-{let output=[phase,...context,steady];
- return stream(...output.every(string)?[output.join(" ")]:output),yank(context);
-};
- globalThis.process.stdout.write(phase);
- stream(...context);
- globalThis.process.stdout.write(steady);
- return yank(context);
-};
-
- export function disclose(groups)
-{if(is(Error)(groups))
- return console.error(groups),groups;
- Object.entries(groups).forEach(([group,logs])=>
-[console.groupCollapsed(group)
-,[logs].flat().forEach(log=>string(log)?console.log(log):disclose(log))
-,console.groupEnd()
-]);
- return groups;
-};
-
- export function trace(term,path=[])
-{// trace term in scope or stack. 
- if(!something(term))
- return compose.call
-(Error,combine
- // collect stack trace. 
-(unit
-,compose("stackTraceLimit",limit=>({stackTraceLimit:limit}))
-,compose
-({stackTraceLimit:Infinity},Object.assign
-,"call","stack",/\n */,"split",infer("slice",1)
-,infer("map",stack),"reverse"
-)
-),lift
-,combine(drop(2),compose(crop(2),Object.assign))
-,lift,crop(1)
-,combine(unit,swap(0),infer("findIndex",([term])=>term===trace.name)),lift,"slice"
-);
- let scope=this;
- if(scope===term||!scope)
- return path;
- return Object.entries(scope).reduce((hit,[field,scope])=>hit||
- [term===scope,path.concat(field)].reduce((hit,path)=>
- hit?path:compound(scope)?trace.call(term,scope,path):undefined)
-,undefined);
-};
-
  export function observe(action,register)
 {// construct event (pair) fragments (css pseudoclasses for js)
  // and (un)register them on bound Node. 
@@ -929,35 +825,6 @@
  let constructor=type.replace(/^./,infer("toUpperCase"))+"Event";
  event.target.dispatchEvent(new globalThis[constructor](type+start,event));
 };
-};
-
- export async function spawn(...context)
-{// bound scope defines output color: undefined=quiet, other=default
- note.call(3,...context,"...");
- let process=await command.call(import.meta.url,"child_process","spawn",context.shift(),context);
- return revert((resolve,reject,process,output)=>
-[[process,{exit:exit=>exit?reject(Error(exit)):resolve(output.join("\n"))}]
-,...this?["out","err"].map((stream,index)=>
-[process["std"+stream]
-,{data:compose
-(drop(1),data=>data.toString("utf8"),pass(console[index?"error":"log"])
-,slip(output),"push"
-)}
-]):[]
-].forEach(([stream,actions])=>
- observe.call(stream,actions)))(process,[]);
-};
-
- export function command(specifier,...context)
-{//if(!string(this))
- //console.warn("Importing without peer module's reference in scope for \""+specifier+"\".\nWill default to \""+location+"/\" (none).");
- if(array(specifier))
- return specifier.reduce(record(compose(drop(1),crop(1),push(...context),command.bind(this))),[]);
- let custom=globalThis.modules&&prune.call(
- {[features.attributes||features.assertions]:{peer:this||folder(import.meta.url)}
- },({1:value})=>value);
- let module=import(specifier,custom);
- return infer.call(module,...context);
 };
 
  export function conjure(constructor)
@@ -1026,25 +893,6 @@
  is(Error)(message)?merge(message,{cause:message.cause??cause,reason:message.reason??cause}):Error(message,{cause,reason:cause})
 ,undefined);
 };
-
- export var agent=globalThis.process?.versions
-?prune.call(globalThis.process.versions,({1:value})=>
- string(value)?Number(value.match(/(\.{0,1}\d+){1,2}/)?.[0]):value)
-:version(globalThis.window.navigator);
- merge(agent
-,{module:match(typeof modules,"object")
- ,browser:globalThis.window||(globalThis.constructor.name==="DedicatedWorkerGlobalScope")
- });
- export var features=prune.call
-({attributes:{node:21,Chrome:123,Firefox:138,Version:17.2}
- ,assertions:{node:16.14,Chrome:91,Firefox:Infinity}
- ,json:{node:16.14,Chrome:123,Firefox:138,Version:17.2}
- },([feature,condition])=>
-[true,Object.keys(condition).find(name=>agent[name])
-].filter(Boolean).reduce((value,name)=>
- condition[name]<=agent[name])&&(
- {attributes:"with",assertions:"assert"}[feature]||true)
-);
 
  export var proof=
  {rank:
@@ -1117,6 +965,9 @@
 [{context:[is(1)],law:[1,"call",1],range:"equal"}
  // implicit drop(1) in when buffering condition lifts singular second rank, hence double. 
 ,{context:[is(plural)],law:[rank([rank([1,2])]),fold(infer("call")),is(plural),true],range:"equal"}
+,{context:[defined],law:[condition=>collect(condition(unit(1,2,3))),[1,2,3]],range:"deepEqual"}
+,{context:[defined],law:[condition=>collect(condition(float(1,2,3))),[1,2,3]],range:"deepEqual"}
+,{context:[async a=>false],law:[condition=>buffer(condition,swap(true))(2),true],range:"equal"}
 ],unit:
 [{context:[1,2,3],range:when(is(1,2,3))}
 ,{context:[rank([rank([rank([rank([1])])])])],range:when(is(plural))}
@@ -1169,6 +1020,7 @@
  ,invoke:{context:["a"],law:[{a:a=>a*2},3,"call",6],range:["equal"]}
  ,method:{context:[Array.prototype.map,a=>a*2],law:[[1],"call",[2]],range:["deepEqual"]}
  ,identity:{context:[function scope(){return this}],law:[2,"call",2],range:["equal"]}
+ ,generator:{context:[each,a=>a*2],law:[scope=>collect(scope(float(1,2,3))),[2,4,6]],range:["deepEqual"]}
  }
  ,pivot:
  {scope:{context:[function(){return this;}],law:[1,2,3,"call",collect,[1,2,3]],range:["deepEqual"]}

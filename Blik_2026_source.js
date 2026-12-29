@@ -1,5 +1,5 @@
- import {compose,buffer,command,zap,lift,extract,note,cede,observe,record,control,revert,each,swap,produce,combine,either,pass,crop,drop,slip,when,range,infer,stash,tether,whether,rotate,match,not,is,exit,abort,collect,prune,merge,conjure} from "./Blik_2026_control.js";
- import {array,binary,compound,expressions,string} from "./Blik_2026_predicate.js";
+ import {unit,yank,compose,buffer,zap,lift,extract,cede,observe,record,control,revert,each,swap,produce,combine,either,pass,crop,drop,slip,when,range,infer,stash,tether,whether,rotate,match,not,is,exit,abort,collect,prune,merge,conjure} from "./Blik_2026_control.js";
+ import {array,numeric,binary,compound,expressions,string,something} from "./Blik_2026_predicate.js";
 
  export var {protocol,origin,pathname:address}=new URL(import.meta.url);
  export var [name,location]=combine(file,folder)(address);
@@ -269,6 +269,158 @@
 {return Object.fromEntries(execArgv.filter(match(/^--/)).map(flag=>
  merge(flag.slice(2).split(/ |=/),{1:true},0)));
 };
+
+ export var agent=globalThis.process?.versions
+?prune.call(globalThis.process.versions,({1:value})=>
+ string(value)?Number(value.match(/(\.{0,1}\d+){1,2}/)?.[0]):value)
+:version(globalThis.window.navigator);
+ merge(agent
+,{module:match(typeof modules,"object")
+ ,browser:globalThis.window||(globalThis.constructor.name==="DedicatedWorkerGlobalScope")
+ });
+ export var features=prune.call
+({attributes:{node:21,Chrome:123,Firefox:138,Version:17.2}
+ ,assertions:{node:16.14,Chrome:91,Firefox:Infinity}
+ ,json:{node:16.14,Chrome:123,Firefox:138,Version:17.2}
+ },([feature,condition])=>
+[true,Object.keys(condition).find(name=>agent[name])
+].filter(Boolean).reduce((value,name)=>
+ condition[name]<=agent[name])&&(
+ {attributes:"with",assertions:"assert"}[feature]||true)
+);
+
+ var stack=compose
+ // parse nodejs stack trace entry. 
+(either
+(infer("match",compose(Object.values,infer("map",infer("source")),"","join",RegExp)(
+ // at object.property/Promise.all
+ {term:/at(?: async){0,1}(?: (Promise\.all|.*) | )/
+ // (protocol:path/file:line:index)/(index 0)/(<anonymous>)
+ ,location:/\(*((?:index [0-9]+)|(?:.+?(?::[0-9]+){0,2}))\)*$/
+ }))
+,swap([])
+),infer("slice",1),infer("map",match=>match||"anonymous")
+,infer("filter",match=>match!=="Promise.all")
+);
+
+ export function note(...context)
+{// expose context in console. (combine(compose(note,drop()),unit))
+ let {steady,dim,bright,blue,gray,bold}=colors;
+ let stack=trace().slice(0,-1);
+ if(stack.at(-6)?.[0]==="rank.pivot")
+ stack=stack.slice(0,-6);
+ let source=dim+gray+"@"+bright+blue+(stack.at(-1)?.[1]??"...intractable");
+ let path=stack.map(([term,position],index,{length})=>index<length-1
+?term||position?.replace(origin+location.slice(1),".")
+:steady+bright+blue+term).join(dim+blue+"/"+dim+gray)+steady;
+ let stream=console[this?"info":"log"];
+ console.groupCollapsed(steady+bright+bold+blue+" "+clock(new Date())+source+steady);
+ stream(bright+blue+path+steady+":");
+ console.groupEnd();
+ let color=!compound(this)&&this;
+ let phase=colors[color]||Object.values(colors)[color]||steady;
+ if(agent.browser)
+{let output=[phase,...context,steady];
+ return stream(...output.every(string)?[output.join(" ")]:output),yank(context);
+};
+ globalThis.process.stdout.write(phase);
+ stream(...context);
+ globalThis.process.stdout.write(steady);
+ return yank(context);
+};
+
+ export function disclose(groups)
+{if(is(Error)(groups))
+ return console.error(groups),groups;
+ Object.entries(groups).forEach(([group,logs])=>
+[console.groupCollapsed(group)
+,[logs].flat().forEach(log=>string(log)?console.log(log):disclose(log))
+,console.groupEnd()
+]);
+ return groups;
+};
+
+ export function trace(term,path=[])
+{// trace term in scope or stack. 
+ if(!something(term))
+ return compose.call
+(Error,combine
+ // collect stack trace. 
+(unit
+,compose("stackTraceLimit",limit=>({stackTraceLimit:limit}))
+,compose
+({stackTraceLimit:Infinity},Object.assign
+,"call","stack",/\n */,"split",infer("slice",1)
+,infer("map",stack),"reverse"
+)
+),lift
+,combine(drop(2),compose(crop(2),Object.assign))
+,lift,crop(1)
+,combine(unit,swap(0),infer("findIndex",([term])=>term===trace.name)),lift,"slice"
+);
+ let scope=this;
+ if(scope===term||!scope)
+ return path;
+ return Object.entries(scope).reduce((hit,[field,scope])=>hit||
+ [term===scope,path.concat(field)].reduce((hit,path)=>
+ hit?path:compound(scope)?trace.call(term,scope,path):undefined)
+,undefined);
+};
+
+ export async function spawn(...context)
+{// bound scope defines output color: undefined=quiet, other=default
+ note.call(3,...context,"...");
+ let process=await command.call(import.meta.url,"child_process","spawn",context.shift(),context);
+ return revert((resolve,reject,process,output)=>
+[[process,{exit:exit=>exit?reject(Error(exit)):resolve(output.join("\n"))}]
+,...this?["out","err"].map((stream,index)=>
+[process["std"+stream]
+,{data:compose
+(drop(1),data=>data.toString("utf8"),pass(console[index?"error":"log"])
+,slip(output),"push"
+)}
+]):[]
+].forEach(([stream,actions])=>
+ observe.call(stream,actions)))(process,[]);
+};
+
+ export function command(specifier,...context)
+{//if(!string(this))
+ //console.warn("Importing without peer module's reference in scope for \""+specifier+"\".\nWill default to \""+location+"/\" (none).");
+ if(array(specifier))
+ return specifier.reduce(record(compose(drop(1),crop(1),push(...context),command.bind(this))),[]);
+ let custom=globalThis.modules&&prune.call(
+ {[features.attributes||features.assertions]:{peer:this||folder(import.meta.url)}
+ },({1:value})=>value);
+ let module=import(specifier,custom);
+ return infer.call(module,...context);
+};
+
+ export function clock(mark,precision="time")
+{mark=mark?is(Date)(mark)?mark:Number(mark)
+?new Date(string(mark)
+?mark.split("").reduce((date,mark,index,{length})=>
+ date+(index&&!(index%2)?index>2?index>7?index===8?" ":":":"/":"":"")+mark
+,"")
+:mark)
+:string(mark)
+?new Date(mark)
+:new Date():new Date();
+ //[new Date(mark),new Date(new Date(mark).getTime()+new Date(mark).getTimezoneOffset()*60*1000)].reduce((utc,date)=>
+ //date.setHours(utc.getHours()-utc.getTimezoneOffset()/60)&&date);
+ let [date,time,minute]="date/time/minute".split("/").map(range=>precision.includes(range));
+ return (
+[...Object.assign(Array(3),date&&[mark.getFullYear(),mark.getMonth()+1,mark.getDate()])
+,...Object.assign(Array(3),(time||minute)&&[mark.getHours(),mark.getMinutes(),!minute&&mark.getSeconds()])
+]).map(value=>numeric(value)?String(value):"").reduce((time,value,index,times)=>
+{if(!value)return time;
+ let zeros="0".repeat(Math.max(2,value.length)-value.length);
+ let separator=times[index-1]&&index?index<4?index==3?". ":".":":":"";
+ return time+separator+zeros+value;
+},"");
+};
+
+ export var colors={steady:"\x1b[0m",alarm:"\x1b[31m",ready:"\x1b[32m",busy:"\x1b[33m",bright:"\x1b[1m",dim:"\x1b[2m",bold:"\x1b[3m",underscore:"\x1b[4m",blink:"\x1b[5m",reverse:"\x1b[7m",invisible:"\x1b[8m",black:"\x1b[30m",red:"\x1b[31m",green:"\x1b[32m",yellow:"\x1b[33m",blue:"\x1b[34m",magenta:"\x1b[35m",cyan:"\x1b[36m",white:"\x1b[37m",gray:"\x1b[90m",night:"\x1b[40m",fire:"\x1b[41m",grass:"\x1b[42m",sun:"\x1b[43m",sea:"\x1b[44m",club:"\x1b[45m",sky:"\x1b[46m",milk:"\x1b[47m",fog:"\x1b[100m"};
 
  export var proof=
  {url:

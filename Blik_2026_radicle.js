@@ -1,6 +1,6 @@
- import {note,produce,crop,drop,undefine,compose,command,slip,swap,unary,buffer,expect,record,prune,exit,abort,search,merge,wait} from "./Blik_2026_control.js";
- import {path,folder,url,query,relate,prompt,print,access,locate} from "./Blik_2026_source.js";
- import {colors,string,defined} from "./Blik_2026_predicate.js";
+ import {produce,crop,drop,undefine,compose,slip,swap,unary,buffer,expect,record,prune,exit,abort,search,merge,wait} from "./Blik_2026_control.js";
+ import {colors,command,note,path,folder,url,query,relate,prompt,print,access,locate} from "./Blik_2026_source.js";
+ import {string,defined} from "./Blik_2026_predicate.js";
  import http from "./Hilton_2018_isomorphic-git-http.js";
  import git from "./Hilton_2017_isomorphic-git.js";
  import ignore from "./Kael_2015_ignore.js";

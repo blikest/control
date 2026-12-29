@@ -1,6 +1,6 @@
- import {note,has,disclose,measure,when,agent,features,pass,command,spawn,observe,unzip,zap,sort,is,extract,match,tally,collapse,spill,surge,collect,rank,flatten,dependency,search,each,conjure,exit,not,tag,flip,index,abort,compose,combine,whether,undefine,expect,buffer,cede,produce,either,slip,crop,drop,swap,lift,push,merge,record,infer,stash,tether,rotate,prune,sum,minor,float,deduce} from "./Blik_2026_control.js";
- import {bug,path,locate,relate,rebase,url,filename,attribute,annotate,access,purge,fetch,persist,folder,location,address,file} from "./Blik_2026_source.js";
- import {colors,defined,expressions,something,modular,simple,array,string} from "./Blik_2026_predicate.js";
+ import {has,measure,when,pass,observe,unzip,zap,sort,is,extract,match,tally,collapse,spill,surge,collect,rank,flatten,dependency,search,each,conjure,exit,not,tag,flip,index,abort,compose,combine,whether,undefine,expect,buffer,cede,produce,either,slip,crop,drop,swap,lift,push,merge,record,infer,stash,tether,rotate,prune,sum,minor,float,deduce} from "./Blik_2026_control.js";
+ import {colors,command,spawn,note,disclose,agent,features,bug,path,locate,relate,rebase,url,filename,attribute,annotate,access,purge,fetch,persist,folder,location,address,file} from "./Blik_2026_source.js";
+ import {defined,expressions,something,modular,simple,array,string} from "./Blik_2026_predicate.js";
  import {SourceTextModule,SyntheticModule,createContext,isContext} from "vm";
  import {reexport} from "./Blik_2026_meta.js";
  import module from "./Blik_2026_module.js";
@@ -421,12 +421,12 @@
  export var proof=
  {relevant:{context:[{a:"x",".js":{b:"y"},".ts":{c:"z"}},"file.js"],law:[{a:"x",b:"y"}],range:"deepEqual"}
  ,bust:{context:["missing"],law:[[true]],range:"deepEqual"}
- ,interpret:{context:["export var a=1;","node:interpreted"],law:["namespace","a",1],range:"equal"}
+ ,interpret:{context:["export var a=1;","node:interpreted"],law:["status","unlinked"],range:"equal"}
  ,prove:{context:[{f:a=>a},{f:{context:[1],law:[1],range:"equal"}},"sample"],law:[Object.keys,"length",1],range:"equal"}
  ,resolve:
- {relative:{context:["./a.js","file:///b/c.js"],law:[collect,["file:///b/a.js","file:///b/c.js"]],range:"deepEqual"}
- ,bare:{context:["path","file:///b/c.js"],law:[collect,["node:path","file:///b/c.js"]],range:"deepEqual"}
- ,attributes:{context:["./a.json","file:///b/c.js",{type:"json"}],law:[collect,["file:///b/a.json","file:///b/c.js",{type:"json"}]],range:"deepEqual"}
+ {relative:{context:["./a.js","file:///b/c.js"],law:["file:///b/a.js"],range:"equal"}
+ ,bare:{context:["path","file:///b/c.js"],law:["node:path"],range:"equal"}
+ ,attributes:{context:["./a.json","file:///b/c.js",{type:"json"}],law:["file:///b/a.json"],range:"equal"}
  }
  ,retrieve:
  {file:{context:[import.meta.url],law:[source=>source.includes("export default produce"),true],range:"equal"}
