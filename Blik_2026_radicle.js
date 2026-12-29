@@ -144,7 +144,7 @@
 }});
 };
 
- export async function check(remote,branch="stable",credentials="protocol.json")
+ export async function check(remote,branch="stable",credentials="./protocol.json")
 {// pivot to tracking remote/branch, preserving files from the current one and changes to theirs.
  ({remote,branch}=await prompt({remote,branch}));
  let [dir,ref]=[process.cwd(),[remote,branch].join("/")];
@@ -315,7 +315,7 @@
  console.log(" Unstaged file: "+filepath));
 };
 
- export async function push(credentials="protocol.json",track,ref="HEAD",dir=process.cwd())
+ export async function push(credentials="./protocol.json",track,ref="HEAD",dir=process.cwd())
 {// commit whatever's changed and push HEAD to whichever remote branch it descends from.
  let head=await git.resolveRef({fs,dir,ref});
  track=track?.split("/").concat(true)??await trace(head,dir);
@@ -371,7 +371,7 @@
  await log(1,undefined,dir).then(console.log);
 };
 
- export async function tag(tag,credentials="protocol.json",dir=process.cwd())
+ export async function tag(tag,credentials="./protocol.json",dir=process.cwd())
 {// (re)tag HEAD on whichever remote branch it descends from, pushed under a shared identity.
  ({tag}=await prompt({tag}));
  let commit=await git.resolveRef({fs,dir,ref:"HEAD"});
@@ -401,7 +401,7 @@
  git.setConfig({fs,dir,path:"user."+field,value}).then(set=>value)),[]));
 };
 
- export async function authenticate(address,author,credentials="protocol.json")
+ export async function authenticate(address,author,credentials="./protocol.json")
 {let {host}=url(address);
  let {personal_token:code}=syndication[host]||await produce(locate,crop(1),"object",access,search([host,author]))(credentials)||{};
  return {author,code};
@@ -504,7 +504,7 @@
  compose.call(file,format,compile,slip(file),true,access,test)),[])
 };
 
- export async function target(remote,author,credentials="protocol.json",dir=process.cwd())
+ export async function target(remote,author,credentials="./protocol.json",dir=process.cwd())
 {({remote,author}=await prompt({remote,author}));
  let address=await git.getConfig({fs,dir,path:"remote."+remote+".url"});
  let {code}=await authenticate(address,author,credentials);

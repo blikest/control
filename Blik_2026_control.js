@@ -684,7 +684,7 @@
  return (
  {[file]:path.includes(file)?{}
 :Object.entries(scope).flatMap(([peer,record])=>
- record[field]?.includes(file)?peer:[]).map(peer=>
+ record[field]?.has(file)?peer:[]).map(peer=>
  dependency.call(scope,peer,field,path.concat(file))).reduce(merge,{})
  });
 };
@@ -729,7 +729,7 @@
  let offbeat=term=>buffer(compose(methodic,lift,differ(term),store),compose(store,swap(undefined)));
  let fail=compose(swap(branch),Error("not found: "+path.join("/")),"concat",infer("find",is(Error)),exit,abort);
  let terms=path.map((term,index,path)=>infer(either
-(buffer(term,compose(store,drop(1,0,note.bind(1))))
+(buffer(term,store)
 ,whether(has(method),offbeat(term))
 ,buffer(tether(scope[term]),store)
 ,fail

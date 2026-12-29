@@ -5,7 +5,7 @@
  import {reexport} from "./Blik_2026_meta.js";
  import module from "./Blik_2026_module.js";
 
- export var modules=observe.call({},crop(1,combine(Reflect.set,buffer(monitor,note))));
+ export var modules=observe.call({},crop(1,combine(buffer(monitor,note),Reflect.set)));
  export var sources=await produce(locate,true,access,JSON.parse)("./sources.json",address);
  export var inspector;
 
@@ -20,32 +20,37 @@
 ,produce(drop(1),stash(redirect,0),patriate)
 )
 ));
- var report=pass((...route)=>console.log(
- "Export "+route.slice(0,2).filter(string).map(address=>
- /^file:/.test(address)?relate(address,import.meta.url):address).join(" to "))); var target=whether(tally(4),tag(["identifier","peer","attributes"]));
+ var target=whether(tally(4),tag(["identifier","peer","attributes"]));
  var check=buffer(whether(match({status:"evaluated"}),({namespace,identifier})=>prove(namespace,undefined,/^file:/.test(identifier)?relate(identifier,import.meta.url):identifier).then(disclose)),console.error);
  var recurse=produce(stash(infer("attributes"),2),stash(infer("specifier"),0,1),slip("./Blik_2026_module.js","default"),command);
- var link=produce
+ var link=pass(whether
+(has("moduleRequests")
+,produce(stash(produce
 (whether(tally(2),crop(-1,infer(sum,1)),push(1))
 ,combine("moduleRequests","identifier","context",drop(1)),lift
 ,zap,deduce(float,tether(each,produce(crop(-1),recurse))),collect
-);
+),1),"linkRequests")
+,infer("link",recurse)
+));
  var store=produce(stash(produce("identifier",resolve,path,"module",index),1),crop(2),modules,rotate(1),merge);
  var cache=produce(combine("createCachedData",produce("identifier",resolve,path,"virtual",index)),modules,rotate(1),merge);
+ var enlist=whether((address,peer)=>peer,produce(combine
+(swap(modules),produce(path,index,conjure(Set))
+,produce(drop(1),path,"imports",index),swap(0)
+),lift,merge
+));
 
  export default produce
-(stash(resolve,0,1),either(produce(precedent,search("module")),produce
-(report,stash(retrieve),target,rotate(1)
-,stash(interpret,0,3),pass(store),pass(whether
-(has("moduleRequests")
-,produce(stash(link,1),"linkRequests")
-,infer("link",recurse)
-))
+(stash(resolve,0,1),pass(enlist),either(produce(precedent,search("module")),produce
+(pass(report),stash(retrieve),target,rotate(1)
+,stash(interpret,0,3),pass(store),buffer(produce(link
 ,pass(whether(is(SourceTextModule),cache))
 ,pass(whether
-(produce(index,match({1:undefined})),produce(combine("instantiate","evaluate"),lift)
+(produce(index,match({1:undefined}))
+,produce(combine("instantiate","evaluate"),lift)
 ))
 ,pass(check),crop(1)
+),(fail,{identifier})=>abort(forget(path(identifier))||fail))
 ))
 );
 
@@ -53,10 +58,7 @@
 {// uses --experimental-vm-modules. 
  let {attributes,peer=folder(import.meta.url)+"/",identifier=target}=target;
  let {protocol,host,port,pathname:absolute,href:address}=url(identifier,peer);
- merge(modules
-,{[path(address)]:{source}
- ,[path(peer)]:peer&&{imports:new Set([absolute])}
- },0);
+ merge(modules,{[path(address)]:{source}},0);
  if(attributes?.type==="json"||identifier?.endsWith(".json"))
  source="export default "+source;
  if(!isContext(context))
@@ -252,19 +254,18 @@
  return path(relate("./pkg/index.js",cargo));
 };
 
- async function monitor(modules,location)
-{if(!location.startsWith("/"))
+ async function monitor(scope,location)
+{if(!location.startsWith("/")||location in scope)
  return;
- return command.call(import.meta.url,"fs","watch",location,buffer(tether(async function(modules,event,filename)
-{console.warn("File "+event+": "+filename);
- let file="/"+filename;
- let local=await dependency.call(modules,file,"imports");
- await reload(local);
- let remote=await modules[file]?.maps?.map(file=>
- dependency.call(modules,file,"imports")).reduce(merge,local)||[local];
- let stale=flatten(remote);
- stale.forEach(path=>delete modules[path]);
-},modules),note));
+ return command.call(import.meta.url,"fs","watch",location,buffer(tether(async function(scope,event,filename)
+{this.close();
+ console.warn("File "+event+": "+filename);
+ let file=location;
+ let local=await dependency.call(scope,file,"imports");
+ let remote=await scope[file]?.maps?.map(file=>
+ dependency.call(scope,file,"imports")).reduce(merge,local)||local;
+ await reload(remote,scope);
+},scope),note));
 };
 
  async function* crawl(modules)
@@ -281,14 +282,16 @@
 
  export function bust(module){return [module].flat().map(module=>delete modules[module]);};
 
- export async function reload(modules)
+ export async function reload(modules,scope)
 {// Export declarations updated over CDP, expressions by 'reexpress' exports.
- let live=await produce(crawl,spill,surge,collect)(modules);
+ let live=agent.node
+?Array.from(flatten(modules)).map(path=>[path,scope[path]?.module?.namespace,scope[path]?.module])
+:await produce(crawl,spill,surge,collect)(modules);
  let changed=Object.keys(modules);
  let peers=Array.from(new Set(Object.values(modules).flatMap(peers=>flatten(peers))));
  console.warn("Redeclaring functions in "+changed+".\nPeers may need reexpression: "+peers);
  if(agent.node)
- await bust(changed);
+ live.forEach(([path])=>changed.includes(path)?bust(path):delete scope[path]?.module);
  else
  // serviceworker cache tests conditional fetch against server memory, but only checks itself periodically. 
  await compose.call(await navigator.serviceWorker?.getRegistrations()||[]
@@ -300,8 +303,17 @@
 ,()=>console.warn("No Chrome protocol session to redeclare modules."));
  // timestamp suffix busts V8's own resolution cache,
  // stripped by Interface/resolve for its own record.
- return live.reduce(record(async([specifier,module,peer],index)=>
- module?.reexpress&&module.reexpress(console.log("Reexpressing "+specifier)||await command.call(peer,specifier+"?bust="+Date.now()))),[]);
+ return live.reduce(record(async([specifier,past,origin])=>
+ // origin is the importer on clients, and the recorded module in Node. 
+{if(!past?.reexpress)
+ return;
+ console.log("Reexpressing "+specifier);
+ if(!agent.node)
+ return past.reexpress(await command.call(origin,specifier+"?bust="+Date.now()));
+ let next=await buffer(module,note)(specifier);
+ scope[specifier].module=origin;
+ return next?.namespace&&past.reexpress(next.namespace);
+}),[]);
 };
 
  export async function attach(port,host="localhost")
@@ -374,6 +386,21 @@
  let {length}=Object.keys(fails);
  let groups={[colors[length?"red":"green"]+"Tested "+target+colors.steady]:[report,fails]};
  return length?abort(exit("Failed proof on "+target,disclose(groups))):groups;
+};
+
+ function report(...route)
+{console.log(
+ "Export "+route.slice(0,2).filter(string).map(address=>
+ /^file:/.test(address)?relate(address,import.meta.url):address).join(" to "));
+};
+
+ function forget(file)
+{// take modules that failed to load off the record, along with their imports. 
+ let {module,imports=[]}=modules[file]||{};
+ if(!module||module.status==="evaluated")
+ return;
+ delete modules[file].module;
+ imports.forEach(file=>forget(file));
 };
 
  export var external=
