@@ -18,7 +18,7 @@
  export function index(){return Array.from(arguments);};
  export function rank(index){if(!array(index))throw exit("Rank invoked on non-index. Uninduced context?");return unit.apply(null,index);}
  export function yank(index){return array(index)?index.length-1?rank(index):index[0]:index;};
- 
+
  export var trickle=describe(infer("reduce",(queue,next,index,heap)=>[queue
  // sort promises in index by speed. 
 ,Promise.resolve(queue.at(-1)).then(past=>

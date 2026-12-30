@@ -1,4 +1,4 @@
- import {unit,yank,compose,buffer,zap,lift,extract,cede,observe,record,control,revert,each,swap,produce,combine,either,pass,crop,drop,slip,when,range,infer,stash,tether,whether,rotate,match,not,is,exit,abort,collect,prune,merge,conjure} from "./Blik_2026_control.js";
+ import {unit,yank,compose,buffer,zap,push,lift,extract,cede,observe,record,control,revert,each,swap,produce,combine,either,pass,crop,drop,slip,when,range,infer,stash,tether,whether,rotate,match,not,is,exit,abort,collect,prune,merge,conjure} from "./Blik_2026_control.js";
  import {array,numeric,binary,compound,expressions,string,something} from "./Blik_2026_predicate.js";
 
  export var {protocol,origin,pathname:address}=new URL(import.meta.url);

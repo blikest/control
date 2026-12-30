@@ -26,13 +26,15 @@
  changing their own state#b in our imagination. 
 
  These abstractions are unfortunately not natural to procedures, 
- making us only induce a fragmented#i state imperatively. 
+ making us only induce a fragmented#i state imperatively: 
+ Functions don't belong to the data they process, 
+ and data doesn't know the functions it may pass through. 
  The impulse to meet our imagination is actually achievable though at an even higher level, 
  with generic functions#b that allow deductive expression of our intents instead. 
 
  Conceiving of these requires a trans-disciplinary logical insight, 
  which ought to be the true craft of programming#i - namely (category theory)#b. 
- A record of functions ideally forming a homotopy sheaf is called a module#b. 
+ A record of functions whose objects ideally form a lattice is called a module#b. 
  A network of modules thus ideally forms a coherent category, 
  lending integrity to procedures commanded to them. 
  A category is modeled with commutative diagrams, 

@@ -96,7 +96,7 @@
 
  async function part(scope,local,[commit,source],{0:remote,length:depth})
 {if(!depth)if(simple(source))return source;else remote=commit;
- let target=rebase("./"+Object.keys(scope).indexOf(commit),local);
+ let target=path(rebase("./"+Object.keys(scope).indexOf(commit),local));
  await persist({},target);
  let {protocol,host,pathname}=url(remote);
  let [,author,project,...route]=decodeURI(pathname).split("/");
@@ -117,7 +117,7 @@
  abort(exit(done,fail)))
 )(address,target,commit,filter);
  let entries=await [source].flat().reduce(record(input=>string(input)
-?infer("map",input=>rebase("./"+input,target+"/"))(/\/$/.test(input)
+?infer("map",input=>path(rebase("./"+input,target+"/")))(/\/$/.test(input)
 ?compose.call(rebase("./"+input,target),list,Object.keys
 ,infer("map",name=>rebase(name,input)),infer("filter",name=>/\.js$/.test(name)))
 :[input])
